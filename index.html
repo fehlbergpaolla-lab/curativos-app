@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curativos – Paolla Fehlberg</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a302b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Curativos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f0,#101413);--ink:light-dark(#1c2321,#ece8df);--mut:light-dark(#5e6662,#a9ada6);
+--em:light-dark(#24453d,#3b6a5d);--emd:light-dark(#24453d,#9cc5b8);--soft:light-dark(#edeae2,#18201d);
+--gold:light-dark(#a8844e,#cfae78);
+--pink:light-dark(#f3e3df,#3a2523);--pinkink:light-dark(#6b2a22,#f3d6cf);--line:light-dark(#dcd7cc,#2a332f);--card:light-dark(#fffdf9,#151b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:linear-gradient(135deg,#1a302b 0%,#24453d 100%);border-bottom:2px solid var(--gold);color:#f4efe4;padding:14px max(4vw,16px) 0;}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.mono{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid #cfae78;color:#e3c894;display:grid;place-items:center;font:600 21px/1 'Playfair Display',Georgia,serif;letter-spacing:1px}
+.bt{display:flex;flex-direction:column;line-height:1.15}
+.bt b{font:600 clamp(20px,2.6vw,25px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:.2px}
+.bt span{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:#e3c894}
+#editBrand{margin-left:auto;background:transparent;border-color:rgba(227,200,148,.6);color:#f4efe4;font-weight:500;min-height:40px;font-size:14px}
+#brandForm{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#brandForm label{font-size:13px;display:grid;gap:2px}
+#brandForm input{min-height:40px;width:auto;color:var(--ink)}
+.hello{font-size:14px;opacity:.9;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 4px}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;position:relative;overflow:hidden}
+.stats div::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.stats b{display:block;font:700 34px/1.1 'Playfair Display',Georgia,serif;color:var(--emd)}
+.stats span{font-size:14px;color:var(--mut)}
+.stats .w::after{background:var(--em)}.stats .r::after{background:#c8102e}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view:not([hidden]){animation:rise .28s ease-out}
+.pc{animation:rise .35s ease-out both;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,40,35,.10);border-color:var(--gold)}
+.pc{position:relative;align-items:flex-start;padding-right:62px}.pc .av{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-family:'Playfair Display',Georgia,serif;display:grid;place-items:center;font-weight:800;font-size:15px;float:right}
+button,.btn,.chip{transition:transform .08s,background-color .15s,border-color .15s}
+button:active,.btn:active,.chip:active{transform:scale(.97)}
+.sec,.box,.res{animation:rise .3s ease-out both}
+.lzp{border:1.5px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:12px 16px;background:var(--card);margin:10px 0}
+.lzp.ok{border-left-color:var(--em)}.lzp.bad{border-left-color:#a33a2c}
+.lzp ul{margin:2px 0 0;padding-left:20px}.lzp li{margin:3px 0}
+.lzh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lzb{font:700 22px/1.2 'Playfair Display',Georgia,serif;color:var(--emd)}.lzp.bad .lzb{color:#a33a2c}
+.lzok{color:var(--emd);font-weight:700;margin:6px 0}
+#l-cid{border:0;padding:6px 0}#l-cid summary{font-size:15px;min-height:36px}
+.cact{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;background:var(--bg);border-top:1px solid var(--line);margin:10px 0}
+.pban{background:var(--soft);border-left:3px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0 6px;font-size:15px}.pban.none{border-left-color:#a33a2c}
+.pt{border-collapse:collapse;width:100%;min-width:720px;font-size:14px;margin-top:12px}.pt th,.pt td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}.pt thead th{background:var(--soft)}.pt tbody th{background:var(--soft);white-space:nowrap}.pt small{display:block;color:var(--mut);margin-top:4px}
+.sig{font-size:13px;color:var(--mut);text-align:center;padding:22px 16px 30px;border-top:1px solid var(--line);margin-top:20px}
+header h1{font:700 clamp(28px,4.4vw,40px)/1.1 'Playfair Display',Georgia,serif;margin:6px 0 4px;letter-spacing:.2px}
+header p{margin:0 0 12px;max-width:72ch;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#e9e3d6;text-decoration:none;font-weight:500;letter-spacing:.2px;padding:10px 14px;min-height:44px;border-radius:12px 12px 0 0;display:flex;align-items:center}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(2vw,16px)}
+.curbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px max(2vw,16px);border-bottom:1px solid var(--line)}
+.curbar label{font-weight:700}
+.curbar select{max-width:360px;display:inline-block;width:auto}#pbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#pbn{font-size:22px;font-weight:800}#pbi{color:var(--mut);font-size:14px}#store{flex-basis:100%}.fil{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.fil button{min-height:38px;padding:6px 12px;font-size:14px;border-radius:999px;border-color:var(--line)}.fil button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+#store{font-size:14px;color:var(--mut)}
+#store:empty{display:none}
+.view[hidden]{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}#out{position:sticky;top:0;max-height:100vh;overflow:auto}}
+form{padding:4px 0 40px}
+#out{background:var(--soft);border-left:1px solid var(--line);padding:18px max(2vw,16px) 40px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 14px}
+legend{font-weight:800;font-size:19px;padding:0 0 6px}
+legend small{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.g{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--card);font-size:15px;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(:checked){background:var(--em);border-color:var(--em);color:#fff;font-weight:700}
+.chip:has(:focus-visible){outline:3px solid var(--emd);outline-offset:2px}
+.chip.red:has(:checked){background:#c8102e;border-color:#c8102e}
+.sub{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--soft)}
+.sub[hidden]{display:none}
+.lab{display:block;font-size:14px;color:var(--mut);margin:10px 0 6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.row label,.fl label{font-size:14px;color:var(--mut)}
+input[type=number],input[type=text],input[type=date],input[type=search],select,textarea{display:block;width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--emd);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--em);min-height:44px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+button.p,.btn.p{background:var(--ink);color:var(--bg)}
+button.g2{background:var(--em);border-color:var(--em);color:#fff}
+button.danger{border-color:#c8102e;color:#c8102e}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 4px}
+.bar span{font-size:14px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
+summary small{font-weight:400;color:var(--mut);font-size:14px;margin-left:8px}
+#out h2{font:700 30px/1.1 'Playfair Display',Georgia,serif;margin:4px 0 4px}
+.who{color:var(--mut);font-size:14px;margin:0 0 12px}
+.alert{background:var(--pink);color:var(--pinkink);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.alert h3{margin:0 0 4px;font-size:17px}
+.alert ul{margin:0;padding-left:20px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sum b{display:block;font-size:17px}
+.sum span{font-size:13px;color:var(--mut)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.sec h3{margin:0 0 4px;font-size:15px;color:var(--emd);letter-spacing:1.2px;text-transform:uppercase}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin:3px 0}
+sup a{color:var(--emd);font-weight:700;text-decoration:none;font-size:12px;padding:0 1px}
+.refs{font-size:14px;color:var(--mut)}
+.refs ol{padding-left:22px}
+.refs li{margin:4px 0}
+.refs a{color:var(--emd)}
+.note{font-size:14px;color:var(--mut)}
+.disc{border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin:14px 0}
+h2.t{font:700 clamp(26px,3.6vw,34px)/1.1 'Playfair Display',Georgia,serif;margin:24px 0 8px}
+.pane{padding-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}
+.pc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;text-align:left;font-weight:400;cursor:pointer;color:var(--ink);font:inherit;width:100%}
+.pc:hover{border-color:var(--em)}
+.pc b{font-size:18px}
+.pc span{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--emd);width:max-content}
+.tag.off{background:var(--pink);color:var(--pinkink)}
+.empty{background:var(--soft);border-radius:16px;padding:24px;margin-top:12px}
+.empty h3{margin:0 0 6px;font-size:22px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.fl .w{grid-column:1/-1}
+.box{background:var(--soft);border-radius:16px;padding:14px 16px;margin:14px 0}
+.box h3{margin:0 0 8px;font-size:19px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.big b{display:block;font-size:30px;line-height:1.1}
+.big span{font-size:14px;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.tl time{font-weight:700}
+.tl pre{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0 0}
+.tl details{border:0;padding:0}
+.tl summary{font-size:14px;font-weight:700;min-height:32px;color:var(--emd)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--em)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.res{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.res.bad{border-color:#c8102e}
+.res.ok{border-color:var(--em)}
+.res b{font-size:34px;display:block;line-height:1.1}
+.res h4{margin:0;font-size:14px;color:var(--mut);font-weight:700}
+.bq{border-top:1px solid var(--line);padding:12px 0}
+.bq h4{margin:0 0 6px;font-size:17px}
+.score{font-size:64px;font-weight:800;line-height:1;color:var(--emd)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin-top:12px}
+.lib article{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.lib h3{margin:0;font-size:18px}
+.lib p{margin:6px 0 0;font-size:15px}
+.lib p b{color:var(--emd)}
+pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.thumbs figure{margin:0;display:grid;gap:4px;width:130px}.thumbs img,.fts img{width:130px;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.thumbs button{min-height:36px;padding:4px 8px;font-size:14px}.fts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.fts img{width:96px;height:96px}
+#jump{position:fixed;right:16px;bottom:16px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(min-width:960px){#jump{display:none}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mono" id="mono" aria-hidden="true">PF</div><div class="bt"><b id="bName">Paolla Ananda Oliveira Fehlberg Freitas</b><span id="bSub">Enfermeira · COREN-MG 969017</span></div><button type="button" id="editBrand" aria-expanded="false">Editar marca</button></div>
+  <form id="brandForm" hidden><label>Nome<input type="text" id="bfN"></label><label>Profissão<input type="text" id="bfP"></label><label>COREN<input type="text" id="bfC" placeholder="COREN-MG 000.000"></label><button type="submit" class="p">Salvar</button></form>
+  <h1>Prescrição de curativos</h1>
+  <p class="hello" id="hello">Fichas, avaliação da ferida e conduta com referências. Apoio à decisão: não substitui o julgamento clínico.</p>
+  <nav id="tabs" aria-label="Seções">
+    <a href="#pacientes">Pacientes</a><a href="#ficha" id="navFicha" hidden>Ficha do paciente</a><a href="#prescrever">Consulta e conduta</a><a href="#laserterapia">Laserterapia</a><a href="#laser">Sessão de laser</a><a href="#encaminhar">Encaminhamento</a><a href="#braden">Braden</a><a href="#itb">ITB</a><a href="#protocolos">Protocolos</a><a href="#coberturas">Coberturas</a>
+  </nav>
+</header>
+<div class="wrap curbar">
+  <div id="pbar" hidden><b id="pbn"></b><span id="pbi"></span><a class="btn" href="#ficha">Ficha</a><button type="button" id="trocar">Trocar paciente</button><button type="button" id="pbAlta">Dar alta</button></div>
+  <div id="psel"><label for="cur">Paciente em atendimento</label> <select id="cur"></select></div>
+  <span id="store"></span>
+</div>
+
+<section class="view wrap pane" id="v-pacientes">
+  <div id="plist">
+    <h2 class="t">Pacientes</h2>
+    <div class="bar">
+      <input type="search" id="busca" placeholder="Buscar por nome ou local" style="max-width:320px">
+      <select id="fstat" style="max-width:180px"><option value="">Todos os status</option><option>Ativo</option><option>Alta (cicatrizada)</option><option>Internado</option><option>Suspenso</option><option>Óbito</option></select>
+      <button type="button" class="p" id="novo">Novo paciente</button>
+      <label class="btn" for="imp">Importar fichas (.json)</label><input type="file" id="imp" accept=".json,application/json" hidden>
+      <button type="button" id="bkp">Copiar backup</button>
+      <button type="button" id="shSync">Sincronizar agora</button>
+    </div><p class="note" id="shNote" aria-live="polite"></p>
+    <details id="conn"><summary>Conexão com a planilha e backup <small>faça uma vez em cada aparelho</small></summary>
+      <div class="row"><label>Endereço do script da planilha<input type="text" id="cUrl" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url"></label><label>Chave<input type="text" id="cKey" autocomplete="off"></label></div>
+      <div class="bar"><button type="button" class="g2" id="cSave">Salvar e testar</button></div>
+      <label class="lab" for="pasteTxt">Trazer fichas da versão antiga: cole aqui o texto do “Copiar backup”</label><textarea id="pasteTxt" rows="3"></textarea>
+      <div class="bar"><button type="button" id="pasteImp">Importar texto colado</button></div>
+    </details>
+    <div id="lista"></div>
+  </div>
+</section>
+<section class="view wrap pane" id="v-ficha" hidden><div id="pdet"></div></section>
+
+
+<section class="view" id="v-prescrever" hidden>
+<div class="wrap">
+<main>
+<form id="f" autocomplete="off">
+  <div class="pban" id="fpac"></div>
+  <fieldset>
+    <legend>Relato da consulta <small>opcional</small></legend>
+    <textarea id="relato" rows="3" placeholder="Anotações da visita. No tablet, use o microfone do teclado para ditar."></textarea>
+    <div class="bar"><label class="btn" for="fotos">Adicionar fotos</label><input type="file" id="fotos" accept="image/*" multiple hidden><span>Até 6 fotos, com régua e boa luz.</span></div>
+    <div class="thumbs" id="thumbs"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Data da avaliação <small>o paciente é escolhido no topo da página</small></legend>
+    <div class="row">
+      <label>Data<input type="date" id="data" name="data"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tipo de ferida (etiologia)</legend>
+    <div class="g" id="g-etio"></div>
+    <div class="sub" id="s-lpp" hidden><span class="lab">Estágio da lesão por pressão (NPIAP)</span><div class="g" id="g-lpp"></div></div>
+    <div class="sub" id="s-queim" hidden>
+      <span class="lab">Profundidade</span><div class="g" id="g-qg"></div>
+      <div class="row" style="margin-top:10px"><label>Superfície corporal queimada (%)<input type="number" id="scq" name="scq" min="0" max="100" step="0.5" inputmode="decimal"></label></div>
+      <span class="lab">Critérios de gravidade</span><div class="g" id="g-qc"></div>
+    </div>
+    <div class="sub" id="s-cir" hidden><span class="lab">Situação da ferida cirúrgica</span><div class="g" id="g-cir"></div></div>
+    <div class="sub" id="s-st" hidden><span class="lab">Tipo de lesão por fricção (ISTAP)</span><div class="g" id="g-st"></div></div>
+    <div class="sub" id="s-dai" hidden><span class="lab">Dermatite associada à incontinência (GLOBIAD)</span><div class="g" id="g-dai"></div></div>
+    <label class="lab" for="loc">Localização</label>
+    <select id="loc" name="loc"></select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Leito: tecido predominante <small>T do TIMERS</small></legend>
+    <div class="g" id="g-tec"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Exsudato <small>M do TIMERS</small></legend>
+    <div class="g" id="g-exs"></div>
+    <div id="w-ext"><span class="lab">Aspecto</span>
+    <div class="g" id="g-ext"></div></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Sinais de infecção e biofilme <small>I do TIMERS</small></legend>
+    <div class="g" id="g-inf"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bordas <small>E do TIMERS</small></legend>
+    <div class="g" id="g-bor"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Pele perilesional <small>S do TIMERS</small></legend>
+    <div class="g" id="g-per"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dor e medidas</legend>
+    <label class="lab" for="dor">Dor (escala 0 a 10): <b id="dorv">0</b></label>
+    <input type="range" id="dor" name="dor" min="0" max="10" value="0">
+    <div class="row">
+      <label>Comprimento (cm)<input type="number" id="comp" name="comp" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Largura (cm)<input type="number" id="larg" name="larg" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Profundidade (cm)<input type="number" id="prof" name="prof" min="0" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>Área na medição anterior (cm²)<input type="number" id="aant" name="aant" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Semanas desde essa medição<input type="number" id="sem" name="sem" min="0" step="1" inputmode="numeric"></label>
+      <label>Tempo de ferida (semanas)<input type="number" id="evol" name="evol" min="0" step="1" inputmode="numeric"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Fatores do paciente <small>R do TIMERS</small></legend>
+    <div class="row">
+      <label>ITB (opcional)<input type="number" id="itb" name="itb" min="0.1" max="2" step="0.01" inputmode="decimal" placeholder="deixe em branco se não medir"><small class="note">Sem Doppler, deixe em branco e marque os pulsos: a conduta usa a avaliação clínica.</small></label>
+    </div>
+    <span class="lab">Pulsos pediosos/tibiais</span>
+    <div class="g" id="g-pul"></div>
+    <span class="lab">Condições presentes</span>
+    <div class="g" id="g-fat"></div>
+  </fieldset>
+
+  <details id="estoque">
+    <summary>Coberturas disponíveis na sua UBS <small id="nst"></small></summary>
+    <p class="note">Desmarque o que não há no estoque. A prescrição escolhe a primeira opção disponível e indica a alternativa. A lista fica guardada neste navegador.</p>
+    <div class="g" id="g-st2"></div>
+  </details>
+</form>
+
+<section id="out">
+  <div id="res"></div>
+  <div class="bar">
+    <button type="button" class="p" id="copiar">Copiar prescrição</button>
+    <button type="button" class="g2" id="salvar">Lançar consulta na ficha</button>
+    <button type="button" id="gerEnc">Gerar encaminhamento</button>
+  </div>
+  <p class="disc">Ferramenta de apoio à decisão clínica, construída a partir das diretrizes listadas abaixo. A conduta final é do profissional que avaliou o paciente (Resolução Cofen nº 787/2025). Antibióticos sistêmicos, corticoides e analgésicos dependem de prescrição médica. A disponibilidade de coberturas varia por município.</p>
+  <div class="refs">
+    <h3>Referências</h3>
+    <ol id="refs"></ol>
+  </div>
+</section>
+</main>
+</div>
+<button type="button" id="jump" class="p">Ver conduta</button>
+</section>
+
+<section class="view wrap pane" id="v-itb" hidden>
+  <h2 class="t">Índice tornozelo-braço</h2>
+  <p class="note">Doppler portátil, paciente deitado 10 min. Digite as pressões sistólicas (mmHg). O ITB para decidir compressão usa a maior pressão do tornozelo; o rastreio de doença arterial (DAP) usa a menor.</p>
+  <div class="row">
+    <label>Braquial direito<input type="number" id="i-bd" inputmode="numeric"></label>
+    <label>Braquial esquerdo<input type="number" id="i-be" inputmode="numeric"></label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label>Tibial posterior D<input type="number" id="i-td" inputmode="numeric"></label>
+    <label>Pediosa D<input type="number" id="i-pd" inputmode="numeric"></label>
+    <label>Tibial posterior E<input type="number" id="i-te" inputmode="numeric"></label>
+    <label>Pediosa E<input type="number" id="i-pe" inputmode="numeric"></label>
+  </div>
+  <div id="itbres" style="margin-top:14px"></div>
+  <div class="bar">
+    <button type="button" id="itbD">Levar ITB direito ao prescritor</button>
+    <button type="button" id="itbE">Levar ITB esquerdo ao prescritor</button>
+    <button type="button" class="p" id="itbSave">Salvar na ficha</button>
+  </div>
+  <p class="note">Referências: ESVS 2022 (doença venosa), IWGDF 2023 (DAP no diabetes), Global Vascular Guidelines 2019. ITB acima de 1,3 indica artérias incompressíveis: pedir índice hálux-braço ou Doppler arterial.</p>
+</section>
+
+<section class="view wrap pane" id="v-laserterapia" hidden>
+  <h2 class="t">Laserterapia</h2>
+  <p class="note" style="max-width:72ch">Pacientes em acompanhamento com laser de baixa intensidade, a próxima sessão sugerida (2 a 3 por semana) e quem precisa de atenção. A elegibilidade aparece em cada consulta e avaliação.</p>
+  <div id="lzlist"></div>
+</section>
+<section class="view wrap pane" id="v-laser" hidden>
+  <h2 class="t">Sessão de laser</h2>
+  <div id="l-cond"></div>
+  <div class="row"><label>Modalidade<select id="l-mod"><option value="fbm">Fotobiomodulação (FBM)</option><option value="apdt">Terapia fotodinâmica antimicrobiana (aPDT)</option></select></label></div>
+  <div class="box" id="l-apdt" hidden><h3>aPDT com azul de metileno</h3>
+    <p class="note">A aPDT combina o azul de metileno, a luz vermelha de 660 nm e o oxigênio para reduzir a carga microbiana. Complementa o tratamento da infecção; não o substitui.</p>
+    <div class="g" id="l-steps"></div>
+    <div class="row" style="margin-top:10px">
+      <label>Azul de metileno: concentração conferida no rótulo<input type="text" id="l-amc" placeholder="ex.: conforme rótulo e protocolo"></label>
+      <label>Tempo de pré-irradiação (min)<input type="number" id="l-pi" value="5" min="0" step="1" inputmode="numeric"></label>
+    </div>
+  </div>
+  <div class="g" id="l-pre" hidden></div>
+  <h3 style="margin-top:18px">Segurança</h3>
+  <div id="l-saf"></div>
+  <details id="l-cid"><summary>Ajustar manualmente <small>só se algo não estiver na ficha</small></summary><div class="g" id="l-ci"></div></details>
+  <h3 style="margin-top:18px">Medidas da lesão</h3>
+  <div class="row">
+    <label>Comprimento (cm)<input type="number" id="l-c" step="0.1" inputmode="decimal"></label>
+    <label>Largura (cm)<input type="number" id="l-l" step="0.1" inputmode="decimal"></label>
+  </div>
+  <div class="bar"><button type="button" id="l-med">Usar medidas da última avaliação</button></div>
+  <h3>Protocolo individualizado</h3>
+  <p class="note">Reavaliar a resposta e ajustar a cada sessão.</p>
+  <div class="row">
+    <label>Objetivo terapêutico<select id="l-obj"><option>Reparo tecidual</option><option>Modulação da dor</option><option>Modulação do processo inflamatório</option><option>Redução de edema</option><option>Alteração neurossensorial</option></select></label>
+    <label>Tecido-alvo<select id="l-alvo"><option>Leito da ferida (superficial)</option><option>Bordas</option><option>Pele perilesional</option><option>Tecido profundo / trajeto nervoso</option></select></label>
+    <label>Resposta desde a sessão anterior<select id="l-resp"><option>Primeira sessão</option><option>Melhorou</option><option>Sem mudança</option><option>Piorou</option></select></label>
+  </div>
+  <p class="note" id="l-sug"></p>
+  <h3>Parâmetros</h3>
+  <div class="row">
+    <label>Leito: luz<select id="l-wl"><option>Vermelho 660 nm</option><option>Infravermelho 808 nm</option></select></label>
+    <label>Leito: energia por ponto (J)<input type="number" id="l-jl" step="0.5" value="1" inputmode="decimal"></label>
+    <label>Borda: luz<select id="l-wb"><option>Vermelho 660 nm</option><option>Infravermelho 808 nm</option></select></label>
+    <label>Borda: energia por ponto (J)<input type="number" id="l-jb" step="0.5" value="1" inputmode="decimal"></label>
+    <label>Potência do aparelho (mW)<input type="number" id="l-mw" step="10" value="100" inputmode="numeric"></label>
+    <label>Distância entre pontos da borda (cm)<input type="number" id="l-esp" step="0.5" value="2" inputmode="decimal"></label>
+  </div>
+  <details id="l-eq"><summary>Equipamento <small>rastreabilidade</small></summary>
+    <div class="row"><label>Modelo<input type="text" id="l-mod2" value="Recover (MM Optics)"></label><label>Registro/notificação Anvisa<input type="text" id="l-anv" value="80051420022"></label><label>Número de série<input type="text" id="l-ser"></label></div>
+    <p class="note">Antes do primeiro uso: conferir o kit (equipamento, óculos de proteção do profissional e do usuário, fonte, base de carregamento, manual, pulseira de FBM vascular, necessaire), a carga e o POP do serviço. Toque em “Guardar meu protocolo” para lembrar estes dados.</p>
+  </details>
+  <label class="lab" for="l-obs">Observações da sessão</label><textarea id="l-obs" rows="2"></textarea>
+  <div id="l-res" style="margin-top:12px"></div>
+  <div class="bar"><button type="button" class="p" id="l-save">Salvar sessão na ficha</button><button type="button" id="l-copy">Copiar registro</button><button type="button" id="l-proto">Guardar meu protocolo</button></div>
+  <div class="box"><h3>Como aplicar</h3><ul>
+    <li>Limpar a ferida antes (SF 0,9%); retirar pomadas e coberturas opacas do leito.</li>
+    <li>Ponteira protegida com filme PVC, em contato leve e perpendicular; técnica pontual, 1 ponto por cm² no leito e pontos ao redor da borda, a cerca de 1 cm dela.</li>
+    <li>Vermelho (600–700 nm) atua em tecido superficial e cicatrização; infravermelho (780–950 nm) em tecido profundo, dor e edema.</li>
+    <li>Óculos de proteção para paciente, profissional e acompanhante. Desinfetar a ponteira com álcool 70% após cada uso.</li>
+    <li>Exemplo de parâmetros do curso: 660 nm, 100 mW, área de 1 cm², 6 J, 60 s por ponto. A mesma indicação pode pedir protocolos diferentes: ajuste ao paciente.</li>
+    <li>Frequência mais citada: 2 a 3 sessões por semana. Medir a ferida a cada 1–2 semanas; sem redução de área em 4 semanas, rever a conduta.</li>
+  </ul><p class="note">Fontes: Parecer Coren-MS nº 02/2025 (laserterapia em feridas); Zhou Y et al. Wound Repair Regen. 2021;29(1):34–44, <a href="https://doi.org/10.1111/wrr.12871" target="_blank" rel="noopener">doi:10.1111/wrr.12871</a>; Hu X et al. PeerJ. 2025;13:e19809, <a href="https://doi.org/10.7717/peerj.19809" target="_blank" rel="noopener">doi:10.7717/peerj.19809</a>; Taha N et al. Cureus. 2024;16(10):e72542, <a href="https://doi.org/10.7759/cureus.72542" target="_blank" rel="noopener">doi:10.7759/cureus.72542</a>. As revisões mostram redução de área e de dor, mas não definem os parâmetros ideais.</p></div>
+</section>
+
+<section class="view wrap pane" id="v-braden" hidden>
+  <h2 class="t">Escala de Braden</h2>
+  <div class="side">
+    <div id="bq"></div>
+    <div><div class="box" id="bres"></div>
+      <div class="bar"><button type="button" class="p" id="brSave">Salvar na ficha</button><button type="button" id="brCopy">Copiar resultado</button></div>
+      <p class="note">Versão em português validada por Paranhos e Santos (1999). Pontos de corte: 19 a 23 sem risco, 15 a 18 baixo, 13 a 14 moderado, 10 a 12 alto, 9 ou menos muito alto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap pane" id="v-encaminhar" hidden>
+  <h2 class="t">Encaminhamento</h2>
+  <p class="note">Preenchido a partir da última avaliação feita no prescritor. Revise e ajuste antes de copiar.</p>
+  <div class="fl">
+    <label>Paciente<input type="text" id="e-pac"></label>
+    <label>Identificação (idade, CNS)<input type="text" id="e-id"></label>
+    <label>Encaminhar para<select id="e-dest"></select></label>
+    <label>Caráter<select id="e-car"><option>Eletivo</option><option>Prioritário</option><option>Urgente</option></select></label>
+    <label class="w">Motivo / achados<textarea id="e-mot"></textarea></label>
+    <label class="w">Lesão (localização, tempo, medidas)<textarea id="e-les"></textarea></label>
+    <label class="w">Conduta de enfermagem já instituída<textarea id="e-cond"></textarea></label>
+    <label>Profissional<input type="text" id="e-prof"></label>
+    <label>COREN<input type="text" id="e-coren"></label>
+  </div>
+  <h3>Texto do encaminhamento</h3>
+  <pre class="out" id="e-out"></pre>
+  <div class="bar"><button type="button" class="p" id="eCopy">Copiar encaminhamento</button><button type="button" id="eSave">Salvar na ficha</button></div>
+</section>
+
+<section class="view wrap pane" id="v-protocolos" hidden>
+  <h2 class="t">Protocolos</h2>
+  <p class="note" style="max-width:75ch">A mesma base que decide a conduta das consultas, aberta para consulta. Escolha o tipo de ferida: a tabela mostra a cobertura indicada para cada tecido e exsudato (com o estoque marcado da UBS), e abaixo vêm os cuidados fixos e o protocolo de laser.</p>
+  <div class="row"><label>Tipo de ferida<select id="pr-etio"></select></label><label id="pr-subw">Situação<select id="pr-sub"></select></label><label>Infecção<select id="pr-inf"><option value="">Sem sinais</option><option value="loc">Infecção local</option><option value="bio">Biofilme provável</option></select></label></div>
+  <div id="pr-out"></div>
+</section>
+
+<section class="view wrap pane" id="v-coberturas" hidden>
+  <h2 class="t">Coberturas e soluções</h2>
+  <input type="search" id="lbusca" placeholder="Buscar: infectada, necrose, odor, venosa…" style="max-width:420px">
+  <div class="lib" id="lib"></div>
+</section>
+
+<div id="toast" role="status"></div>
+<footer class="sig" id="sig"></footer>
+<script>
+{
+const REFS={
+cofen:['Conselho Federal de Enfermagem. Resolução Cofen nº 787/2025: atuação da equipe de enfermagem na promoção, prevenção, tratamento e reabilitação de pessoas com lesões cutâneas (revoga a Res. 567/2018).','https://www.cofen.gov.br/resolucao-cofen-no-787-de-21-de-agosto-de-2025'],
+timers:['Atkin L, et al. Implementing TIMERS: the race against hard-to-heal wounds. J Wound Care. 2019;28(Sup3a):S1–S50.','https://doi.org/10.12968/jowc.2019.28.Sup3a.S1'],
+hyg:['Murphy C, et al. Defying hard-to-heal wounds with an early antibiofilm intervention strategy: wound hygiene. J Wound Care. 2020;29(Sup3b):S1–S28.','https://doi.org/10.12968/jowc.2020.29.Sup3b.S1'],
+iwii:['International Wound Infection Institute (IWII). Wound Infection in Clinical Practice: Principles of Best Practice. 3ª ed. 2022.','https://woundinfection-institute.com/'],
+exud:['World Union of Wound Healing Societies (WUWHS). Consensus Document: Wound exudate, effective assessment and management. Wounds International, 2019.','https://www.woundsinternational.com/'],
+npiap:['EPUAP/NPIAP/PPPIA. Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline. The International Guideline. 2019.','https://internationalguideline.com/'],
+iwgdfH:['Chen P, et al. Guidelines on interventions to enhance healing of foot ulcers in people with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3644.','https://pubmed.ncbi.nlm.nih.gov/37232034/'],
+iwgdfI:['Senneville É, et al. IWGDF/IDSA guidelines on the diagnosis and treatment of diabetes-related foot infections (IWGDF/IDSA 2023). Diabetes Metab Res Rev. 2024;40(3):e3687.','https://iwgdfguidelines.org/'],
+iwgdfO:['Bus SA, et al. Guidelines on offloading foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3647.','https://iwgdfguidelines.org/'],
+gvg:['Conte MS, et al. Global vascular guidelines on the management of chronic limb-threatening ischemia. J Vasc Surg. 2019;69(6S):3S–125S.','https://doi.org/10.1016/j.jvs.2019.02.016'],
+esvs:['De Maeseneer MG, et al. European Society for Vascular Surgery (ESVS) 2022 Clinical Practice Guidelines on the management of chronic venous disease of the lower limbs. Eur J Vasc Endovasc Surg. 2022;63(2):184–267.','https://doi.org/10.1016/j.ejvs.2021.12.024'],
+cochc:['O’Meara S, et al. Compression for venous leg ulcers. Cochrane Database Syst Rev. 2012;(11):CD000265.','https://doi.org/10.1002/14651858.CD000265.pub3'],
+deisc:['World Union of Wound Healing Societies (WUWHS). Consensus Document: Surgical wound dehiscence, improving prevention and outcomes. Wounds International, 2018.','https://www.woundsinternational.com/'],
+istap:['LeBlanc K, et al. Best practice recommendations for the prevention and management of skin tears in aged skin (ISTAP). Wounds International, 2018.','https://www.woundsinternational.com/'],
+globiad:['Beeckman D, et al. The Ghent Global IAD Categorisation Tool (GLOBIAD). Skin Integrity Research Group, Ghent University, 2017.','https://www.ucvvgent.be/'],
+isbi:['ISBI Practice Guidelines Committee. ISBI Practice Guidelines for Burn Care. Burns. 2016;42(5):953–1021.','https://doi.org/10.1016/j.burns.2016.05.013'],
+msq:['Brasil. Ministério da Saúde. Cartilha para tratamento de emergência das queimaduras. Brasília: MS, 2012.','https://bvsms.saude.gov.br/bvs/publicacoes/cartilha_tratamento_emergencia_queimaduras.pdf'],
+mspd:['Brasil. Ministério da Saúde. Manual do pé diabético: estratégias para o cuidado da pessoa com doença crônica. Brasília: MS, 2016.','https://bvsms.saude.gov.br/bvs/publicacoes/manual_do_pe_diabetico.pdf'],
+mshan:['Brasil. Ministério da Saúde. Manual de condutas para tratamento de úlceras em hanseníase e diabetes. 2ª ed. Brasília: MS, 2008.','https://bvsms.saude.gov.br/bvs/publicacoes/manual_feridas_final.pdf'],
+inca:['Brasil. Instituto Nacional de Câncer (INCA). Tratamento e controle de feridas tumorais e úlceras por pressão no câncer avançado. Série Cuidados Paliativos. Rio de Janeiro: INCA, 2009.','https://bvsms.saude.gov.br/bvs/publicacoes/inca/Feridas_Tumorais.pdf'],
+pin:['Lethaby A, Temple J, Santy-Tomlinson J. Pin site care for preventing infections associated with external bone fixators and pins. Cochrane Database Syst Rev. 2013;(12):CD004551.','https://doi.org/10.1002/14651858.CD004551.pub3'],
+pap:['Leite AP, et al. Uso e efetividade da papaína no processo de cicatrização de feridas: uma revisão sistemática. Rev Gaúcha Enferm. 2012;33(3):198–207.','https://doi.org/10.1590/S1983-14472012000300026'],
+braden:['Paranhos WY, Santos VLCG. Avaliação de risco para úlceras de pressão por meio da Escala de Braden na língua portuguesa. Rev Esc Enferm USP. 1999;33(nº esp):191–206.','https://www.ee.usp.br/reeusp/upload/pdf/799.pdf'],
+laser:['Zhou Y, et al. Efficacy of low-level light therapy for improving healing of diabetic foot ulcers: a systematic review and meta-analysis of randomized controlled trials. Wound Repair Regen. 2021;29(1):34–44.','https://doi.org/10.1111/wrr.12871'],
+laser2:['Hu X, et al. Comparison of the efficacy of 12 interventions in the treatment of diabetic foot ulcers: a network meta-analysis. PeerJ. 2025;13:e19809.','https://doi.org/10.7717/peerj.19809'],
+age:['Ferreira AM, et al. Utilização dos ácidos graxos no tratamento de feridas: uma revisão integrativa da literatura nacional. Rev Esc Enferm USP. 2012;46(3):752–760.','https://doi.org/10.1590/S0080-62342012000300030']
+};
+
+const P={
+af:['AGE (ácidos graxos essenciais, ex. Dersani)',1],
+hg:['Hidrogel',3],
+alg:['Alginato de cálcio (placa ou fita)',7],
+carv:['Carvão ativado com prata',7],
+espag:['Espuma com prata',7],
+phmbg:['Gel de PHMB',3],
+sulf:['Sulfadiazina de prata 1%',1],
+pap:['Papaína gel',1],
+col:['Colagenase pomada',1],
+hc:['Hidrocoloide placa',7],
+esp:['Espuma de poliuretano',7],
+rayon:['Gaze não aderente (rayon ou petrolato)',3],
+filme:['Filme transparente de poliuretano',7],
+unna:['Bota de Unna',7],
+phmbs:['Solução de PHMB para limpeza',0],
+clx:['Clorexidina aquosa 0,2%',0],
+barr:['Creme barreira (óxido de zinco) ou película protetora sem álcool',0],
+oleo:['Óleo de girassol / hidratante com AGE para pele íntegra',0],
+metro:['Metronidazol gel 0,8% (prescrição médica)',1],
+gaze:['Gaze estéril + atadura de crepe',0],
+compr:['Atadura de compressão / meia elástica',0]
+};
+const DEF_OFF=['espag','phmbg','esp','filme','phmbs','metro'];
+
+const OPT={
+etio:[['venosa','Úlcera venosa'],['arterial','Úlcera arterial'],['mista','Úlcera mista'],['pd','Pé diabético'],['lpp','Lesão por pressão'],['queim','Queimadura'],['cir','Ferida cirúrgica'],['trauma','Traumática / escoriação'],['skin','Lesão por fricção (skin tear)'],['dai','Dermatite por incontinência'],['neo','Ferida neoplásica'],['han','Úlcera de hanseníase'],['pino','Fixador externo / pinos'],['outra','Outra']],
+lpp:[['1','Estágio 1'],['2','Estágio 2'],['3','Estágio 3'],['4','Estágio 4'],['nc','Não classificável'],['tp','Tissular profunda']],
+qg:[['1','1º grau'],['2s','2º grau superficial'],['2p','2º grau profundo'],['3','3º grau']],
+qc:[['face','Face, mãos, pés, genitália, períneo ou articulações'],['circ','Circunferencial'],['eletr','Elétrica ou química'],['inal','Suspeita de lesão inalatória'],['idade','Criança <12 ou idoso >65 anos'],['comorb','Comorbidade grave']],
+cir:[['fechada','Fechada (1ª intenção)'],['deisc','Deiscência'],['evisc','Evisceração / fáscia exposta']],
+st:[['1','Tipo 1: sem perda de retalho'],['2','Tipo 2: perda parcial'],['3','Tipo 3: perda total']],
+dai:[['1','Categoria 1: eritema persistente'],['2','Categoria 2: perda de pele'],['fungo','Sinais de candidíase']],
+tec:[['epit','Epitelização'],['gran','Granulação'],['hiper','Hipergranulação'],['esf','Esfacelo'],['nu','Necrose úmida'],['ns','Necrose seca (escara)']],
+exs:[['aus','Ausente'],['baixo','Baixo'],['mod','Moderado'],['alto','Alto']],
+ext:[['ser','Seroso'],['sang','Sanguinolento'],['serop','Seropurulento'],['pur','Purulento']],
+inf:[['dorA','Aumento da dor'],['erit','Eritema perilesional'],['calor','Calor local'],['edL','Edema local'],['odor','Odor fétido'],['purul','Pus'],['friav','Granulação friável / sangra fácil'],['pontes','Pontes epiteliais / bolsões'],['atraso','Sem melhora há 2+ semanas'],['esfR','Esfacelo que volta após limpeza'],['cel','Celulite > 2 cm da borda'],['linf','Linfangite'],['crep','Crepitação / gangrena úmida'],['osso','Osso, tendão exposto ou toque ósseo'],['sist','Febre, calafrios ou confusão']],
+bor:[['ader','Aderidas, regulares'],['macer','Maceradas'],['epib','Enroladas (epíbole)'],['desc','Descolamento / túnel / cavidade'],['hq','Calosidade / hiperqueratose']],
+per:[['int','Íntegra'],['macer','Macerada'],['derm','Eritema / eczema'],['ress','Ressecada / descamativa'],['lipo','Hiperpigmentação / endurecida'],['ed','Edema']],
+pul:[['palp','Palpáveis'],['dim','Diminuídos'],['aus','Ausentes'],['na','Não avaliados']],
+fat:[['dm','Diabetes'],['dorRep','Dor em repouso / ao elevar a perna'],['acam','Acamado / mobilidade reduzida'],['desn','Desnutrição / perda de peso'],['tab','Tabagismo'],['anti','Anticoagulante'],['imun','Corticoide / imunossupressão'],['sangr','Sangramento ativo'],['inc','Incontinência']]
+};
+const LOC=[['','Selecione'],['perna','Perna / maléolo'],['planta','Pé: planta'],['dedos','Pé: dedos / dorso'],['calc','Calcâneo (calcanhar)'],['sacral','Sacral / coccígea'],['troc','Trocânter / quadril'],['isq','Isquiática'],['abd','Abdome / tórax'],['ms','Membro superior / mão'],['face','Face / cabeça'],['perineo','Períneo / glútea'],['outro','Outra']];
+const MULTI=new Set(['qc','inf','bor','per','fat','dai']);
+
+const $=s=>document.querySelector(s);
+const fmt=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:2});
+const chip=(n,v,t,multi,red)=>`<label class="chip${red?' red':''}"><input type="${multi?'checkbox':'radio'}" name="${n}" value="${v}" id="${n}-${v}">${t}</label>`;
+const REDS=new Set(['cel','linf','crep','osso','sist','sangr','dorRep','evisc']);
+for(const k in OPT){const el=$('#g-'+k);if(el)el.innerHTML=OPT[k].map(([v,t])=>chip(k,v,t,MULTI.has(k),REDS.has(v))).join('')}
+$('#loc').innerHTML=LOC.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('#g-st2').innerHTML=Object.entries(P).map(([k,[n]])=>chip('stock',k,n,true)).join('');
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem('curativo-estoque'))}catch(e){}
+for(const el of document.querySelectorAll('input[name=stock]'))el.checked=saved?saved.includes(el.value):!DEF_OFF.includes(el.value);
+
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('#data').value=today();
+
+function read(){
+  const f=$('#f'),fd=new FormData(f),s={};
+  for(const k in OPT){s[k]=MULTI.has(k)?new Set(fd.getAll(k)):(fd.get(k)||'')}
+  s.stock=new Set(fd.getAll('stock'));
+  for(const k of ['scq','comp','larg','prof','aant','sem','evol','itb','dor']){const v=parseFloat(fd.get(k));s[k]=isNaN(v)?null:v}if(s.itb!==null&&s.itb<=0)s.itb=null;
+  s.loc=fd.get('loc')||'';s.nome=curName();s.braden=curBraden();s.data=fd.get('data')||'';
+  return s;
+}
+
+function engine(s){
+  const R={alert:[],limp:[],desb:[],prim:[],sec:[],peri:[],freq:[],adj:[],enc:[],reav:[]};
+  const add=(k,t,...r)=>R[k].push({t,r});
+  const used=[];
+  const pick=ids=>{const ok=ids.filter(i=>s.stock.has(i)&&P[i]);const id=ok[0]||ids[0];used.push(id);
+    let t=P[id][0];if(!ok.length)t+=' (não marcada como disponível: solicitar ou usar o substituto mais próximo)';else if(ok[1])t+=`; alternativa: ${P[ok[1]][0]}`;return t};
+  const e=s.etio,inf=s.inf,tec=s.tec||'',exs=s.exs||'',has=(set,...v)=>v.some(x=>set.has(x));
+  const wet=exs==='mod'||exs==='alto';
+  const sum={};
+
+  // Infecção (IWII 2022)
+  const evid=['erit','calor','edL','odor','purul'].filter(x=>inf.has(x)).length;
+  const enc=['dorA','friav','pontes','atraso'].filter(x=>inf.has(x)).length+(tec==='hiper'?1:0);
+  let il='Sem sinais';
+  if(inf.has('sist'))il='Sistêmica';
+  else if(has(inf,'cel','linf','crep'))il='Disseminada';
+  else if(evid>=2||inf.has('purul')||s.ext==='pur'||enc>=3)il='Local';
+  else if((inf.has('atraso')&&(inf.has('esfR')||tec==='esf'))||enc>=2)il='Biofilme provável';
+  const infect=il!=='Sem sinais';
+  sum.inf=il;
+
+  // Perfusão
+  const itb=s.itb;
+  const isqGrave=(itb!==null&&itb<0.5)||s.fat.has('dorRep')||(s.pul==='aus'&&(e==='arterial'||e==='pd'||e==='mista'));
+  const isq=isqGrave||e==='arterial'||(itb!==null&&itb<0.9)||s.pul==='aus';
+  const legs=['venosa','arterial','mista','pd','han'].includes(e)||['perna','planta','dedos','calc'].includes(s.loc);
+  sum.perf=itb!==null?`ITB ${fmt(itb,2)}`:(s.pul?OPT.pul.find(x=>x[0]===s.pul)[1]:'Não avaliada');
+
+  // Área
+  let area=null;if(s.comp&&s.larg)area=s.comp*s.larg;sum.area=area?`${fmt(area)} cm²`:'—';
+  let red=null;if(area!==null&&s.aant)red=(s.aant-area)/s.aant*100;
+
+  // ===== Alertas =====
+  if(inf.has('sist'))add('alert','Sinais sistêmicos de infecção: encaminhar hoje para avaliação médica/urgência (risco de sepse). Antibiótico sistêmico depende de prescrição médica.','iwii','iwgdfI');
+  if(has(inf,'cel','linf'))add('alert','Infecção disseminada (celulite > 2 cm ou linfangite): avaliação médica no mesmo dia para antibiótico sistêmico. Marcar o limite do eritema com caneta para acompanhar.','iwii','iwgdfI');
+  if(inf.has('crep'))add('alert','Crepitação ou gangrena úmida: urgência hospitalar/cirúrgica (suspeita de infecção necrosante).','iwii','iwgdfI');
+  if(inf.has('osso'))add('alert','Osso/tendão exposto ou toque ósseo positivo: suspeita de osteomielite. Encaminhar para avaliação médica (radiografia, VHS/PCR) e ortopedia/vascular.','iwgdfI');
+  if(isqGrave)add('alert','Sinais de isquemia grave (ITB < 0,5, pulsos ausentes ou dor em repouso): encaminhamento prioritário à cirurgia vascular. Não comprimir e não desbridar necrose seca até avaliação.','gvg','iwgdfH');
+  if(s.fat.has('sangr'))add('alert','Sangramento ativo: compressão direta, cobertura hemostática (alginato de cálcio). Se não cessar, encaminhar com urgência; cautela redobrada se em uso de anticoagulante.','inca','exud');
+  if(e==='pd'&&(infect&&il!=='Biofilme provável'))add('alert','Pé diabético com infecção: classificar (IWGDF/IDSA). Infecção leve: avaliação médica em até 24–48 h; moderada ou grave: encaminhamento no mesmo dia.','iwgdfI','mspd');
+  if(e==='cir'&&s.cir==='evisc')add('alert','Evisceração ou fáscia exposta: cobrir com compressa estéril úmida em SF 0,9%, paciente em repouso, e encaminhar imediatamente ao cirurgião/urgência.','deisc');
+  if(e==='queim'){const grave=s.qg==='3'||s.qg==='2p'||(s.scq!==null&&s.scq>=10)||s.qc.size>0;
+    if(grave)add('alert','Queimadura com critério de gravidade: encaminhar a serviço de referência em queimados (2º grau > 20% SCQ em adultos ou > 10% em < 12 e > 65 anos; 3º grau extensa; face, mãos, pés, genitália, períneo ou articulações; elétrica, química, inalatória ou circunferencial; comorbidade grave). 3º grau e 2º profundo extensos costumam precisar de enxerto.','msq','isbi')}
+  if(red!==null&&s.sem>=4&&red<40)add('alert',`Redução de área de ${red.toFixed(0)}% em ${s.sem} semanas (esperado ≥ 40–50% em 4 semanas): reavaliar diagnóstico e plano, investigar biofilme e fatores sistêmicos, considerar encaminhamento a especialista.`,'timers','iwgdfH','esvs');
+  if(s.evol!==null&&s.evol>=12&&!['neo','dai'].includes(e))add('alert','Ferida com 12 semanas ou mais: ferida de difícil cicatrização. Se aspecto atípico (bordas vegetantes, sangramento fácil, dor desproporcional), encaminhar para biópsia.','timers','esvs');
+
+  // ===== Limpeza (Wound hygiene) =====
+  if(e==='queim'){add('limp','Limpar com SF 0,9% ou água corrente em temperatura ambiente; nunca gelo. Manter flictenas íntegras pequenas; remover as rotas e o tecido desvitalizado com técnica asséptica.','msq','isbi')}
+  else if(e==='pino'){add('limp','Pinos: limpar a inserção com clorexidina alcoólica 2% (ou conforme protocolo do ortopedista), removendo crostas com gaze; cada pino com gaze nova.','pin');add('limp','A ferida associada segue as orientações abaixo, com SF 0,9% morno em jato.','hyg')}
+  else if(e==='dai'){add('limp','Limpar a pele com produto de pH próximo ao da pele (sabonete suave ou limpador sem enxágue), sem esfregar; secar com toques. Limpar logo após cada episódio de incontinência.','globiad')}
+  else{
+    add('limp','Irrigar o leito com SF 0,9% morno em jato (seringa de 20 mL com agulha 40×12, pressão de cerca de 8–15 psi). Não friccionar tecido de granulação.','hyg','timers');
+    add('limp','Limpar a pele perilesional (10–20 cm ao redor) com água e sabão neutro, removendo escamas e restos de cobertura.','hyg');
+    if(infect)add('limp',`${pick(['phmbs','clx'])}: deixar compressa embebida sobre o leito por 10–15 min após a irrigação, em toda troca, enquanto houver sinais de infecção ou biofilme.`,'hyg','iwii');
+  }
+
+  // ===== Desbridamento =====
+  const necro=tec==='ns'||tec==='nu'||tec==='esf'||(e==='lpp'&&s.lpp==='nc');
+  if(['dai','skin'].includes(e)||(e==='lpp'&&['1','tp'].includes(s.lpp))){}
+  else if(tec==='ns'&&(isq||(s.loc==='calc'&&!infect))){
+    add('desb','Necrose seca estável em membro isquêmico ou no calcâneo: NÃO desbridar. Manter a escara seca, íntegra e protegida (gaze seca; antisséptico tópico para mantê-la seca, conforme protocolo). Desbridar só se surgir flutuação, eritema, drenagem ou odor, após avaliação vascular.','npiap','gvg','iwgdfH');
+  } else if(necro){
+    if(isq)add('desb','Perfusão suspeita: confirmar ITB/avaliação vascular antes de desbridamento instrumental.','gvg','iwgdfH');
+    if(tec==='ns')add('desb','Necrose seca: amolecer com hidrogel ou colagenase/papaína 10%; escarificar a escara (incisões em grade com lâmina de bisturi) para a pomada penetrar.','pap','timers');
+    add('desb','Desbridamento instrumental conservador (bisturi/tesoura, sem atingir tecido viável) pelo enfermeiro capacitado, em toda troca que houver tecido inviável solto; complementar com autolítico/enzimático. Extensas ou profundas: encaminhar para desbridamento cirúrgico.','cofen','hyg','timers');
+    if(s.fat.has('anti'))add('desb','Em uso de anticoagulante: preferir desbridamento autolítico/enzimático e ter hemostático à mão.','timers');
+  } else if(e==='pd'&&s.bor.has('hq')){}
+  else add('desb','Leito sem tecido inviável: não há indicação de desbridamento nesta troca. Manter a higiene da ferida a cada troca.','hyg');
+  if(s.bor.has('epib'))add('desb','Bordas enroladas (epíbole): avivar as bordas com desbridamento instrumental conservador; suspeitar de biofilme. Se persistir, encaminhar.','hyg','timers');
+  if(s.bor.has('hq')||(e==='pd'&&s.bor.has('hq')))add('desb','Calosidade/hiperqueratose: remover com lâmina (desbridamento instrumental) por profissional capacitado; o calo eleva a pressão sobre a úlcera.','iwgdfH','mspd');
+
+  // ===== Cobertura primária =====
+  let prim='',noSec=false;
+  const avoidOcc=e==='pd'||e==='arterial'||isq||infect;
+  const pick2=ids=>pick(avoidOcc?ids.filter(i=>i!=='hc'):ids);
+  if(e==='dai'){prim='Sem cobertura: '+pick(['barr'])+' em camada fina a cada higiene. Tratar a causa da incontinência.';
+    if(s.dai.has('fungo'))add('prim','Sinais de candidíase: antifúngico tópico (ex. nistatina ou miconazol) conforme prescrição médica, antes da barreira.','globiad');
+    if(s.dai.has('2'))add('prim','Com perda de pele: barreira em película sem álcool ou pasta de óxido de zinco; evitar fraldas oclusivas e camadas múltiplas de forro.','globiad');}
+  else if(e==='lpp'&&s.lpp==='1'){prim='Sem ferida aberta: aliviar a pressão; '+pick(['af','oleo'])+' para hidratar. Espuma de silicone ou filme transparente podem proteger áreas de risco.';}
+  else if(e==='lpp'&&s.lpp==='tp'){prim='Não desbridar. Proteger com '+pick(['af','filme','hc'])+' e aliviar totalmente a pressão no local; reavaliar diariamente, pode evoluir para estágio 3/4.';}
+  else if(e==='queim'){
+    if(s.qg==='1')prim='Sem cobertura: hidratante ('+pick(['oleo','af'])+') e analgesia; evitar exposição solar.';
+    else if(infect||s.qg==='2p'||s.qg==='3')prim=pick(['sulf','espag','carv'])+' em camada de 3–5 mm, coberta com gaze.';
+    else prim=pick(['rayon','sulf','hc','espag'])+' (2º grau superficial limpo: priorizar cobertura não aderente que mantenha a umidade; sulfadiazina se risco de infecção).';
+  }
+  else if(e==='skin'){prim='Realinhar o retalho de pele com gaze/cotonete umedecido (se viável) e cobrir com '+pick(['rayon','hg','esp'])+'. Marcar na cobertura uma seta no sentido da retirada (a favor do retalho). Evitar adesivos e fitas na pele.';
+    if(s.st==='3'||s.st==='2')add('prim','Tipo 2/3: maior chance de atraso; considerar hidrogel para manter o leito úmido.','istap');}
+  else if(e==='neo'){
+    prim=(wet?pick(['alg','carv','esp']):pick(['rayon','hg']))+'; coberturas não aderentes, trocas delicadas, sem fricção.';
+    if(inf.has('odor'))add('prim','Odor: metronidazol tópico (gel 0,8% ou comprimido macerado), conforme prescrição médica, sobre o leito; '+P.carv[0]+' como secundária ajuda a reter o odor.','inca');
+    if(s.fat.has('sangr')||s.ext==='sang')add('prim','Sangramento fácil: alginato de cálcio, irrigar a cobertura com SF antes de retirar. Sangramento persistente: avaliação médica (ex. hemostáticos tópicos).','inca');
+  }
+  else if(e==='cir'&&s.cir==='fechada'){prim='Ferida fechada: curativo seco/filme por 24–48 h; depois pode ficar aberta e ser lavada no banho. Se houver drenagem, '+pick(['gaze','esp'])+' até cessar.';noSec=true;}
+  else{
+    if(infect&&il!=='Biofilme provável'||il==='Biofilme provável'){
+      prim=wet?pick2(['carv','espag','alg']):pick2(['phmbg','hg','sulf']);
+      add('prim','Cobertura antimicrobiana por 2 semanas (“desafio de 2 semanas”): se melhorar, voltar à cobertura conforme o tecido; se não, reavaliar e encaminhar.','iwii','hyg');
+      if(tec==='esf'||tec==='nu')add('prim','Associar '+pick(['pap','col'])+' sobre o tecido inviável enquanto houver esfacelo/necrose.','pap','timers');
+    }
+    else if(tec==='ns'&&(isq||s.loc==='calc'))prim='Manter seca: gaze seca (sem cobertura úmida). Ver desbridamento.';
+    else if(tec==='ns')prim=pick(['col','pap','hg'])+' após escarificação.';
+    else if(tec==='nu')prim=wet?pick2(['pap','alg','col']):pick2(['pap','col','hg']);
+    else if(tec==='esf')prim=wet?pick2(['alg','pap','esp']):pick2(['hg','pap','col']);
+    else if(tec==='hiper')prim=pick2(['esp','espag','carv'])+' com leve compressão; reduzir a umidade. Persistindo, avaliar corticoide tópico ou nitrato de prata por prescrição/protocolo.';
+    else if(tec==='gran')prim=exs==='alto'?pick2(['alg','esp','carv']):exs==='mod'?pick2(['alg','esp','hc']):pick2(['af','hc','rayon','hg']);
+    else if(tec==='epit')prim=pick2(['af','rayon','filme','hc'])+' para proteger o epitélio novo.';
+    else prim='Selecione o tecido predominante para sugerir a cobertura.';
+    if(e==='pd')add('prim','No pé diabético, escolher a cobertura pelo controle do exsudato, conforto e custo; coberturas antimicrobianas só para manejo de infecção, não para acelerar a cicatrização. Para úlcera neuroisquêmica não infectada sem melhora, a diretriz sugere cobertura de sacarose-octassulfato, se disponível.','iwgdfH');
+  }
+  if(prim)R.prim.unshift({t:prim,r:refsPrim(e,tec)});
+  if(s.bor.has('desc')||(s.prof&&s.prof>0.5))add('prim','Cavidade/túnel/descolamento: preencher frouxamente o espaço morto com '+pick(wet?['alg','gaze']:['hg','alg'])+' (fita), sem compactar; registrar a profundidade.','exud','timers');
+  if(s.dor>=4&&!['dai'].includes(e))add('prim','Dor moderada/intensa: preferir coberturas não aderentes ou de silicone, umedecer antes de retirar, irrigar com SF morno. Analgesia 30–60 min antes da troca, conforme prescrição.','timers','exud');
+
+  if(used.includes('pap')){const pc=tec==='ns'||tec==='nu'?'10%':(tec==='esf'||s.ext==='pur')?'4–6%':'2%';add('prim',`Papaína ${pc} para ${(label('tec',tec)||'este tecido').toLowerCase()} (faixa: 2% granulação, 4–6% esfacelo ou exsudato purulento, 10% necrose). Preparar na hora, sem contato com metais; reduzir a concentração conforme o leito limpa.`,'pap')}
+  // ===== Secundária =====
+  if(!['dai'].includes(e)&&!(e==='lpp'&&s.lpp==='1')&&!(e==='queim'&&s.qg==='1')&&!noSec){
+    const selfAd=used.some(u=>['hc','esp','espag','filme'].includes(u))&&!used.some(u=>['pap','col','hg','alg','carv','sulf','af','rayon','phmbg'].includes(u));
+    if(selfAd)add('sec','A cobertura primária já é a camada externa; fixar com atadura se não for autoaderente.');
+    else add('sec',exs==='alto'?'Gaze/compressa absorvente em camadas (ou espuma) + atadura de crepe; trocar a secundária sempre que saturar.':'Gaze estéril seca + atadura de crepe (sem esparadrapo direto na pele frágil).','exud');
+    if((e==='venosa'||e==='mista')&&!isqGrave)add('sec','Sobre o curativo: terapia compressiva (ver medidas adjuvantes).','esvs','cochc');
+  }
+
+  // ===== Pele perilesional =====
+  if(s.per.has('macer')||s.bor.has('macer'))add('peri','Maceração: '+pick(['barr'])+' na pele ao redor; aumentar a absorção da cobertura ou a frequência de troca; não deixar a cobertura passar da borda com gel em excesso.','exud','timers');
+  if(s.per.has('derm'))add('peri','Eritema/eczema perilesional: diferenciar de celulite (calor, dor, expansão). Eczema: suspender possíveis sensibilizantes (lanolina, adesivos, neomicina) e avaliar corticoide tópico com o médico.','esvs','timers');
+  if(s.per.has('ress')||s.per.has('lipo'))add('peri','Pele ressecada: hidratar diariamente com '+pick(['oleo','af'])+' (não aplicar no leito, a menos que seja a cobertura escolhida).','age','timers');
+  if(s.per.has('ed'))add('peri','Edema: elevar o membro acima do nível do coração várias vezes ao dia; investigar causa (venosa, cardíaca, renal).','esvs');
+  if(!R.peri.length)add('peri','Pele íntegra: proteger com hidratante e evitar adesivos agressivos; usar película protetora se for usar fita.','timers');
+
+  // ===== Frequência =====
+  const fq={af:'a cada 24 h',sulf:'a cada 12–24 h',pap:'a cada 24 h (12 h se exsudato alto)',col:'a cada 24 h',hg:'a cada 24–72 h',phmbg:'a cada 24–72 h',rayon:'a cada 24–72 h',alg:'quando saturado, até 7 dias (24–48 h se infectada)',carv:'a cada 48–72 h no início, depois até 7 dias conforme saturação',espag:'até 7 dias conforme saturação',esp:'até 7 dias conforme saturação',hc:'até 7 dias (trocar se descolar ou o gel extravasar)',filme:'até 7 dias',unna:'a cada 7 dias (ou antes, se úmida ou apertada)',metro:'a cada 12–24 h'};
+  const shown=[...new Set(used)].filter(u=>fq[u]);
+  if(shown.length)add('freq',shown.map(u=>`${P[u][0].split(' (')[0]}: ${fq[u]}`).join('. ')+'.','exud');
+  if(infect)add('freq','Com infecção: inspecionar o leito pelo menos a cada 24–48 h, independentemente da cobertura.','iwii');
+  add('freq','Trocar também se a cobertura secundária estiver saturada (≈ 75%), suja, solta, ou se houver dor, odor ou febre. Evitar trocas desnecessárias (a temperatura do leito leva horas para se recuperar).','exud','timers');
+
+  // ===== Adjuvantes =====
+  if(e==='venosa'||e==='mista'){
+    if(itb===null){
+      if(s.pul==='palp'&&!s.fat.has('dorRep')&&!s.fat.has('dm'))add('adj','Sem ITB, avaliação clínica: pulsos pedioso e tibial posterior palpáveis, sem dor em repouso. Compressão leve a moderada (até 20–30 mmHg), por exemplo '+pick(['unna','compr'])+' com pouca tensão. Conferir na troca: dor, cor, temperatura e enchimento capilar do pé (< 3 s); se houver dor, palidez ou dormência, retirar. Pedir ITB/Doppler quando possível para liberar compressão forte.','esvs');
+      else if(s.pul==='palp')add('adj','Sem ITB e com diabetes ou dor em repouso: pulsos palpáveis não excluem doença arterial. Compressão só leve (até 20 mmHg) com vigilância a cada troca, e pedir Doppler/ITB pela regulação.','esvs');
+      else if(s.pul==='dim'||s.pul==='aus')add('adj','Sem ITB e com pulsos '+(s.pul==='aus'?'ausentes':'diminuídos')+': não comprimir. Encaminhar para avaliação vascular.','esvs','gvg');
+      else add('adj','Sem ITB: palpe os pulsos pedioso e tibial posterior e marque em Pulsos. Com pulsos palpáveis, a plataforma libera compressão leve a moderada.','esvs');
+    }
+    else if(itb>=0.8&&itb<=1.3)add('adj','ITB '+fmt(itb,2)+': compressão terapêutica forte (≈ 40 mmHg no tornozelo) com '+pick(['unna','compr'])+'; é a intervenção que mais acelera a cicatrização da úlcera venosa.','esvs','cochc');
+    else if(itb>=0.5&&itb<0.8)add('adj','ITB '+fmt(itb,2)+': doença arterial associada. Compressão reduzida (20–30 mmHg) só após avaliação do especialista vascular.','esvs');
+    else if(itb<0.5)add('adj','ITB < 0,5: compressão contraindicada.','esvs','gvg');
+    else add('adj','ITB > 1,3 (artérias incompressíveis, comum no diabetes): não confiável; pedir índice hálux-braço ou Doppler antes de comprimir.','esvs','iwgdfH');
+    add('adj','Elevação dos membros, caminhadas e exercícios de panturrilha (flexão/extensão do tornozelo). Após cicatrizar, meia elástica para prevenir recidiva.','esvs');
+  }
+  if(e==='arterial')add('adj','Não usar compressão. Não elevar o membro (pode piorar a dor isquêmica). Proteger de traumas e calor, manter o pé aquecido. Cessar tabagismo e controlar fatores de risco (PA, glicemia, lipídios); antiagregante e estatina conforme médico.','gvg');
+  if(e==='pd'||e==='han'){
+    add('adj','Descarga de peso (offloading) é obrigatória: bota/órtese de descarga não removível é a 1ª escolha para úlcera plantar; na falta, órtese removível, sandália de descarga ou muletas, com uso contínuo inclusive dentro de casa.','iwgdfO','mspd','mshan');
+    add('adj','Avaliar perfusão (pulsos, ITB e, se ITB > 1,3, índice hálux-braço). Controle glicêmico, exame dos dois pés, orientação de calçado e autocuidado.','iwgdfH','mspd');
+  }
+  if(e==='lpp'||s.fat.has('acam')){
+    add('adj','Alívio da pressão: reposicionar a cada 2 h (individualizar), cabeceira ≤ 30°, colchão de redistribuição de pressão; calcanhares flutuando (travesseiro sob a panturrilha). Não posicionar sobre a lesão. Avaliar risco pela escala de Braden.','npiap');
+  }
+  if(e==='lpp'||s.fat.has('desn')||['3','4'].includes(s.lpp))add('adj','Nutrição: 30–35 kcal/kg/dia, proteína 1,25–1,5 g/kg/dia e hidratação adequada; avaliar com nutricionista se perda de peso ou lesão estágio 3/4.','npiap');
+  if(s.braden!=null&&s.braden<=18)add('adj',`Braden ${s.braden} (${s.braden<=9?'risco muito alto':s.braden<=12?'risco alto':s.braden<=14?'risco moderado':'risco baixo'}, última avaliação na ficha): manter o protocolo de prevenção de lesão por pressão.`,'npiap','braden');
+  if(e==='trauma'||e==='queim')add('adj','Verificar situação vacinal antitetânica e atualizar conforme o calendário. Mordedura: avaliação médica (antibiótico, raiva).','msq');
+  if(e==='queim'&&s.qg!=='1')add('adj','Analgesia antes do curativo, hidratação oral, proteção solar da área cicatrizada por 6–12 meses e hidratação da cicatriz; fisioterapia se sobre articulação.','msq','isbi');
+  if(e==='pino')add('adj','Orientar sinais de infecção do pino (dor, vermelhidão, secreção, pino solto) e retorno ao ortopedista. A evidência sobre a solução ideal de limpeza dos pinos é limitada; seguir o protocolo do serviço que colocou o fixador.','pin');
+  if(e==='cir')add('adj','Deiscência: investigar infecção, tensão, obesidade, diabetes e desnutrição; comunicar o cirurgião responsável. Feridas abertas por 2ª intenção seguem a conduta pelo tecido.','deisc');
+  if(e==='neo')add('adj','Objetivo é conforto e controle de sintomas (odor, exsudato, sangramento, dor), não necessariamente a cicatrização. Articular com a equipe de cuidados paliativos.','inca');
+  if(!['neo','dai','queim'].includes(e)&&!(e==='lpp'&&['1','tp'].includes(s.lpp))&&!s.fat.has('sangr')&&!['Disseminada','Sistêmica'].includes(il)&&((s.evol!==null&&s.evol>=4)||inf.has('atraso')||(red!==null&&red<40)))add('adj','Ferida sem boa evolução: considerar fotobiomodulação (laser de baixa intensidade) como adjuvante, por enfermeiro capacitado, 2 a 3 sessões por semana. A conduta completa aparece em Sessão de laser e na ficha do paciente.');
+  if(s.fat.has('tab'))add('adj','Tabagismo: oferecer o programa de cessação do tabagismo da UBS; prejudica a perfusão e a cicatrização.','timers');
+  if(s.fat.has('imun'))add('adj','Corticoide/imunossupressão: sinais de infecção podem estar mascarados; limiar mais baixo para avaliação médica.','iwii');
+  if(s.fat.has('dm')&&e!=='pd')add('adj','Diabetes: revisar controle glicêmico (HbA1c) com o médico; hiperglicemia atrasa a cicatrização.','timers');
+
+  // ===== Encaminhamentos =====
+  if(isq&&!isqGrave)add('enc','Angiologia/cirurgia vascular: suspeita de doença arterial (ITB < 0,9 ou pulsos alterados).','gvg','esvs');
+  if(e==='venosa'&&itb!==null&&itb>=0.8)add('enc','Angiologia (eletivo): avaliar refluxo venoso superficial; o tratamento do refluxo reduz a recidiva.','esvs');
+  if(e==='pd')add('enc','Equipe de pé diabético/ambulatório de referência se úlcera profunda, isquêmica, infectada ou sem melhora em 2–4 semanas.','iwgdfH','mspd');
+  if(e==='han')add('enc','Referência em hanseníase: avaliar neurite e incapacidades; prevenção de incapacidades (calçados adaptados).','mshan');
+  if(il==='Local'&&e!=='pd')add('enc','Avaliação médica se a infecção local não responder ao desafio de 2 semanas ou se piorar.','iwii');
+  if(e==='lpp'&&['3','4','nc'].includes(s.lpp))add('enc','Estágio 3, 4 ou não classificável: comunicar o médico da equipe; avaliar desbridamento cirúrgico se necrose extensa e nutricionista.','npiap');
+  if(!R.enc.length&&!R.alert.length)add('enc','Sem indicação de encaminhamento neste momento; manter acompanhamento na APS.','timers');
+
+  // ===== Reavaliação =====
+  add('reav','Medir (comprimento × largura × profundidade) e fotografar com régua a cada 1–2 semanas; registrar tecido, exsudato, bordas e pele (TIMERS).','timers');
+  if(e==='queim')add('reav','Queimadura de 2º grau superficial costuma epitelizar em 10–14 dias (até 21). Se não epitelizar em 2–3 semanas, provavelmente é mais profunda: encaminhar para avaliação de enxerto.','isbi','msq');
+  else add('reav','Meta: redução de 40–50% da área em 4 semanas; se não atingir, rever diagnóstico, perfusão, infecção/biofilme e adesão (compressão, descarga).','timers','esvs','iwgdfH');
+  if(red!==null)add('reav',`Redução de área desde a última medição: ${red.toFixed(0)}%${s.sem?` em ${s.sem} semana(s)`:''}.`,'timers');
+
+  return {R,sum,il,area};
+}
+function refsPrim(e,tec){
+  const m={pd:['iwgdfH','mspd'],lpp:['npiap'],queim:['msq','isbi'],skin:['istap'],dai:['globiad'],neo:['inca'],cir:['deisc'],han:['mshan'],venosa:['esvs','exud'],arterial:['gvg']};
+  const r=[...(m[e]||[]),'timers','exud'];
+  if(tec==='esf'||tec==='nu'||tec==='ns')r.push('pap');
+  if(tec==='gran'||tec==='epit')r.push('age');
+  return [...new Set(r)];
+}
+
+const SECS=[['limp','Limpeza'],['desb','Desbridamento'],['prim','Cobertura primária'],['sec','Cobertura secundária'],['peri','Pele perilesional'],['freq','Frequência de troca'],['adj','Medidas adjuvantes'],['enc','Encaminhamentos'],['reav','Reavaliação']];
+const label=(k,v)=>(OPT[k].find(x=>x[0]===v)||[,''])[1];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lastText='';
+
+function render(){
+  {const aus=(document.querySelector('input[name=exs]:checked')||{}).value==='aus';$('#w-ext').hidden=aus;if(aus)for(const i of document.querySelectorAll('input[name=ext]'))i.checked=false}
+  const s=read();
+  $('#dorv').textContent=s.dor??0;
+  $('#nst').textContent=`${s.stock.size} de ${Object.keys(P).length} marcadas`;
+  for(const [k,id] of [['lpp','s-lpp'],['queim','s-queim'],['cir','s-cir'],['skin','s-st'],['dai','s-dai']])$('#'+id).hidden=s.etio!==k;
+  try{localStorage.setItem('curativo-estoque',JSON.stringify([...s.stock]))}catch(e){}
+  if(!s.etio){$('#res').innerHTML='<h2>Conduta sugerida</h2><p class="who">Marque o tipo de ferida e o tecido do leito para ver a prescrição.</p>';$('#refs').innerHTML='';lastText='';lastRes=null;return}
+  const {R,sum,il}=engine(s);
+  const order=[],num=id=>{let i=order.indexOf(id);if(i<0){order.push(id);i=order.length-1}return i+1};
+  const cite=r=>r&&r.length?`<sup>${r.map(id=>{const n=num(id);return `<a href="#ref-${n}">[${n}]</a>`}).join('')}</sup>`:'';
+  const li=a=>a.map(x=>`<li>${esc(x.t)}${cite(x.r)}</li>`).join('');
+  let etio=label('etio',s.etio);
+  if(s.etio==='lpp'&&s.lpp)etio+=', '+label('lpp',s.lpp).toLowerCase();
+  if(s.etio==='queim'&&s.qg)etio+=', '+label('qg',s.qg);
+  const locT=s.loc?LOC.find(x=>x[0]===s.loc)[1]:'';
+  let h=`<h2>Conduta sugerida</h2><p class="who">${esc(etio)}${locT?' · '+esc(locT):''}${s.nome?' · '+esc(s.nome):''}</p>`;
+  if(R.alert.length)h+=`<div class="alert"><h3>Atenção</h3><ul>${li(R.alert)}</ul></div>`;
+  h+=`<div class="sum"><div><span>Tecido</span><b>${esc(label('tec',s.tec)||'—')}</b></div><div><span>Exsudato</span><b>${esc(label('exs',s.exs)||'—')}</b></div><div><span>Infecção (IWII)</span><b>${esc(il)}</b></div><div><span>Área</span><b>${esc(sum.area)}</b></div><div><span>Perfusão</span><b>${esc(sum.perf)}</b></div></div>`;
+  for(const [k,t] of SECS)if(R[k].length)h+=`<div class="sec"><h3>${t}</h3><ul>${li(R[k])}</ul></div>`;
+  h+=laserBox(s,il);
+  $('#res').innerHTML=h;
+  $('#refs').innerHTML=order.map((id,i)=>`<li id="ref-${i+1}">${esc(REFS[id][0])} <a href="${REFS[id][1]}" target="_blank" rel="noopener">link</a></li>`).join('');
+  const dt=s.data?s.data.split('-').reverse().join('/'):'';
+  let txt=`PRESCRIÇÃO DE CURATIVO${dt?' – '+dt:''}\n${s.nome?'Paciente: '+s.nome+'\n':''}Lesão: ${etio}${locT?' – '+locT:''}. Tecido: ${label('tec',s.tec)||'não informado'}. Exsudato: ${label('exs',s.exs)||'não informado'}${s.ext?' '+label('ext',s.ext).toLowerCase():''}. Infecção: ${il}.${sum.area!=='—'?' Área: '+sum.area+(s.prof?', prof. '+fmt(s.prof)+' cm':'')+'.':''} Dor: ${s.dor??0}/10.\n`;
+  if(R.alert.length)txt+='\nATENÇÃO:\n'+R.alert.map(x=>'- '+x.t).join('\n')+'\n';
+  for(const [k,t] of SECS)if(R[k].length)txt+=`\n${t.toUpperCase()}:\n`+R[k].map(x=>'- '+x.t).join('\n')+'\n';
+  txt+='\n'+sigLine();
+  lastText=txt;lastRes={R,il,etio,locT,area:sum.area,s};
+}
+
+const EX={
+venosa:{etio:'venosa',loc:'perna',tec:'esf',exs:'mod',ext:'ser',bor:['macer'],per:['lipo','ed'],dor:4,comp:6,larg:4,prof:0.3,aant:30,sem:4,evol:20,itb:1.0,pul:'palp',fat:[]},
+pd:{etio:'pd',loc:'planta',tec:'esf',exs:'mod',ext:'serop',inf:['erit','calor','odor','purul'],bor:['hq'],per:['macer'],dor:2,comp:2.5,larg:2,prof:0.8,itb:0.95,pul:'dim',fat:['dm']},
+lpp:{etio:'lpp',lpp:'nc',loc:'calc',tec:'ns',exs:'aus',per:['ress'],dor:3,comp:3,larg:3,pul:'palp',fat:['acam','desn']},
+queim:{etio:'queim',qg:'2s',scq:2,loc:'ms',tec:'epit',exs:'baixo',ext:'ser',per:['int'],dor:6,comp:8,larg:5,fat:[]}
+};
+function load(x){
+  const f=$('#f');
+  for(const el of f.querySelectorAll('input:not([name=stock])')){if(el.type==='radio'||el.type==='checkbox')el.checked=false;else if(el.id!=='data'&&el.id!=='nome')el.value=''}
+  $('#dor').value=0;$('#loc').value='';
+  if(!x){render();return}
+  for(const [k,v] of Object.entries(x)){
+    if(Array.isArray(v))v.forEach(i=>{const el=document.getElementById(`${k}-${i}`);if(el)el.checked=true});
+    else if(OPT[k]){const el=document.getElementById(`${k}-${v}`);if(el)el.checked=true}
+    else{const el=document.getElementById(k);if(el)el.value=v}
+  }
+  render();
+}
+
+// ===== Estado das fichas =====
+const PACS=new Map();
+let curId=(()=>{try{return localStorage.getItem('curativo-cur')||''}catch(e){return ''}})(),openId='',histF='',lastRes=null,lastItb=null,lastBraden=null;
+const store={mode:'loading',db:null,uid:null,ready:false};
+const LK='curativo-pacientes-v1';
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)};
+const setNote=t=>{$('#store').textContent=t};
+const nm=p=>{const c=p.campos||{};return c.nome||c.alias||'Sem nome'};
+const dBR=d=>d?d.split('-').reverse().join('/'):'';
+const age=n=>{if(!n)return '';const b=new Date(n+'T12:00'),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;return isNaN(a)?'':a+' anos'};
+const uidGen=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const curName=()=>curId&&PACS.get(curId)?nm(PACS.get(curId)):'';
+const lastOf=(p,tipo)=>p?[...(p.evol||[])].filter(e=>e.tipo===tipo).sort((a,b)=>(a.data||'').localeCompare(b.data||'')).pop():null;
+const curBraden=()=>{const e=lastOf(PACS.get(curId),'braden');return e?e.braden:null};
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');for(const [k,v] of Object.entries(o))PACS.set(k,v)}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(Object.fromEntries(PACS)))}catch(e){toast('Não foi possível salvar neste navegador')}}
+// ===== Armazenamento no aparelho (IndexedDB) =====
+let IDB=null;
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('curativos',1);r.onupgradeneeded=()=>{const d=r.result;for(const n of ['pac','fotos','meta'])if(!d.objectStoreNames.contains(n))d.createObjectStore(n)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function idbTx(st,mode,fn){return new Promise((res,rej)=>{const t=IDB.transaction(st,mode),o=t.objectStore(st);const q=fn(o);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+const idbPut=(st,k,v)=>idbTx(st,'readwrite',o=>o.put(v,k));
+const idbGet=(st,k)=>idbTx(st,'readonly',o=>o.get(k));
+const idbDel=(st,k)=>idbTx(st,'readwrite',o=>o.delete(k));
+function idbAll(st){return new Promise((res,rej)=>{const out=[];const t=IDB.transaction(st,'readonly');const c=t.objectStore(st).openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push([cur.key,cur.value]);cur.continue()}};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}
+// pendências de envio (ids de fichas e de fotos)
+const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function pendAdd(id){const a=new Set(lsJ('cur-pend',[]));a.add(id);lsS('cur-pend',[...a]);syncSoon()}
+function pendFotoAdd(id){const a=new Set(lsJ('cur-pendf',[]));a.add(id);lsS('cur-pendf',[...a])}
+async function savePac(id,obj){
+  if(!store.ready){toast('Aguarde as fichas carregarem');return false}
+  obj.atualizado=new Date().toISOString();
+  PACS.set(id,obj);refreshAll();
+  try{await idbPut('pac',id,obj)}catch(e){toast('Não foi possível salvar neste aparelho');return false}
+  pendAdd(id);return true;
+}
+async function delPac(id){
+  if(!store.ready)return;
+  PACS.delete(id);try{await idbDel('pac',id)}catch(e){}
+  const tomb=lsJ('cur-tomb',{});tomb[id]=new Date().toISOString();lsS('cur-tomb',tomb);pendAdd(id);
+  if(curId===id)curId='';openId='';refreshAll();location.hash='pacientes';
+}
+// ===== Sincronização com a planilha do Google Drive =====
+let CFG=lsJ('cur-cfg',{url:'',key:''});
+async function api(body){const r=await fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,key:CFG.key}),redirect:'follow'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+let syncing=false,syncT=null;
+const syncSoon=()=>{clearTimeout(syncT);syncT=setTimeout(syncNow,2500)};
+function syncNote(t){const el=$('#store');if(el)el.textContent=t}
+function statusNote(){const n=lsJ('cur-pend',[]).length+lsJ('cur-pendf',[]).length,last=localStorage.getItem('cur-lastok');
+  if(!CFG.url)return syncNote('Fichas salvas neste aparelho. Conecte à planilha (em Pacientes → Conexão) para sincronizar com os outros aparelhos.');
+  syncNote(!navigator.onLine?`Sem internet: continue trabalhando.${n?' '+n+' alteração(ões) aguardando envio.':''}`:n?`${n} alteração(ões) aguardando envio…`:`Sincronizado${last?' às '+new Date(last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}. Tablet e computador iguais.`)}
+async function syncNow(manual){
+  if(!CFG.url||syncing||!store.ready)return statusNote();
+  if(!navigator.onLine){if(manual)toast('Sem internet agora');return statusNote()}
+  syncing=true;syncNote('Sincronizando…');
+  try{
+    const pend=lsJ('cur-pend',[]),tomb=lsJ('cur-tomb',{});
+    const docs=pend.map(id=>id==='_marca'?{id,atualizado:BRAND.atualizado||new Date().toISOString(),data:{marca:BRAND}}:PACS.has(id)?{id,atualizado:PACS.get(id).atualizado,data:PACS.get(id)}:tomb[id]?{id,atualizado:tomb[id],excluido:true}:null).filter(Boolean);
+    const r=await api({action:'sync',since:localStorage.getItem('cur-since')||'',docs});
+    if(!r||!r.ok)throw new Error(r&&r.err||'falha');
+    const still=new Set(lsJ('cur-pend',[]));for(const d of docs){const cur=d.id==='_marca'?{atualizado:BRAND.atualizado}:PACS.get(d.id);if(!cur||!cur.atualizado||cur.atualizado===d.atualizado||d.excluido)still.delete(d.id)}
+    lsS('cur-pend',[...still]);
+    let changed=false;
+    for(const d of (r.docs||[])){
+      if(still.has(d.id))continue;
+      if(d.id==='_marca'){if(d.data&&d.data.marca&&typeof d.data.marca.n==='string'){BRAND={...BRAND,...d.data.marca};lsS('curativo-marca2',BRAND);paintBrand()}continue}
+      const loc=PACS.get(d.id);
+      if(d.excluido){if(loc&&(loc.atualizado||'')<=d.atualizado){PACS.delete(d.id);await idbDel('pac',d.id);changed=true}continue}
+      if(!d.data||!d.data.campos)continue;
+      if(!loc||(loc.atualizado||'')<(d.atualizado||'')){PACS.set(d.id,d.data);await idbPut('pac',d.id,d.data);changed=true}
+    }
+    if(r.now)localStorage.setItem('cur-since',r.now);
+    // fotos
+    const pf=lsJ('cur-pendf',[]);for(const id of pf){const b=await idbGet('fotos',id);if(!b){lsS('cur-pendf',lsJ('cur-pendf',[]).filter(x=>x!==id));continue}
+      const b64=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.readAsDataURL(b)});
+      const u=await api({action:'foto',id,b64});if(u&&u.ok)lsS('cur-pendf',lsJ('cur-pendf',[]).filter(x=>x!==id));else break}
+    localStorage.setItem('cur-lastok',new Date().toISOString());
+    if(changed)refreshAll();
+  }catch(e){if(manual)toast('Não foi possível sincronizar agora: '+(e&&e.message||'erro'))}
+  finally{syncing=false;statusNote()}
+}
+window.addEventListener('online',()=>syncNow());
+window.addEventListener('offline',statusNote);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000);
+// configuração por link: #conectar=URL|CHAVE
+(function(){const m=location.hash.match(/^#conectar=([^|]+)\|(.+)$/);if(m){CFG={url:decodeURIComponent(m[1]),key:decodeURIComponent(m[2])};lsS('cur-cfg',CFG);history.replaceState(null,'',location.pathname+'#pacientes')}})();
+async function addEvol(entry){
+  const p=PACS.get(curId);
+  if(!p){toast('Escolha o paciente em atendimento no topo');$('#cur').focus();return false}
+  const o=clone(p);(o.evol=o.evol||[]).push(entry);
+  const ok=await savePac(curId,o);if(ok)toast('Salvo na ficha de '+nm(p));return ok;
+}
+function loadSeed(db,n){db.collection('seed').get().then(q=>{SEED=q.docs.map(d=>d.data()).filter(x=>x&&x.campos).map(clone);renderList()}).catch(e=>{if(n<3)setTimeout(()=>loadSeed(db,n+1),2000*(n+1));else setNote('Fichas salvas na sua conta (área privada). As fichas da UBS não carregaram ('+((e&&e.code)||'erro')+'): recarregue a página.')})}
+async function initStore(){
+  setNote('Carregando fichas…');
+  try{IDB=await idbOpen();for(const [k,v] of await idbAll('pac'))if(v&&v.campos)PACS.set(k,v)}catch(e){setNote('Este navegador não permite guardar dados. Use o Chrome ou o Safari sem modo anônimo.');return}
+  // migração da versão antiga (localStorage)
+  try{const o=JSON.parse(localStorage.getItem(LK)||'{}');for(const [k,v] of Object.entries(o))if(v&&v.campos&&!PACS.has(k)){PACS.set(k,v);await idbPut('pac',k,v);pendAdd(k)}}catch(e){}
+  store.mode='local';store.ready=true;refreshAll();statusNote();syncNow();
+}
+
+// ===== Seletor de paciente =====
+function renderBan(){const p=PACS.get(curId);
+  const f=$('#fpac'),c=$('#cpac');
+  if(c)c.innerHTML=p?`Consulta de <b>${esc(nm(p))}</b>. Marque o que encontrou: a conduta aparece ao lado e, ao lançar, entra na ficha e alimenta o laser e o encaminhamento.`:'<b>Escolha o paciente no topo antes de começar.</b> A consulta fica vinculada à ficha e alimenta as outras abas.';
+  if(f)f.innerHTML=p?`Consulta de <b>${esc(nm(p))}</b>. Os campos vêm da última consulta: atualize o que mudou, confira a conduta e toque em Lançar consulta na ficha.`:'<b>Nenhum paciente selecionado.</b> Escolha no topo para ver a conduta dele.';
+  for(const el of [f,c])if(el)el.classList.toggle('none',!p)}
+function renderCur(){renderBan();
+  const sel=$('#cur'),list=[...PACS.entries()].sort((a,b)=>nm(a[1]).localeCompare(nm(b[1]),'pt-BR'));
+  const act=list.filter(([,p])=>(p.campos.status||'Ativo')==='Ativo'),oth=list.filter(([,p])=>(p.campos.status||'Ativo')!=='Ativo');
+  const o=([id,p])=>`<option value="${esc(id)}">${esc(nm(p))}</option>`;
+  sel.innerHTML='<option value="">Nenhum (avaliação avulsa)</option>'+(act.length?`<optgroup label="Ativos">${act.map(o).join('')}</optgroup>`:'')+(oth.length?`<optgroup label="Outros">${oth.map(o).join('')}</optgroup>`:'');
+  if(curId&&store.ready&&!PACS.has(curId))curId='';
+  sel.value=curId;
+  try{localStorage.setItem('curativo-cur',curId)}catch(e){}
+  const p=curId&&PACS.get(curId);
+  $('#pbar').hidden=!p;$('#psel').hidden=!!p;$('#navFicha').hidden=!p;
+  if(p){const c=p.campos;$('#pbn').textContent=nm(p);$('#pbi').textContent=[c.nasc&&age(c.nasc),c.local,c.status&&c.status!=='Ativo'?c.status:''].filter(Boolean).join(' · ')}
+}
+$('#trocar').addEventListener('click',()=>{curId='';histF='';renderCur();render();fillEnc(false);location.hash='pacientes'});
+$('#cur').addEventListener('change',e=>{curId=e.target.value;histF='';renderCur();render();fillEnc(false);if(curId&&location.hash.slice(1)==='pacientes')location.hash='ficha';else renderDetail(true);if(location.hash.slice(1)==='laser')renderLzCond();if(location.hash.slice(1)==='prescrever')loadForPatient();if(location.hash.slice(1)==='encaminhar'){loadForPatient();if(lastRes)fillEnc(true);renderEnc()}});
+
+// ===== Lista e ficha =====
+const ST=['Ativo','Alta (cicatrizada)','Internado','Suspenso','Óbito'];
+const FIELDS=[['nome','Nome completo'],['alias','Como é chamado(a)'],['nasc','Nascimento','date'],['sexo','Sexo',['','Feminino','Masculino','Outro']],['sus','Cartão SUS / CPF'],['tel','Telefone'],['end','Endereço','text','w'],['cuid','Cuidador / familiar'],['telc','Telefone do cuidador'],['comorb','Comorbidades','text','w'],['alerg','Alergias'],['meds','Medicamentos em uso'],['mob','Mobilidade',['','Deambula','Deambula com auxílio','Cadeirante','Acamado']],['equipe','Equipe / ACS'],['inicio','Início do acompanhamento','date'],['status','Status',ST],['local','Localização da lesão'],['tipo','Tipo de lesão'],['estagio','Classificação / estágio'],['tempo','Tempo de existência'],['cobertura','Cobertura atual'],['obs','Observações','area','w']];
+function ini(n){const w=String(n||'').replace(/\(.*?\)/g,'').trim().split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function statsBox(){let at=0,lz=0,sem=0,ob=0;const lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  for(const p of PACS.values()){const st=p.campos.status||'Ativo';if(st==='Ativo')at++;if(st==='Óbito')ob++;if(p.laser&&p.laser.status==='ativo')lz++;if((p.evol||[]).some(e=>(e.data||'')>=lim))sem++}
+  return `<div class="stats"><div><b data-n="${at}">${at}</b><span>Pacientes ativos</span></div><div><b data-n="${sem}">${sem}</b><span>Atendidos nos últimos 7 dias</span></div><div class="w"><b data-n="${lz}">${lz}</b><span>Em laserterapia</span></div><div><b data-n="${PACS.size}">${PACS.size}</b><span>Fichas no total</span></div></div>`}
+function countUp(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(const b of document.querySelectorAll('.stats b[data-n]')){const n=+b.dataset.n;if(!n)continue;let k=0;const st=()=>{k++;b.textContent=Math.round(n*Math.min(1,k/18));if(k<18)requestAnimationFrame(st)};b.textContent='0';requestAnimationFrame(st)}}
+function renderList(){
+  const q=($('#busca').value||'').toLowerCase(),fs=$('#fstat').value;
+  const list=[...PACS.entries()].filter(([,p])=>{const c=p.campos;return (!fs||(c.status||'Ativo')===fs)&&(!q||[c.nome,c.alias,c.local,c.tipo].join(' ').toLowerCase().includes(q))}).sort((a,b)=>{const sa=(a[1].campos.status||'Ativo')==='Ativo'?0:1,sb=(b[1].campos.status||'Ativo')==='Ativo'?0:1;return sa-sb||nm(a[1]).localeCompare(nm(b[1]),'pt-BR')});
+  const el=$('#lista');
+  if(!store.ready&&!PACS.size){el.innerHTML='<p class="note">Carregando…</p>';return}
+  const sm=seedMissing();
+  const seedBox=sm.length?`<div class="box"><h3>${sm.length} ficha(s) da UBS prontas para entrar</h3><p>${sm.map(x=>esc(x.campos.nome)).join(', ')}.</p><div class="bar"><button type="button" class="g2" id="seedImp">Trazer para a plataforma</button></div></div>`:'';
+  if(!PACS.size&&sm.length){el.innerHTML=seedBox;return}
+  if(!PACS.size){el.innerHTML=`<div class="empty"><h3>Nenhuma ficha ainda</h3><p>Importe o arquivo com as fichas que você já tem (botão “Importar fichas”) ou cadastre um paciente novo. Depois, escolha o paciente no topo e faça a avaliação no prescritor: a conduta fica salva no histórico dele.</p></div>`;return}
+  if(!list.length){el.innerHTML=statsBox()+'<p class="note">Nenhum paciente encontrado.</p>';return}
+  el.innerHTML=statsBox()+seedBox+'<div class="cards">'+list.map(([id,p],i)=>{const c=p.campos,ev=[...(p.evol||[])].sort((a,b)=>(a.data||'').localeCompare(b.data||'')).pop(),st=c.status||'Ativo';
+    return `<button type="button" class="pc" style="animation-delay:${Math.min(i,12)*35}ms" data-open="${esc(id)}"><span class="av" aria-hidden="true">${esc(ini(nm(p)))}</span><span class="tag${st==='Ativo'?'':' off'}">${esc(st)}</span>${p.laser&&p.laser.status==='ativo'?'<span class="tag">Em laserterapia</span>':''}<b>${esc(nm(p))}</b><span>${esc([c.local,c.tipo].filter(Boolean).join(' · ')||'Lesão não descrita')}</span><span>${ev?'Último registro '+esc(dBR(ev.data))+(ev.cob?' · '+esc(ev.cob):''):'Sem registros'}</span></button>`}).join('')+'</div>';
+}
+$('#lista').addEventListener('click',async e=>{if(e.target.id==='seedImp'){e.target.disabled=true;await importArr(seedMissing());renderList();return}const b=e.target.closest('[data-open]');if(b)openPac(b.dataset.open)});
+$('#busca').addEventListener('input',renderList);$('#fstat').addEventListener('change',renderList);
+function openPac(id){curId=id;histF='';renderCur();render();fillEnc(false);location.hash='ficha';renderDetail(true);window.scrollTo(0,0)}
+const TIPOS={avaliacao:'Avaliação e prescrição',registro:'Curativo',itb:'ITB',braden:'Braden',encaminhamento:'Encaminhamento',laser:'Laser',alta:'Alta',reabertura:'Retorno ao atendimento',undefined:'Registro'};
+function renderDetail(force){
+  const box=$('#pdet');openId=curId;
+  if(!openId||!PACS.has(openId)){box.innerHTML=`<div class="empty"><h3>Nenhum paciente aberto</h3><p>Escolha um paciente na lista para ver a ficha, as consultas e as condutas dele.</p><a class="btn p" href="#pacientes">Ver pacientes</a></div>`;return}
+  if(!force&&box.contains(document.activeElement))return;
+  const p=PACS.get(openId),c=p.campos;
+  const ev=(p.evol||[]).map((e,i)=>({...e,i})).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||b.i-a.i);
+  const areas=ev.filter(e=>e.area).reverse();const mx=Math.max(1,...areas.map(e=>e.area));
+  const lb=lastOf(p,'braden'),li=lastOf(p,'itb'),la=ev.find(e=>e.area);
+  const fld=([k,l,t,w])=>{const v=c[k]||'';let inp;
+    if(Array.isArray(t))inp=`<select id="pf-${k}">${t.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    else if(t==='area')inp=`<textarea id="pf-${k}">${esc(v)}</textarea>`;
+    else inp=`<input type="${t==='date'?'date':'text'}" id="pf-${k}" value="${esc(v)}">`;
+    return `<label${w?' class="w"':''}>${l}${k==='nasc'&&c.nasc?' ('+esc(age(c.nasc))+')':''}${inp}</label>`};
+  const FIL=[['','Tudo'],['avaliacao','Consultas e condutas'],['registro','Curativos'],['laser','Laser'],['medidas','ITB e Braden'],['encaminhamento','Encaminhamentos']];
+  const evF=ev.filter(e=>!histF||(histF==='medidas'?['itb','braden'].includes(e.tipo):histF==='registro'?(e.tipo==='registro'||!e.tipo):e.tipo===histF));
+  const lc=ev.find(e=>e.tipo==='avaliacao');
+  box.innerHTML=`<div class="bar"><button type="button" id="voltar">← Todos os pacientes</button></div>
+  <h2 class="t">${esc(nm(p))}</h2><p class="who">${esc([c.status||'Ativo',c.nasc&&age(c.nasc),c.local,c.tipo].filter(Boolean).join(' · '))}</p>
+  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
+  <div class="box" id="altaBox" hidden><h3>Dar alta</h3><div class="row"><label>Motivo<select id="altaMot"><option>Ferida cicatrizada</option><option>Alta para autocuidado / cuidador</option><option>Transferido para outro serviço</option><option>Outro motivo</option></select></label><label>Data<input type="date" id="altaData"></label></div><label class="lab" for="altaObs">Orientações dadas na alta</label><textarea id="altaObs" placeholder="Ex.: hidratar a cicatriz 2x/dia, proteger do sol, retornar se abrir ou vermelhar."></textarea><div class="bar"><button type="button" class="g2" id="altaOk">Confirmar alta</button><button type="button" id="altaCan">Cancelar</button><span>A ficha e todo o histórico continuam guardados para atendimentos futuros.</span></div></div>
+  ${(()=>{const pl=lzPlanOf(p);const head=`<div class="box"><h3>Laserterapia</h3>${pl?lzPlanHtml(pl):'<p class="note">Sem avaliação da ferida ainda: faça uma consulta para a plataforma indicar ou não o laser.</p>'}${!lzOf(p)&&pl&&pl.ind==='Indicado'?`<div class="bar"><button type="button" class="g2" data-lz="incluir" data-id="${esc(openId)}">Incluir no acompanhamento com laser</button><button type="button" data-lz="sessao" data-id="${esc(openId)}">Sessão de laser</button></div>`:''}</div>`;return head+(lzOf(p)?lzCard({...p,__id:openId}):'')})()}
+  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
+  <div class="big"><div><span>Área atual</span><b>${la?esc(fmt(la.area))+' cm²':'—'}</b></div><div><span>Braden</span><b>${lb?esc(lb.braden):'—'}</b></div><div><span>ITB D / E</span><b>${li?esc((li.itbD!=null?fmt(li.itbD,2):'—')+' / '+(li.itbE!=null?fmt(li.itbE,2):'—')):'—'}</b></div><div><span>Registros</span><b>${ev.length}</b></div></div>
+  ${areas.length>1?`<div class="box"><h3>Evolução da área</h3><div class="bars">${areas.map(e=>`<div><span>${esc(dBR(e.data).slice(0,5))}</span><i style="width:${Math.max(3,e.area/mx*100).toFixed(1)}%"></i><span>${esc(fmt(e.area))} cm²</span></div>`).join('')}</div></div>`:''}
+  <div class="box"><h3>Registrar curativo de hoje</h3><div class="fl"><label>Data<input type="date" id="rg-data" value="${today()}"></label><label>Cobertura usada<input type="text" id="rg-cob" value="${esc(c.cobertura||'')}"></label><label class="w">Observações<textarea id="rg-obs"></textarea></label></div><div class="bar"><label class="btn" for="rg-f">Adicionar foto</label><input type="file" id="rg-f" accept="image/*" multiple hidden><span id="rg-fn"></span></div><div class="bar"><button type="button" class="g2" id="rg-save">Registrar</button><span>Para avaliação completa com conduta, use “Nova consulta” ou “Avaliação e prescrição”.</span></div></div>
+  <h3>Histórico</h3>
+  <div class="fil">${FIL.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${histF===k}">${t}</button>`).join('')}</div>
+  <ul class="tl">${evF.length?evF.map(e=>`<li><time>${esc(dBR(e.data))}</time><div><b>${esc(TIPOS[e.tipo]||'Registro')}</b>${e.cob?' · '+esc(e.cob):''}${e.area?' · '+esc(fmt(e.area))+' cm²':''}${e.braden!=null?' · Braden '+esc(e.braden):''}<br>${esc(e.obs||'')}${e.relato?`<br><i>Relato:</i> ${esc(e.relato)}`:''}${Array.isArray(e.fotos)&&e.fotos.length?`<div class="fts">${e.fotos.filter(f=>/^[\w-]+$/.test(f)).map(f=>`<a target="_blank" rel="noopener"><img data-foto="${f}" alt="Foto da lesão"></a>`).join('')}</div>`:''}${e.presc?`<details><summary>Ver texto completo</summary><pre>${esc(e.presc)}</pre></details>`:''}</div><button type="button" class="danger" data-del="${e.i}">Excluir</button></li>`).join(''):'<li><span class="note">Sem registros ainda.</span></li>'}</ul>
+  <details><summary>Dados do paciente</summary><div class="fl">${FIELDS.map(fld).join('')}</div><div class="bar"><button type="button" class="p" id="pf-save">Salvar dados</button><button type="button" class="danger" id="pf-del">Excluir paciente</button></div></details>
+  <p class="note">Dados pessoais de saúde: uso restrito da equipe (LGPD).</p>`;
+  if(!c.nome&&force)box.querySelector('details:last-of-type').open=true;
+}
+$('#pdet').addEventListener('change',e=>{if(e.target.id==='rg-f')$('#rg-fn').textContent=e.target.files.length+' foto(s) selecionada(s)'});
+$('#pdet').addEventListener('click',async e=>{
+  if(e.target.id==='altaBtn'){$('#altaBox').hidden=false;$('#altaData').value=today();$('#altaBox').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(e.target.id==='altaCan'){$('#altaBox').hidden=true;return}
+  if(e.target.id==='altaOk'){e.target.disabled=true;const o=clone(PACS.get(openId)),mot=$('#altaMot').value,d=$('#altaData').value||today(),ob=$('#altaObs').value.trim();
+    o.campos.status=mot==='Ferida cicatrizada'||mot==='Alta para autocuidado / cuidador'?'Alta (cicatrizada)':'Suspenso';
+    if(o.laser&&o.laser.status==='ativo'){o.laser={...o.laser,status:'concluido',fim:d}}
+    (o.evol=o.evol||[]).push({tipo:'alta',data:d,cob:mot,obs:ob||'Alta do acompanhamento de curativo.'});
+    if(await savePac(openId,o)){toast('Alta registrada. A ficha continua guardada.');renderDetail(true)}else e.target.disabled=false;return}
+  if(e.target.id==='reabrir'){e.target.disabled=true;const o=clone(PACS.get(openId));o.campos.status='Ativo';(o.evol=o.evol||[]).push({tipo:'reabertura',data:today(),cob:'Novo atendimento',obs:'Paciente retornou ao acompanhamento.'});if(await savePac(openId,o)){toast('Atendimento reaberto');renderDetail(true)}else e.target.disabled=false;return}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='voltar'){location.hash='pacientes';return}
+  if(t.dataset.f!==undefined){histF=t.dataset.f;renderDetail(true);return}
+  if(t.dataset.cp!==undefined){const e=(PACS.get(openId).evol||[])[+t.dataset.cp];if(e&&e.presc)copyText(e.presc,'Prescrição copiada');return}
+  if(t.dataset.go){curId=openId;renderCur();if(t.dataset.go==='prescrever'||t.dataset.go==='consulta')startEval();if(t.dataset.go==='encaminhar')fillEnc(true);location.hash=t.dataset.go;return}
+  if(t.id==='rg-save'){t.disabled=true;const ids=[];const fs=[...($('#rg-f').files||[])].slice(0,6);for(const f of fs){try{ids.push(await saveFotoBlob(await shrink(f)))}catch(err){toast('Uma foto não pôde ser guardada')}}const o=clone(PACS.get(openId)),cob=$('#rg-cob').value.trim(),ent={tipo:'registro',data:$('#rg-data').value||today(),cob,obs:$('#rg-obs').value.trim()};if(ids.length)ent.fotos=ids;(o.evol=o.evol||[]).push(ent);t.disabled=false;if(cob)o.campos.cobertura=cob;if(await savePac(openId,o)){toast('Curativo registrado');renderDetail(true)}return}
+  if(t.id==='pf-save'){const o=clone(PACS.get(openId));for(const [k] of FIELDS){const v=$('#pf-'+k).value.trim();if(v)o.campos[k]=v;else delete o.campos[k]}if(await savePac(openId,o)){toast('Dados salvos');renderDetail(true)}return}
+  if(t.id==='pf-del'){if(t.dataset.armed){await delPac(openId);toast('Paciente excluído');return}t.dataset.armed=1;t.textContent='Confirmar exclusão do paciente';return}
+  if(t.dataset.del!==undefined){if(!t.dataset.armed){t.dataset.armed=1;t.textContent='Confirmar';return}const o=clone(PACS.get(openId));o.evol.splice(+t.dataset.del,1);if(await savePac(openId,o))renderDetail(true)}
+});
+$('#novo').addEventListener('click',async()=>{if(!store.ready){toast('Aguarde as fichas carregarem');return}const id=uidGen();if(await savePac(id,{campos:{status:'Ativo',inicio:today()},evol:[]}))openPac(id)});
+
+// Importar / backup
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!store.ready){toast('Aguarde as fichas carregarem');return}
+  let arr;try{const j=JSON.parse(await f.text());arr=Array.isArray(j)?j:(j.pacientes||j.fichas||[])}catch(err){toast('Arquivo inválido');return}
+  await importArr(arr);
+});
+let SEED=[];/* sem sementes no app próprio */
+const seedMissing=()=>{const have=new Set([...PACS.values()].map(p=>(p.campos.nome||'').toLowerCase()));return SEED.filter(x=>x&&x.campos&&x.campos.nome&&!have.has(String(x.campos.nome).toLowerCase()))};
+async function importArr(arr){
+  const have=new Set([...PACS.values()].map(p=>(p.campos.nome||'').toLowerCase()));
+  let n=0,skip=0;
+  for(const x of arr){
+    if(!x||typeof x!=='object'||!x.campos){skip++;continue}
+    const c={};for(const [k,v] of Object.entries(x.campos))if(typeof v==='string'&&v.length<2000)c[k]=v;
+    if(!c.nome||have.has(c.nome.toLowerCase())){skip++;continue}
+    const evol=(Array.isArray(x.evol)?x.evol:[]).filter(v=>v&&typeof v==='object').map(v=>{const o={};for(const [k,val] of Object.entries(v))if(['string','number'].includes(typeof val))o[k]=val;if(!o.tipo)o.tipo='registro';return o});
+    if(c.status==='Ativo'||!c.status)c.status=c.status||'Ativo';
+    if(await savePac(x.id&&/^[\w-]{3,60}$/.test(x.id)&&!PACS.has(x.id)?x.id:uidGen(),{campos:c,evol}))n++;
+    have.add(c.nome.toLowerCase());
+  }
+  toast(`${n} ficha(s) importada(s)${skip?`, ${skip} ignorada(s) (já existiam ou sem nome)`:''}`);
+}
+$('#bkp').addEventListener('click',()=>copyText(JSON.stringify({pacientes:[...PACS.entries()].map(([id,p])=>({id,...p}))},null,1),'Backup copiado (cole num arquivo .json para guardar)'));
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copiado')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Copiado')}catch(e2){toast('Não foi possível copiar')}ta.remove()}}
+
+// ===== Prescritor =====
+function serForm(){const f=new FormData($('#f')),o={};for(const k in OPT)o[k]=MULTI.has(k)?f.getAll(k):(f.get(k)||'');for(const k of ['scq','comp','larg','prof','aant','sem','evol','itb','dor','loc']){const v=f.get(k);if(v!==null&&v!=='')o[k]=v}return o}
+function startEval(){loadForPatient()}
+$('#f').addEventListener('input',render);
+$('#f').addEventListener('change',render);
+for(const b of document.querySelectorAll('[data-ex]'))b.addEventListener('click',()=>load(EX[b.dataset.ex]));
+// (botão limpar removido)
+$('#jump').addEventListener('click',()=>$('#out').scrollIntoView({behavior:'smooth'}));
+$('#copiar').addEventListener('click',()=>{if(!lastText){toast('Preencha a avaliação primeiro');return}copyText(lastText,'Prescrição copiada')});
+async function saveEval(extra,withFotos){
+  if(!lastRes){toast('Preencha a avaliação primeiro');return}
+  const p=PACS.get(curId);if(!p){toast('Escolha o paciente em atendimento no topo');$('#cur').focus();return}
+  const s=lastRes.s,prim=(lastRes.R.prim[0]||{}).t||'';
+  const e={tipo:'avaliacao',data:s.data||today(),form:serForm(),cob:prim.split(/[;(.]/)[0].trim().slice(0,90),obs:[lastRes.etio,lastRes.locT,'tecido: '+(label('tec',s.tec)||'—'),'exsudato: '+(label('exs',s.exs)||'—'),'infecção: '+lastRes.il].filter(Boolean).join(' · '),presc:lastText};
+  if(s.comp&&s.larg)e.area=+(s.comp*s.larg).toFixed(2);
+  {const r=laserElig(s,lastRes.il);e.lz={st:r.st,ok:r.ok,ind:r.ind.slice(0,4)}}
+  if(extra){if(extra.relato)e.relato=String(extra.relato).slice(0,3000);if(extra.fotoDesc)e.fotoDesc=extra.fotoDesc}
+  if(withFotos){const ids=await uploadFotos();if(ids.length)e.fotos=ids}
+  const o=clone(PACS.get(curId));(o.evol=o.evol||[]).push(e);o.campos.cobertura=e.cob;if(!o.campos.tipo)o.campos.tipo=lastRes.etio;if(!o.campos.local&&lastRes.locT)o.campos.local=lastRes.locT;
+  if(await savePac(curId,o)){toast('Salvo na ficha de '+nm(p));if(withFotos){fotos.forEach(f=>URL.revokeObjectURL(f.url));fotos=[];renderThumbs()}return true}return false
+}
+$('#salvar').addEventListener('click',async()=>{const b=$('#salvar');b.disabled=true;const ok=await saveEval({relato:$('#relato').value.trim()},true);b.disabled=false;if(ok){$('#relato').value='';openPac(curId)}});
+$('#gerEnc').addEventListener('click',()=>{if(!lastRes){toast('Preencha a avaliação primeiro');return}fillEnc(true);location.hash='encaminhar'});
+
+
+// ===== Consulta por voz e foto =====
+let fotos=[];
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1280/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',0.8))}catch(e){return file}
+}
+function renderThumbs(){$('#thumbs').innerHTML=fotos.map((f,i)=>`<figure><img src="${f.url}" alt="Foto ${i+1} da lesão"><button type="button" data-rm="${i}">Remover</button></figure>`).join('')}
+$('#fotos').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,6-fotos.length)){const b=await shrink(f);fotos.push({blob:b,url:URL.createObjectURL(b)})}e.target.value='';renderThumbs()});
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const f=fotos.splice(+b.dataset.rm,1)[0];if(f)URL.revokeObjectURL(f.url);renderThumbs()});
+async function saveFotoBlob(blob){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await idbPut('fotos',id,blob);pendFotoAdd(id);return id}
+async function uploadFotos(){const ids=[];for(const f of fotos){try{ids.push(await saveFotoBlob(f.blob))}catch(e){toast('Uma foto não pôde ser guardada')}}return ids}
+async function hydrateFotos(root){for(const img of (root||document).querySelectorAll('img[data-foto]')){if(img.dataset.ok)continue;const id=img.dataset.foto;let b=await idbGet('fotos',id);if(!b&&CFG.url&&navigator.onLine){try{const r=await api({action:'getfoto',id});if(r.ok&&r.b64){b=await (await fetch('data:image/jpeg;base64,'+r.b64)).blob();await idbPut('fotos',id,b)}}catch(e){}}
+  if(b){const u=URL.createObjectURL(b);img.src=u;img.dataset.ok=1;const a=img.closest('a');if(a)a.href=u}else img.alt='Foto ainda não baixada'}}
+
+// ===== ITB =====
+const iv=id=>{const v=parseFloat($(id).value);return isNaN(v)||v<=0?null:v};
+function itbClass(v){if(v>1.3)return ['Artérias incompressíveis','Valor não confiável (comum no diabetes e DRC). Pedir índice hálux-braço ou Doppler arterial.','bad'];if(v>=0.9)return ['Normal','Sem sinal de doença arterial periférica.','ok'];if(v>=0.8)return ['Limítrofe','Doença arterial leve possível; acompanhar.',''];if(v>=0.5)return ['DAP moderada','Encaminhar à angiologia/cirurgia vascular.','bad'];return ['DAP grave','Isquemia importante: encaminhamento prioritário à cirurgia vascular.','bad']}
+function compDec(v){if(v>1.3)return ['Inconclusivo','Não comprimir com alta pressão até confirmar perfusão (índice hálux-braço ou Doppler).','bad'];if(v>=0.8)return ['Compressão plena indicada','Compressão terapêutica de 35 a 40 mmHg no tornozelo: bota de Unna, bandagem multicamadas ou meia de alta compressão.','ok'];if(v>=0.5)return ['Compressão reduzida','No máximo 20 a 30 mmHg, só após avaliação vascular e com acompanhamento de perto.',''];return ['Compressão contraindicada','Encaminhar à cirurgia vascular com prioridade.','bad']}
+function renderItb(){
+  const bra=Math.max(iv('#i-bd')||0,iv('#i-be')||0)||null;
+  const side=(t,p,nome)=>{const a=[iv(t),iv(p)].filter(Boolean);if(!bra||!a.length)return {h:`<div class="res"><h4>${nome}</h4><p class="note">Preencha a braquial e ao menos uma pressão do tornozelo.</p></div>`,v:null};
+    const c=Math.max(...a)/bra,s=Math.min(...a)/bra,[cl,ct,cc]=compDec(c),[sl,stx,sc]=itbClass(s);
+    return {v:+c.toFixed(2),s:+s.toFixed(2),txt:`${nome}: ITB ${fmt(c,2)} (${cl}); rastreio DAP ${fmt(s,2)} (${sl})`,h:`<h3>${nome}</h3><div class="side"><div class="res ${cc}"><h4>Decisão de compressão (maior tornozelo)</h4><b>${fmt(c,2)}</b><strong>${cl}</strong><p>${ct}</p></div><div class="res ${sc}"><h4>Rastreio de DAP (menor tornozelo)</h4><b>${fmt(s,2)}</b><strong>${sl}</strong><p>${stx}</p></div></div>`}};
+  const d=side('#i-td','#i-pd','Lado direito'),e=side('#i-te','#i-pe','Lado esquerdo');
+  $('#itbres').innerHTML=(bra?`<p class="note">Referência braquial: ${bra} mmHg (maior dos dois braços).</p>`:'')+d.h+e.h;
+  lastItb={d,e};
+}
+for(const id of ['#i-bd','#i-be','#i-td','#i-pd','#i-te','#i-pe'])$(id).addEventListener('input',renderItb);
+const toPresc=v=>{if(v==null){toast('Preencha as pressões desse lado');return}load({...serForm(),itb:v});location.hash='prescrever';toast('ITB levado ao prescritor')};
+$('#itbD').addEventListener('click',()=>toPresc(lastItb&&lastItb.d.v));
+$('#itbE').addEventListener('click',()=>toPresc(lastItb&&lastItb.e.v));
+$('#itbSave').addEventListener('click',()=>{if(!lastItb||(lastItb.d.v==null&&lastItb.e.v==null)){toast('Preencha as pressões primeiro');return}addEvol({tipo:'itb',data:today(),itbD:lastItb.d.v,itbE:lastItb.e.v,obs:[lastItb.d.txt,lastItb.e.txt].filter(Boolean).join('. ')})});
+
+
+// ===== Laser (fotobiomodulação) =====
+const LCI=[['olho','Olhos (sem óculos de proteção)'],['gest','Está gestante (não irradiar abdome/útero)'],['hem','Área com hemorragia'],['inf','Área infectada'],['hipo','Área com hipoestesia térmica'],['epif','Linhas epifisárias ou cartilagens de crescimento (crianças)'],['crian','É criança menor de 2 anos'],['tir','Tireoide ou outras glândulas endócrinas'],['test','Testículos'],['vago','Nervo vago'],['neo','Tumor maligno ou câncer na área'],['fsub','Área em tratamento com substância fotossensibilizante'],['foto','Usa medicamento que sensibiliza à luz'],['tat','Tatuagem na área'],['alerg','aPDT: alergia ou hipersensibilidade ao fotossensibilizador ou à formulação'],['coag','Modo vascular: alteração dos fatores de coagulação'],['glau','Modo vascular: glaucoma'],['precir','Modo vascular: período pré-cirúrgico']];
+const LBLOCK=new Set(LCI.map(x=>x[0]));
+const LPRE=[['diag','1. Há diagnóstico ou avaliação adequada'],['alvo','2. O tecido-alvo está definido'],['fin','3. A finalidade terapêutica está estabelecida'],['prec','4. Condições que exigem precaução foram verificadas'],['par','5. Os parâmetros são apropriados'],['atr','6. A aplicação está dentro das minhas atribuições (capacitação)']];
+const LSTEP=[['prep','1. Local preparado: limpeza, biofilme desorganizado, excesso de líquido controlado sem ressecar'],['am','2. Azul de metileno aplicado (rótulo, formulação e concentração conferidos)'],['espera','3. Pré-irradiação aguardada (mínimo 5 min)'],['luz','4. Irradiação com 660 nm, ponteira próxima a 90°, estável, pontos a 1 cm entre centros']];
+$('#l-steps').innerHTML=LSTEP.map(([v,t])=>chip('lstep',v,t,true)).join('');
+$('#l-pre').innerHTML=LPRE.map(([v,t])=>chip('lpre',v,t,true)).join('');
+{const G=[['A área a tratar fica sobre ou perto de:',['olho','tir','test','vago','epif','tat']],['A área a tratar tem:',['hem','inf','hipo','neo','fsub']],['O paciente:',['gest','crian','foto']],['Só se for fazer aPDT (azul de metileno):',['alerg']],['Só se for fazer laser vascular (ILIB, no punho):',['coag','glau','precir']]];
+const LSH={olho:'Olhos (sem óculos de proteção)',tir:'Tireoide ou outras glândulas',test:'Testículos',vago:'Nervo vago (pescoço)',epif:'Cartilagem de crescimento (criança)',tat:'Tatuagem',hem:'Sangramento',inf:'Infecção',hipo:'Perda de sensibilidade ao calor',neo:'Câncer ou tumor',fsub:'Substância fotossensibilizante aplicada',alerg:'Alergia ao azul de metileno ou à formulação',coag:'Alteração da coagulação',glau:'Glaucoma',precir:'Vai operar em breve'};const lt=v=>LSH[v]||LCI.find(x=>x[0]===v)[1];
+$('#l-ci').outerHTML='<div id="l-ci">'+G.map(([t,vs])=>`<p class="lab" style="margin-top:12px"><b>${t}</b></p><div class="g">${vs.map(v=>chip('lci',v,lt(v),true,true)).join('')}</div>`).join('')+'</div>'}
+let lProto={};try{lProto=JSON.parse(localStorage.getItem('curativo-laser')||'{}')}catch(e){}
+for(const [k,v] of Object.entries(lProto)){const el=$('#'+k);if(el)el.value=v}
+let lTxt='',lData=null;
+function renderLaser(){
+  const g=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)||v<0?null:v};
+  const C=g('#l-c'),L=g('#l-l'),mw=g('#l-mw')||100,jl=g('#l-jl'),jb=g('#l-jb'),esp=g('#l-esp')||2;
+  const ci=[...document.querySelectorAll('input[name=lci]:checked')].map(i=>i.value);
+  const apdt=$('#l-mod').value==='apdt';$('#l-apdt').hidden=!apdt;
+  const bloq=ci.filter(c=>LBLOCK.has(c)&&!['coag','glau','precir'].includes(c)&&!(apdt&&c==='inf')&&(apdt||c!=='alerg'));
+  const steps=[...document.querySelectorAll('input[name=lstep]:checked')].map(i=>i.value),piT=g('#l-pi');
+  const pre=[...document.querySelectorAll('input[name=lpre]:checked')].map(i=>i.value);
+  let h='';
+  if(bloq.length)h+=`<div class="alert"><h3>Não aplicar</h3><ul>${bloq.map(c=>`<li>${LCI.find(x=>x[0]===c)[1]}: contraindicação. Não irradiar a área.</li>`).join('')}</ul></div>`;
+  if(apdt){if(piT!==null&&piT<5)h+='<div class="alert"><h3>Pré-irradiação curta</h3><ul><li>Aguardar pelo menos 5 minutos entre o azul de metileno e o início da luz.</li></ul></div>';if($('#l-wl').value.indexOf('660')<0)h+='<div class="alert"><h3>Luz incompatível</h3><ul><li>Na aPDT com azul de metileno, usar luz vermelha de 660 nm.</li></ul></div>';h+=`<p class="note"><b>Etapas da aPDT: ${steps.length} de 4.</b> Aumentar a concentração não compensa um preparo inadequado.</p>`}
+  if(ci.includes('inf')&&!apdt)h+=`<div class="alert"><h3>Infecção</h3><ul><li>Tratar a infecção primeiro (higiene da ferida, antimicrobiano tópico, avaliação médica se disseminada) e reavaliar antes de irradiar.</li></ul></div>`;
+  const obj=$('#l-obj').value,alvo=$('#l-alvo').value,resp=$('#l-resp').value;
+  const prof=/profundo|dor|edema|neuros/i.test(obj+' '+alvo);
+  $('#l-sug').textContent=prof?'Para este objetivo ou tecido profundo, o infravermelho (780–950 nm) costuma ser a escolha; no leito superficial, o vermelho.':'Para reparo de tecido superficial, o vermelho (600–700 nm) costuma ser a escolha.';
+  if(resp==='Sem mudança')h+='<div class="alert"><h3>Reavaliar e ajustar</h3><ul><li>Sem resposta: revisar objetivo, tecido-alvo e parâmetros (energia por ponto, comprimento de onda, frequência das sessões) e fatores que atrasam a cicatrização (infecção, perfusão, pressão, nutrição).</li></ul></div>';
+  if(resp==='Piorou')h+='<div class="alert"><h3>Piora</h3><ul><li>Suspender esta sessão e reavaliar a ferida (infecção, isquemia, diagnóstico). Retomar só após ajustar o protocolo.</li></ul></div>';
+  lData=null;
+  if(C&&L&&!bloq.length){
+    const area=C*L,perim=Math.PI*(C+L)/2;
+    const nl=Math.max(1,Math.ceil(area)),nb=Math.max(4,Math.ceil(perim/esp));
+    const tl=jl?jl/(mw/1000):0,tb=jb?jb/(mw/1000):0;
+    const tot=nl*tl+nb*tb,en=nl*(jl||0)+nb*(jb||0);
+    const wl=$('#l-wl').value,wb=$('#l-wb').value;
+    lData={area,nl,nb,tl,tb,tot,en};
+    h+=`<div class="big"><div><span>Pontos no leito (1 por cm²)</span><b>${nl}</b></div><div><span>Pontos na borda (a cada ${fmt(esp,0)} cm)</span><b>${nb}</b></div><div><span>Tempo por ponto</span><b>${jl?fmt(tl,0)+' s':'—'}${jb&&tb!==tl?' / '+fmt(tb,0)+' s':''}</b></div><div><span>Tempo total</span><b>${Math.floor(tot/60)} min ${Math.round(tot%60)} s</b></div></div>
+    <p class="note">Energia total ${fmt(en,0)} J. Leito: ${esc(wl)}, ${jl?fmt(jl)+' J':'—'} por ponto. Borda: ${esc(wb)}, ${jb?fmt(jb)+' J':'—'} por ponto. Potência ${fmt(mw,0)} mW.</p>`;
+    const eq=[$('#l-mod2').value,$('#l-anv').value&&'Anvisa '+$('#l-anv').value,$('#l-ser').value&&'série '+$('#l-ser').value].filter(Boolean).join(', ');
+    lTxt=`${apdt?'Terapia fotodinâmica antimicrobiana (aPDT) com azul de metileno':'Fotobiomodulação (laser de baixa intensidade)'} – ${dBR(today())}\n${apdt?`Azul de metileno: ${$('#l-amc').value||'concentração não informada'}; pré-irradiação ${piT??'—'} min; etapas da aPDT ${steps.length===4?'completas (preparo do local, aplicação, pré-irradiação, irradiação 660 nm)':steps.length+' de 4'}.\n`:''}${eq?'Equipamento: '+eq+'.\n':''}Indicação, tecido-alvo, parâmetros e segurança conferidos pela ficha e pela última avaliação.\nObjetivo: ${obj}. Tecido-alvo: ${alvo}. Resposta desde a sessão anterior: ${resp}.\nLesão: ${fmt(C)} × ${fmt(L)} cm (${fmt(area)} cm²).\nLeito: ${wl}, ${jl?fmt(jl)+' J':'—'}/ponto, ${nl} pontos (${jl?fmt(tl,0)+' s':'—'}/ponto). Borda: ${wb}, ${jb?fmt(jb)+' J':'—'}/ponto, ${nb} pontos a cada ${fmt(esp,0)} cm.\nPotência ${fmt(mw,0)} mW; técnica pontual em contato com filme PVC; óculos de proteção para paciente e profissional. Tempo total ${Math.floor(tot/60)} min ${Math.round(tot%60)} s; energia total ${fmt(en,0)} J.${$('#l-obs').value.trim()?'\nObs.: '+$('#l-obs').value.trim():''}`;
+  } else if(!bloq.length){h+='<p class="note">Informe comprimento e largura para calcular pontos e tempo.</p>';lTxt=''}
+  else lTxt='';
+  $('#l-res').innerHTML=h;
+}
+$('#v-laser').addEventListener('input',renderLaser);
+$('#v-laser').addEventListener('change',renderLaser);
+$('#l-med').addEventListener('click',()=>{const p=PACS.get(curId),la=lastOf(p,'avaliacao');const f=la&&la.form;const c=(f&&f.comp)||$('#comp').value,l=(f&&f.larg)||$('#larg').value;if(!c||!l){toast('Sem medidas na última avaliação');return}$('#l-c').value=c;$('#l-l').value=l;renderLaser()});
+$('#l-proto').addEventListener('click',()=>{const o={};for(const k of ['l-wl','l-wb','l-mw','l-jl','l-jb','l-esp','l-obj','l-alvo','l-mod2','l-anv','l-ser'])o[k]=$('#'+k).value;try{localStorage.setItem('curativo-laser',JSON.stringify(o));toast('Protocolo guardado neste aparelho')}catch(e){toast('Não foi possível guardar')}});
+$('#l-save').addEventListener('click',async()=>{if(!lTxt){toast('Preencha as medidas (e verifique as contraindicações)');return}if($('#l-mod').value==='apdt'&&(document.querySelectorAll('input[name=lstep]:checked').length<4||(parseFloat($('#l-pi').value)||0)<5)){toast('aPDT: marque as 4 etapas e aguarde no mínimo 5 min de pré-irradiação');$('#l-apdt').scrollIntoView({behavior:'smooth',block:'center'});return}const pz=PACS.get(curId);if(pz&&!(pz.laser&&pz.laser.status==='ativo'))await setLaser(curId,'ativo',{motivo:'Incluído ao registrar a primeira sessão.'});await addEvol({tipo:'laser',data:today(),cob:$('#l-mod').value==='apdt'?'aPDT (azul de metileno + 660 nm)':'Laser '+$('#l-wl').value.split(' ')[0].toLowerCase(),obs:lData?`${$('#l-obj').value} · resposta: ${$('#l-resp').value.toLowerCase()} · ${lData.nl+lData.nb} pontos, ${fmt(lData.en,0)} J, ${Math.round(lData.tot/60)} min`:'',presc:lTxt});for(const i of document.querySelectorAll('input[name=lpre],input[name=lstep]'))i.checked=false;renderLaser();renderLzList()});
+$('#l-copy').addEventListener('click',()=>{if(!lTxt){toast('Preencha as medidas primeiro');return}copyText(lTxt,'Registro copiado')});
+
+
+// ===== Laserterapia: elegibilidade e acompanhamento =====
+function sFromForm(f){const s={};for(const k in OPT){const v=f[k];s[k]=MULTI.has(k)?new Set(Array.isArray(v)?v:(v?[v]:[])):(typeof v==='string'?v:'')}
+  let st=[];try{st=JSON.parse(localStorage.getItem('curativo-estoque')||'[]')}catch(e){}s.stock=new Set(Array.isArray(st)?st:[]);
+  for(const k of ['scq','comp','larg','prof','aant','sem','evol','itb','dor']){const v=parseFloat(f[k]);s[k]=isNaN(v)?null:v}if(s.itb!==null&&s.itb<=0)s.itb=null;
+  s.loc=typeof f.loc==='string'?f.loc:'';s.nome='';s.braden=null;s.data='';return s}
+function lzPlanOf(p){const la=lastOf(p,'avaliacao');if(!la||!la.form)return null;try{const s=sFromForm(la.form),il=engine(s).il;return {...lzPlan(s,il,laserElig(s,il)),data:la.data}}catch(e){return null}}
+function lzPlan(s,il,r){
+  const apdt=r.st==='Candidato à aPDT';
+  const ind=apdt||r.ok?'Indicado':r.st==='Indicação fraca'?'Indicação fraca':'Não indicado agora';
+  const objs=[];if(s.dor>=4)objs.push('Modulação da dor');if(s.per&&(s.per.has('ed'))||(s.inf&&s.inf.has('edL')))objs.push('Redução de edema');if(s.per&&(s.per.has('derm')||s.per.has('lipo')))objs.push('Modulação do processo inflamatório');
+  const neuro=['pd','han'].includes(s.etio),deep=objs.length>0||neuro;
+  const P={mod:apdt?'apdt':'fbm',obj:apdt?'Reparo tecidual':(objs[0]||'Reparo tecidual'),alvo:deep&&!apdt?'Bordas':'Leito da ferida (superficial)',
+    wl:'Vermelho 660 nm',jl:apdt?4:1,wb:deep&&!apdt?'Infravermelho 808 nm':'Vermelho 660 nm',jb:apdt?4:(deep?2:1),mw:100,esp:apdt?1:2,c:s.comp,l:s.larg};
+  const lin=[];
+  if(apdt){
+    lin.push('Modalidade: terapia fotodinâmica antimicrobiana (aPDT) com azul de metileno, junto com o tratamento da infecção.');
+    lin.push('Preparo: limpeza e desbridamento do biofilme; retirar o excesso de exsudato sem ressecar o leito.');
+    lin.push('Azul de metileno a 0,01% em todo o leito (conferir rótulo e concentração); aguardar 5 minutos de pré-irradiação.');
+    lin.push('Luz vermelha 660 nm, 4 J por ponto, pontos a 1 cm entre centros, ponteira a 90° e estável; depois, remover o excesso do corante e fazer o curativo.');
+    lin.push('Frequência: 1 a 2 sessões por semana até controlar a infecção; depois, reavaliar e passar para a fotobiomodulação.');
+  } else {
+    lin.push('Modalidade: fotobiomodulação (laser de baixa intensidade), objetivo: '+[P.obj,...objs.slice(1)].join(', ').toLowerCase()+'.');
+    lin.push('Leito: luz vermelha 660 nm, 1 J por ponto, 1 ponto por cm², técnica pontual com filme PVC.');
+    lin.push(deep?`Bordas: infravermelho 808 nm, 2 J por ponto, a cada 2 cm ao redor da lesão${neuro?' e no trajeto nervoso do pé':''}.`:'Bordas: luz vermelha 660 nm, 1 J por ponto, a cada 2 cm ao redor da lesão.');
+    lin.push('Potência de referência 100 mW. Óculos de proteção para paciente e profissional.');
+    lin.push('Frequência: 2 a 3 sessões por semana, com intervalo mínimo de 48 horas.');
+    lin.push('Reavaliação: medir a ferida a cada 2 semanas. Se a área não reduzir pelo menos 40% em 4 semanas, rever a conduta e os parâmetros.');
+  }
+  if(s.comp&&s.larg){const a=s.comp*s.larg,nl=Math.max(1,Math.ceil(apdt?a:a)),nb=apdt?0:Math.max(4,Math.ceil(Math.PI*(s.comp+s.larg)/2/2)),t=(nl*P.jl+nb*P.jb)/(P.mw/1000);
+    lin.push(`Para ${fmt(s.comp)} × ${fmt(s.larg)} cm: ${nl} ponto(s) no leito${nb?' e '+nb+' na borda':''}, cerca de ${Math.floor(t/60)} min ${Math.round(t%60)} s por sessão a 100 mW.`)}
+  if(s.etio==='cir'&&s.cir==='fechada'&&!apdt){lin[1]='Incisão: luz vermelha 660 nm, 1 J por ponto, pontos a cada 1 a 2 cm ao longo da incisão, dos dois lados, sem pressionar os pontos.';lin[2]=lin[2].replace('ao redor da lesão','ao redor da incisão').replace('Bordas:','Região ao redor:');P.alvo='Bordas'}
+  return {ind,st:r.st,apdt,P,lin,nao:r.nao,cuid:r.cuid,crit:r.crit||[],se:r.se||[],motivos:r.ind.filter(x=>!/^Infecção local ou biofilme/.test(x))};
+}
+function lzPlanHtml(pl,compact){if(!pl)return '';
+  const cls=pl.ind==='Indicado'?'ok':pl.ind==='Indicação fraca'?'':'bad';
+  const ul=(t,a)=>a&&a.length?`<p style="margin:8px 0 0"><b>${t}</b></p><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  return `<div class="lzp ${cls}"><div class="lzh"><span class="lzb">${esc(pl.apdt?'Indicado: aPDT':pl.ind)}</span>${pl.data?`<span class="note">pela avaliação de ${esc(dBR(pl.data))}</span>`:''}</div>
+  <p style="margin:8px 0 0"><b>Critério:</b> ${pl.crit.length?esc(pl.crit.join(', ').toLowerCase()):'nenhum critério de indicação presente'}.</p>
+  ${ul('Por quê',pl.motivos)}${ul(pl.apdt?'Fotobiomodulação ainda não':'Por que não agora',pl.nao)}${ul('Antes de iniciar',pl.cuid)}
+  ${pl.ind==='Indicado'?ul('Conduta',pl.lin):ul('Passa a ser indicado se',pl.se)}${compact?'':''}</div>`}
+function applyPlan(pl){if(!pl)return;const P=pl.P;
+  const set=(id,v)=>{const el=$('#'+id);if(el&&v!=null&&v!=='')el.value=v};
+  set('l-mod',P.mod);set('l-obj',P.obj);set('l-alvo',P.alvo);set('l-wl',P.wl);set('l-jl',P.jl);set('l-wb',P.wb);set('l-jb',P.jb);set('l-esp',P.esp);
+  if(!lProto['l-mw'])set('l-mw',P.mw);if(P.c)set('l-c',P.c);if(P.l)set('l-l',P.l);if(P.mod==='apdt'){set('l-pi',5);if(!$('#l-amc').value)set('l-amc','Azul de metileno 0,01% (conferir rótulo)')}
+  renderLaser()}
+function autoCI(p){
+  const on=new Set(),why=[],cau=[];if(!p)return {on,why,cau};
+  const c=p.campos||{},la=lastOf(p,'avaliacao'),f=(la&&la.form)||{};
+  const txt=[c.comorb,c.obs,c.alias&&'',c.estagio,c.tipo].filter(Boolean).join(' ').toLowerCase();
+  const loc=[c.local,f.loc].filter(Boolean).join(' ').toLowerCase();
+  const add=(k,t)=>{if(!on.has(k)){on.add(k);why.push(t)}};
+  if(c.nasc){const a=(new Date(today())-new Date(c.nasc))/31557600000;if(a<2)add('crian','Criança menor de 2 anos (data de nascimento).');else if(a<18&&/joelho|tornozelo|punho|quadril|ombro|cotovelo/.test(loc))cau.push('Criança ou adolescente: evitar irradiar sobre a cartilagem de crescimento perto da articulação.')}
+  if(/gestant|grávid|gravid/.test(txt))add('gest','Gestante (ficha): não irradiar abdome ou útero.');
+  if(/olho|pálpebra|palpebra|órbita|orbita/.test(loc))add('olho','Lesão perto dos olhos: usar óculos de proteção e não irradiar o olho.');
+  if(/tireoide|tireóide|pescoço|pescoco/.test(loc))add('tir','Lesão no pescoço: não irradiar sobre a tireoide.');
+  if(/testíc|testic|escroto|escrotal/.test(loc))add('test','Lesão na região dos testículos.');
+  if(/tatua/.test(txt+' '+loc))add('tat','Tatuagem na área (ficha).');
+  if(/isotretino|amiodaron|tetracicl|doxicicl|fotossensib/.test(txt))add('foto','Medicamento que sensibiliza à luz (ficha).');
+  if(/glaucoma/.test(txt))cau.push('Glaucoma na ficha: impede só o laser vascular (ILIB), não a sessão na ferida.');
+  const anti=Array.isArray(f.fat)?f.fat.includes('anti'):f.fat==='anti';
+  if(anti||/anticoag|varfarin|marevan|rivaroxab|xarelto|apixab|hemofil/.test(txt))cau.push('Anticoagulante ou alteração da coagulação: impede só o laser vascular (ILIB), não a sessão na ferida.');
+  const fat=new Set(Array.isArray(f.fat)?f.fat:[f.fat].filter(Boolean));
+  if(fat.has('sangr'))add('hem','Sangramento ativo na última avaliação.');
+  if(f.etio==='neo'||/tumor|carcinom|neoplas/.test(loc))add('neo','Ferida neoplásica ou tumor na área.');
+  else if(/câncer|cancer|neoplas|tumor/.test(txt))cau.push('Histórico de câncer na ficha: confirme que não há tumor na área a tratar.');
+  if(la&&la.form){try{const il=engine(sFromForm(la.form)).il;if(il==='Local'||il==='Disseminada'||il==='Sistêmica')add('inf','Infecção '+il.toLowerCase()+' na última avaliação.')}catch(e){}}
+  if(['pd','han'].includes(f.etio))cau.push('Neuropatia (sensibilidade reduzida): o laser de baixa intensidade não aquece, mas não use calor junto e observe a pele.');
+  return {on,why,cau};
+}
+function renderSaf(){const el=$('#l-saf');if(!el)return;const p=PACS.get(curId);
+  if(!p){el.innerHTML='<p class="note">Escolha o paciente no topo: a plataforma confere a segurança pela ficha e pela última consulta.</p>';return}
+  const r=autoCI(p);for(const i of document.querySelectorAll('input[name=lci]'))i.checked=r.on.has(i.value);
+  el.innerHTML=(r.why.length?`<div class="alert"><h3>Encontrado na ficha</h3><ul>${r.why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p class="lzok">✓ Nenhuma contraindicação encontrada na ficha e na última consulta.</p>')+(r.cau.length?`<ul class="note">${r.cau.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');
+  renderLaser()}
+let lzApplied=null,safFor=null;
+function renderLzCond(){const el=$('#l-cond');if(!el)return;const p=PACS.get(curId);if(safFor!==curId+'|'+((lastOf(p,'avaliacao')||{}).data||'')){safFor=curId+'|'+((lastOf(p,'avaliacao')||{}).data||'');renderSaf()}
+  if(!p){el.innerHTML='<div class="box"><h3>Conduta do laser</h3><p>Escolha o paciente no topo. A plataforma lê a última avaliação dele e mostra se o laser é indicado, a conduta, os parâmetros e a frequência.</p></div>';return}
+  const pl=lzPlanOf(p);
+  if(!pl){el.innerHTML=`<div class="box"><h3>Conduta do laser para ${esc(nm(p))}</h3><p>Ainda não há avaliação da ferida na ficha. Faça uma consulta ou avaliação e salve na ficha: a indicação e os parâmetros aparecem aqui.</p><div class="bar"><a class="btn p" href="#prescrever">Nova consulta</a></div></div>`;return}
+  el.innerHTML=`<div class="box"><h3>Conduta do laser para ${esc(nm(p))}</h3>${lzPlanHtml(pl)}${pl.ind==='Indicado'?'<div class="bar"><button type="button" class="g2" id="l-apply">Preencher a sessão com esta conduta</button></div>':''}</div>`;
+  if(pl.ind==='Indicado'&&lzApplied!==curId+'|'+pl.data){lzApplied=curId+'|'+pl.data;applyPlan(pl)}}
+document.addEventListener('click',e=>{if(e.target.id==='l-apply'){applyPlan(lzPlanOf(PACS.get(curId)));toast('Parâmetros preenchidos')}});
+function laserElig(s,il){
+  const nao=[],cuid=[],ind=[];
+  const e=s.etio;
+  if(e==='neo')nao.push('Ferida neoplásica: não irradiar sobre tumor ou suspeita de câncer.');
+  if(s.fat.has('sangr'))nao.push('Sangramento ativo na lesão.');
+  if(il==='Sistêmica'||il==='Disseminada')nao.push('Infecção disseminada ou sistêmica: tratar antes de iniciar.');
+  if(e==='dai'||(e==='lpp'&&s.lpp==='1'))nao.push('Sem ferida aberta: laser não indicado para esta condição.');
+  const infL=il==='Local';
+  if(infL)nao.push('Área infectada: não fazer fotobiomodulação até controlar a infecção.');
+  if(il==='Biofilme provável')cuid.push('Suspeita de biofilme: fazer a higiene da ferida e reavaliar antes de iniciar.');
+  if((s.itb!==null&&s.itb<0.5)||s.fat.has('dorRep'))cuid.push('Isquemia grave: avaliação vascular antes; o laser não substitui revascularização.');
+  if(s.tec==='ns'||s.tec==='nu')cuid.push('Necrose no leito: desbridar antes; o laser atua sobre tecido viável.');
+  if(s.fat.has('imun'))cuid.push('Imunossupressão: acompanhar de perto sinais de infecção.');
+  if(s.evol!==null&&s.evol>=4)ind.push(`Ferida crônica (${s.evol} semanas).`);
+  if(s.inf.has('atraso'))ind.push('Sem melhora há 2 semanas ou mais.');
+  if(s.aant&&s.comp&&s.larg){const r=(s.aant-s.comp*s.larg)/s.aant*100;if(r<40&&(s.sem||0)>=2)ind.push(`Redução de área de ${r.toFixed(0)}% desde a última medida.`)}
+  if(s.dor>=4)ind.push(`Dor ${s.dor}/10: modulação da dor.`);
+  if(s.per.has('ed')||s.inf.has('edL'))ind.push('Edema: redução de edema.');
+  if(s.per.has('derm')||s.per.has('lipo'))ind.push('Inflamação perilesional: modulação do processo inflamatório.');
+  if(['pd','han'].includes(e))ind.push('Pé diabético/neuropático: melhor evidência de benefício.');
+  const cirF=e==='cir'&&s.cir!=='deisc'&&s.cir!=='evisc';
+  if(e==='cir'&&s.cir==='deisc'&&!nao.length)ind.push('Deiscência da ferida operatória: reparo tecidual.');
+  else if(['venosa','mista','lpp','trauma','skin','arterial','outra','pino'].includes(e)&&!nao.length)ind.push('Tipo de ferida em que o laser pode ser adjuvante.');
+  if(e==='queim'&&['2s','2p'].includes(s.qg))ind.push('Queimadura de 2º grau: pode ser adjuvante após a fase aguda.');
+  const apdt=(infL||il==='Biofilme provável')&&nao.length===(infL?1:0);
+  if(apdt)ind.push('Infecção local ou biofilme: a aPDT (azul de metileno + luz 660 nm) pode complementar o tratamento da infecção, por enfermeira capacitada.');
+  if(apdt&&infL)return {st:'Candidato à aPDT',nao,cuid,ind,ok:true,apdt,crit:['Controle microbiano (aPDT)'],se:[]};
+  // critérios da FBM: reparo tecidual, dor, inflamação, edema, alteração neurossensorial
+  const atraso=s.inf.has('atraso')||(s.evol!==null&&s.evol>=4)||(e==='cir'&&s.cir==='deisc')||(s.aant&&s.comp&&s.larg&&(s.aant-s.comp*s.larg)/s.aant<0.4&&(s.sem||0)>=2);
+  const crit=[['Reparo tecidual',!!atraso||['pd','han'].includes(e)||(e==='queim'&&['2s','2p'].includes(s.qg))],['Dor',s.dor>=4],['Inflamação',s.per.has('derm')||s.per.has('lipo')],['Edema',s.per.has('ed')||s.inf.has('edL')],['Alteração neurossensorial',['pd','han'].includes(e)]];
+  const critOk=crit.filter(c=>c[1]).map(c=>c[0]);
+  let se=[];
+  if(cirF&&!critOk.length&&!nao.length){
+    return {st:'Não indicado agora',nao:['Ferida operatória fechada com pontos, sem sinal de atraso, dor, edema ou inflamação: cicatriza por 1ª intenção. Manter limpeza e proteção; laser não é necessário de rotina.'],cuid,ind:[],ok:false,apdt:false,crit:critOk,se:['Dor na incisão de 4/10 ou mais (modulação da dor).','Edema ou vermelhidão ao redor dos pontos sem infecção (edema e inflamação).','Deiscência, ou sem melhora em 2 semanas (reparo tecidual).','Parestesia ou dormência na região (alteração neurossensorial).']};
+  }
+  if(!critOk.length&&!nao.length)se=['Sem melhora em 2 semanas ou ferida com 4 semanas ou mais (reparo tecidual).','Dor de 4/10 ou mais.','Edema ou inflamação ao redor da lesão.'];
+  const st=nao.length?'Não elegível agora':cuid.length?'Elegível com ressalvas':(critOk.length&&(ind.length>1||['pd','han'].includes(e)))||critOk.length>=2?'Elegível':critOk.length?'Elegível':'Indicação fraca';
+  return {st,nao,cuid,ind,ok:!nao.length&&st!=='Indicação fraca',apdt,crit:critOk,se};
+}
+const lzOf=p=>p&&p.laser&&p.laser.status?p.laser:null;
+function lzStats(p){
+  const lz=lzOf(p);if(!lz)return null;
+  const ss=(p.evol||[]).filter(e=>e.tipo==='laser'&&e.presc&&(e.data||'')>=(lz.inicio||'')).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const last=ss[ss.length-1];
+  const ae=[...(p.evol||[])].filter(e=>e.area).sort((a,b)=>(a.data||'').localeCompare(b.data||'')).pop();
+  const ini=lz.areaIni||null,cur=ae?ae.area:null,red=ini&&cur!=null?(ini-cur)/ini*100:null;
+  const dias=d=>Math.round((new Date(today())-new Date(d))/864e5);
+  const semanas=lz.inicio?Math.floor(dias(lz.inicio)/7):0;
+  let prox=null;if(last){const d=new Date(last.data+'T12:00');d.setDate(d.getDate()+3);prox=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  const alerts=[];
+  if(lz.status==='ativo'){
+    if(!last)alerts.push('Nenhuma sessão registrada ainda.');
+    else if(dias(last.data)>7)alerts.push(`Última sessão há ${dias(last.data)} dias: retomar (meta 2 a 3 por semana).`);
+    if(semanas>=4&&red!==null&&red<40)alerts.push(`Após ${semanas} semanas, redução de ${red.toFixed(0)}% (esperado ≥ 40%): reavaliar conduta e parâmetros.`);
+    if(semanas>=2&&!ae)alerts.push('Sem medida da ferida desde o início: medir para acompanhar a resposta.');
+  }
+  return {lz,ss,last,ini,cur,red,semanas,prox,alerts};
+}
+const LZST={ativo:'Em laserterapia',concluido:'Laser concluído',suspenso:'Laser suspenso'};
+async function setLaser(id,status,extra){
+  const p=PACS.get(id);if(!p)return false;const o=clone(p);
+  const ae=[...(o.evol||[])].filter(e=>e.area).sort((a,b)=>(a.data||'').localeCompare(b.data||'')).pop();
+  if(status==='ativo'){o.laser={status:'ativo',inicio:today(),areaIni:ae?ae.area:null,motivo:(extra&&extra.motivo)||''};(o.evol=o.evol||[]).push({tipo:'laser',data:today(),cob:'Início da laserterapia',obs:(extra&&extra.motivo)||'Incluído no acompanhamento com laser.'})}
+  else{o.laser={...(o.laser||{}),status,fim:today()};(o.evol=o.evol||[]).push({tipo:'laser',data:today(),cob:status==='concluido'?'Laserterapia concluída':'Laserterapia suspensa',obs:(extra&&extra.motivo)||''})}
+  const ok=await savePac(id,o);if(ok)toast(status==='ativo'?'Paciente incluído na laserterapia':'Laserterapia '+(status==='concluido'?'concluída':'suspensa'));return ok;
+}
+function laserBox(s,il){
+  const r=laserElig(s,il),p=PACS.get(curId),lz=lzOf(p);
+  const cls=r.nao.length&&!r.apdt?'alert':'sec';
+  const ul=(t,a)=>a.length?`<p style="margin:6px 0 0"><b>${t}</b></p><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  let btn='';
+  if(p&&lz&&lz.status==='ativo')btn=`<p class="note">Já está em laserterapia desde ${esc(dBR(lz.inicio))}.</p><div class="bar"><a class="btn" href="#laser">Registrar sessão</a></div>`;
+  else if(p&&r.ok)btn=`<div class="bar"><button type="button" class="g2" data-lz="incluir">Incluir no acompanhamento com laser</button></div>`;
+  else if(!p&&r.ok)btn='<p class="note">Escolha o paciente no topo para incluí-lo no acompanhamento.</p>';
+  return `<div class="${cls}" id="lzbox"><h3>Laserterapia: ${esc(r.st)}</h3>${lzPlanHtml(lzPlan(s,il,r),true)}${btn}</div>`;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-lz]');if(!b)return;
+  const a=b.dataset.lz,id=b.dataset.id||curId;
+  if(a==='incluir'){const r=lastRes?laserElig(lastRes.s,lastRes.il):null;b.disabled=true;await setLaser(id,'ativo',{motivo:r?'Elegível: '+r.ind.join(' '):''});b.disabled=false;render();renderLzList();if(location.hash.slice(1)==='ficha')renderDetail(true)}
+  else if(a==='concluir'||a==='suspender'){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Confirmar';return}await setLaser(id,a==='concluir'?'concluido':'suspenso');renderLzList();renderDetail(true)}
+  else if(a==='sessao'){curId=id;renderCur();location.hash='laser'}
+  else if(a==='abrir'){openPac(id)}
+});
+function lzCard(p){
+  const st=lzStats(p);if(!st)return '';
+  const {lz,ss,last,ini,cur,red,prox,alerts}=st;
+  return `<div class="box"><h3>${esc(LZST[lz.status]||'Laserterapia')}</h3>
+  <div class="big"><div><span>Sessões</span><b>${ss.length}</b></div><div><span>Início</span><b>${esc(dBR(lz.inicio).slice(0,5))}</b></div><div><span>Área inicial → atual</span><b>${ini?esc(fmt(ini)):'—'} → ${cur!=null?esc(fmt(cur)):'—'}</b></div><div><span>Redução</span><b>${red!==null?esc(red.toFixed(0))+'%':'—'}</b></div></div>
+  ${lz.status==='ativo'?`<p>${last?'Última sessão: '+esc(dBR(last.data))+'. ':''}${prox?'Próxima sugerida: <b>'+esc(dBR(prox))+'</b>.':'Registre a primeira sessão.'}</p>`:`<p>Encerrado em ${esc(dBR(lz.fim||''))}.</p>`}
+  ${alerts.length?`<div class="alert"><ul>${alerts.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}
+  <div class="bar">${lz.status==='ativo'?`<button type="button" class="p" data-lz="sessao" data-id="${esc(p.__id)}">Registrar sessão</button><button type="button" data-lz="concluir" data-id="${esc(p.__id)}">Concluir (cicatrizou)</button><button type="button" class="danger" data-lz="suspender" data-id="${esc(p.__id)}">Suspender</button>`:`<button type="button" data-lz="incluir" data-id="${esc(p.__id)}">Reiniciar laserterapia</button>`}</div></div>`;
+}
+function renderLzList(){
+  const el=$('#lzlist');if(!el)return;
+  const all=[...PACS.entries()].map(([id,p])=>({id,p,st:lzStats(p)}));
+  const at=all.filter(x=>x.st&&x.st.lz.status==='ativo').sort((a,b)=>(a.st.prox||'').localeCompare(b.st.prox||''));
+  const enc=all.filter(x=>x.st&&x.st.lz.status!=='ativo');
+  const eleg=all.filter(x=>!x.st&&(x.p.campos.status||'Ativo')==='Ativo').map(x=>{const la=lastOf(x.p,'avaliacao');if(!la||!la.lz)return null;return {...x,lzr:la.lz}}).filter(x=>x&&x.lzr.ok);
+  const row=x=>{const s=x.st;const late=s.alerts.length;return `<li><time>${s.prox?esc(dBR(s.prox).slice(0,5)):'—'}</time><div><b>${esc(nm(x.p))}</b> · ${s.ss.length} ${s.ss.length===1?'sessão':'sessões'}${s.red!==null?' · redução '+esc(s.red.toFixed(0))+'%':''}${late?`<br><span style="color:#c8102e">${esc(s.alerts[0])}</span>`:''}</div><div class="g"><button type="button" class="p" data-lz="sessao" data-id="${esc(x.id)}">Sessão</button><button type="button" data-lz="abrir" data-id="${esc(x.id)}">Ficha</button></div></li>`};
+  el.innerHTML=`<div class="big"><div><span>Em tratamento</span><b>${at.length}</b></div><div><span>Precisam de atenção</span><b>${at.filter(x=>x.st.alerts.length).length}</b></div><div><span>Elegíveis não incluídos</span><b>${eleg.length}</b></div><div><span>Encerrados</span><b>${enc.length}</b></div></div>
+  <h3>Em tratamento <small class="note">ordenados pela próxima sessão</small></h3>
+  <ul class="tl">${at.length?at.map(row).join(''):'<li><span class="note">Nenhum paciente em laserterapia. Faça uma consulta ou avaliação: a plataforma diz se o paciente é elegível e permite incluí-lo.</span></li>'}</ul>
+  ${eleg.length?`<h3>Elegíveis na última avaliação</h3><ul class="tl">${eleg.map(x=>`<li><time>${esc(dBR(lastOf(x.p,'avaliacao').data).slice(0,5))}</time><div><b>${esc(nm(x.p))}</b> · ${esc(x.lzr.st)}</div><div class="g"><button type="button" class="g2" data-lz="incluir" data-id="${esc(x.id)}">Incluir</button><button type="button" data-lz="abrir" data-id="${esc(x.id)}">Ficha</button></div></li>`).join('')}</ul>`:''}
+  ${enc.length?`<h3>Encerrados</h3><ul class="tl">${enc.map(x=>`<li><time>${esc(dBR(x.st.lz.fim||'').slice(0,5))}</time><div><b>${esc(nm(x.p))}</b> · ${esc(LZST[x.st.lz.status])} · ${x.st.ss.length} ${x.st.ss.length===1?'sessão':'sessões'}${x.st.red!==null?' · redução '+esc(x.st.red.toFixed(0))+'%':''}</div><div class="g"><button type="button" data-lz="abrir" data-id="${esc(x.id)}">Ficha</button></div></li>`).join('')}</ul>`:''}`;
+}
+
+// ===== Braden =====
+const BR=[
+['Percepção sensorial','Capacidade de responder ao desconforto da pressão',['Totalmente limitado: não reage à dor','Muito limitado: só reage a estímulo doloroso','Levemente limitado: responde a comando verbal, mas nem sempre comunica o desconforto','Nenhuma limitação']],
+['Umidade','Exposição da pele à umidade',['Completamente molhada: suor, urina, sempre úmida','Muito molhada: troca de roupa de cama ao menos 1 vez por turno','Ocasionalmente molhada: troca extra 1 vez por dia','Raramente molhada']],
+['Atividade','Grau de atividade física',['Acamado','Confinado à cadeira','Anda ocasionalmente, curtas distâncias','Anda frequentemente']],
+['Mobilidade','Capacidade de mudar e controlar a posição do corpo',['Totalmente imóvel','Bastante limitada','Levemente limitada','Não apresenta limitações']],
+['Nutrição','Padrão usual de alimentação',['Muito pobre: come menos de 1/3 da refeição','Provavelmente inadequada: come cerca de 1/2','Adequada: come mais da metade','Excelente: come quase tudo']],
+['Fricção e cisalhamento','Deslizamento na cama ou cadeira',['Problema: precisa de assistência total, desliza com frequência','Problema em potencial: move-se com pouca força','Nenhum problema aparente']]];
+$('#bq').innerHTML=BR.map(([t,d,ops],i)=>`<div class="bq"><h4>${t}</h4><p class="note" style="margin:0 0 6px">${d}</p><div class="g">${ops.map((o,j)=>`<label class="chip"><input type="radio" name="br${i}" value="${j+1}" id="br${i}-${j+1}">${j+1} · ${o}</label>`).join('')}</div></div>`).join('');
+const bRisk=n=>n<=9?'Risco muito alto':n<=12?'Risco alto':n<=14?'Risco moderado':n<=18?'Risco baixo':'Sem risco';
+let brTxt='';
+function renderBraden(){
+  const v=BR.map((_,i)=>{const el=document.querySelector(`input[name=br${i}]:checked`);return el?+el.value:null}),done=v.filter(x=>x!=null).length,sc=v.reduce((a,b)=>a+(b||0),0);
+  let rec='';
+  if(done===6){
+    const r=bRisk(sc);
+    rec=sc<=18?`<ul><li>Reposicionar a cada 2 h (individualizar), cabeceira até 30°, calcanhares flutuando.</li><li>Superfície de redistribuição de pressão (colchão ou almofada adequados).</li><li>Pele limpa e seca, hidratação com AGE/óleo, barreira se incontinência.</li><li>Nutrição: 30–35 kcal/kg/dia e 1,25–1,5 g/kg/dia de proteína se em risco.</li>${sc<=12?'<li>Inspecionar a pele em toda visita; orientar cuidador por escrito; considerar coberturas profiláticas (espuma de silicone) em sacro e calcâneos.</li>':''}</ul>`:'<p>Manter avaliação periódica e orientar mobilidade.</p>';
+    brTxt=`Escala de Braden (${dBR(today())}): ${sc} pontos, ${r.toLowerCase()}. `+BR.map(([t],i)=>`${t} ${v[i]}`).join('; ')+'.';
+    $('#bres').innerHTML=`<span class="note">Resultado</span><div class="score">${sc}<small style="font-size:20px;color:var(--mut)"> de 23</small></div><h3>${r}</h3>${rec}<p class="note">Referência: NPIAP/EPUAP/PPPIA 2019.</p>`;
+  } else {brTxt='';$('#bres').innerHTML=`<span class="note">Resultado</span><div class="score">${sc||'—'}</div><p>${done} de 6 itens marcados.</p>`}
+  lastBraden=done===6?sc:null;
+}
+$('#bq').addEventListener('change',renderBraden);
+$('#brSave').addEventListener('click',()=>{if(lastBraden==null){toast('Marque os 6 itens');return}addEvol({tipo:'braden',data:today(),braden:lastBraden,obs:brTxt}).then(ok=>{if(ok)render()})});
+$('#brCopy').addEventListener('click',()=>{if(!brTxt){toast('Marque os 6 itens');return}copyText(brTxt)});
+
+// ===== Encaminhamento =====
+const DEST=['Clínica médica (médico da equipe)','Angiologia / cirurgia vascular','Cirurgia geral','Ortopedia','Dermatologia','Endocrinologia','Ambulatório de pé diabético','Centro de referência em queimados','Urgência / UPA / hospital','Nutrição','Cuidados paliativos','Referência em hanseníase'];
+$('#e-dest').innerHTML=DEST.map(d=>`<option>${d}</option>`).join('');
+function fillEnc(full){
+  const p=PACS.get(curId),c=p?p.campos:{};
+  $('#e-pac').value=p?nm(p):'';
+  $('#e-id').value=p?[age(c.nasc),c.sus].filter(Boolean).join(' · '):'';
+  if(full&&lastRes){
+    const {R,s,il,etio,locT,area}=lastRes,alerts=R.alert.map(x=>x.t);
+    const has=(...w)=>alerts.some(a=>w.some(x=>a.includes(x)));
+    let dest=DEST[0],car='Eletivo';
+    if(has('urgência','mesmo dia','imediatamente','hoje'))car='Urgente';else if(alerts.length)car='Prioritário';
+    if(has('Crepitação','sepse','Evisceração'))dest=DEST[8];
+    else if(has('queimados'))dest=DEST[7];
+    else if(has('isquemia grave'))dest=DEST[1];
+    else if(s.etio==='pd'&&alerts.length)dest=DEST[6];
+    $('#e-dest').value=dest;$('#e-car').value=car;
+    $('#e-mot').value=(alerts.length?alerts:R.enc.map(x=>x.t)).join('\n');
+    const inf=[...s.inf].map(v=>label('inf',v)).join(', ');
+    $('#e-les').value=`${etio}${locT?', '+locT:''}${s.evol?', há '+s.evol+' semanas':''}. Área ${area}${s.prof?', profundidade '+fmt(s.prof)+' cm':''}. Tecido: ${label('tec',s.tec)||'não informado'}; exsudato ${label('exs',s.exs)||'não informado'}${s.ext?' '+label('ext',s.ext).toLowerCase():''}. Infecção: ${il}${inf?' ('+inf+')':''}. Dor ${s.dor??0}/10.${s.itb!=null?' ITB '+fmt(s.itb,2)+'.':''}`;
+    $('#e-cond').value=[...R.limp,...R.prim].map(x=>'- '+x.t).join('\n');
+  }
+  renderEnc();
+}
+let encTxt='';
+function renderEnc(){
+  encTxt=`ENCAMINHAMENTO (${$('#e-car').value.toUpperCase()})\nUBS São João do Manteninha – ${dBR(today())}\n\nPaciente: ${$('#e-pac').value||'________'}${$('#e-id').value?' – '+$('#e-id').value:''}\nPara: ${$('#e-dest').value}\n\nMotivo / achados:\n${$('#e-mot').value||'—'}\n\nLesão:\n${$('#e-les').value||'—'}\n\nConduta de enfermagem já instituída:\n${$('#e-cond').value||'—'}\n\nSolicito avaliação e conduta. Paciente orientado(a) a procurar atendimento imediato se houver piora (febre, aumento da vermelhidão, dor ou secreção).\n\n${$('#e-prof').value||'Enf. ______________________'}  COREN: ${$('#e-coren').value||'__________'}`;
+  $('#e-out').textContent=encTxt;
+  try{localStorage.setItem('curativo-prof',JSON.stringify({p:$('#e-prof').value,c:$('#e-coren').value}))}catch(e){}
+}
+try{const pr=JSON.parse(localStorage.getItem('curativo-prof')||'{}');$('#e-prof').value=pr.p||'';$('#e-coren').value=pr.c||''}catch(e){}
+$('#v-encaminhar').addEventListener('input',renderEnc);
+$('#eCopy').addEventListener('click',()=>copyText(encTxt,'Encaminhamento copiado'));
+$('#eSave').addEventListener('click',()=>addEvol({tipo:'encaminhamento',data:today(),cob:$('#e-dest').value,obs:$('#e-car').value+': '+$('#e-mot').value.split('\n')[0].slice(0,200),presc:encTxt}));
+
+// ===== Biblioteca =====
+const LIB=[
+['Soro fisiológico 0,9%','Limpeza','Limpeza padrão de todas as feridas: morno, em jato (seringa 20 mL + agulha 40×12).','Não friccionar o leito com gaze.','A cada troca.','hyg'],
+['AGE (ácidos graxos essenciais)','Hidratante / protetor','Pele íntegra ressecada, prevenção de lesão por pressão, feridas superficiais em granulação ou epitelização com pouco exsudato.','Necrose, infecção ou exsudato moderado/alto. Evidência de eficácia limitada.','24 h.','age'],
+['Hidrogel','Desbridante autolítico','Esfacelo e necrose (amolece), feridas secas ou com pouco exsudato.','Exsudato moderado/alto (macera a borda). Proteger a pele ao redor.','24 a 72 h.','timers'],
+['Papaína gel','Desbridante enzimático','2% granulação; 4–6% esfacelo ou exsudato purulento; 10% necrose. Preparar na hora.','Oxida em contato com metais e com o tempo. Pode arder. Cuidado em alergia ao látex.','12 a 24 h.','pap'],
+['Colagenase','Desbridante enzimático','Necrose e esfacelo aderidos.','Inativada por prata, iodo e antissépticos com metais: não associar. Suspender quando o leito limpar.','24 h.','timers'],
+['Alginato de cálcio','Absorvente / hemostático','Exsudato moderado a alto, cavidades e túneis (fita), sangramento leve.','Feridas secas e necrose seca. Precisa de cobertura secundária.','Ao saturar, até 7 dias; infectada a cada 24–48 h.','exud'],
+['Carvão ativado com prata','Antimicrobiano / odor','Feridas infectadas, com odor, exsudato moderado a alto.','Feridas secas e necrose seca. Em geral não recortar a placa. Sensibilidade à prata.','48–72 h no início; depois até 7 dias.','iwii'],
+['Espuma de poliuretano','Absorvente','Exsudato moderado a alto, granulação, proteção de proeminências ósseas.','Feridas secas.','Até 7 dias, conforme saturação.','exud'],
+['Espuma com prata','Antimicrobiano','Infecção local com exsudato moderado a alto.','Sensibilidade à prata. Reavaliar em 2 semanas (não usar indefinidamente).','Até 7 dias.','iwii'],
+['Hidrocoloide placa','Oclusivo','Feridas limpas e superficiais com pouco a moderado exsudato; lesão por pressão estágio 2.','Infecção, isquemia, pé diabético, exsudato alto, cavidade, pele frágil. Odor e gel amarelado na retirada são esperados.','Até 7 dias.','npiap'],
+['Sulfadiazina de prata 1%','Antimicrobiano tópico','Queimaduras de 2º e 3º grau; feridas colonizadas por curto período.','Alergia a sulfas, gestante a termo, recém-nascido. Evitar uso prolongado em feridas crônicas.','12 a 24 h.','msq'],
+['PHMB (solução ou gel)','Antisséptico','Limpeza com compressa embebida 10–15 min e controle de biofilme e infecção local.','Hipersensibilidade.','Gel: 24 a 72 h.','hyg'],
+['Gaze não aderente (rayon ou petrolato)','Interface','Proteção de granulação e epitelização, queimaduras superficiais, lesão por fricção.','Exsudato alto sem secundária absorvente.','24 a 72 h.','istap'],
+['Filme transparente','Proteção','Pele íntegra em risco, lesão por pressão estágio 1, ferida operatória fechada.','Feridas exsudativas ou infectadas; pele muito frágil.','Até 7 dias.','npiap'],
+['Bota de Unna','Compressão','Úlcera venosa com ITB entre 0,8 e 1,3; edema venoso.','ITB < 0,8 sem avaliação vascular, celulite ativa, insuficiência cardíaca descompensada, alergia aos componentes.','7 dias (antes, se molhar ou apertar).','esvs'],
+['Creme barreira / película sem álcool','Proteção de pele','Dermatite associada à incontinência, pele perilesional macerada.','Não aplicar no leito da ferida.','A cada higiene (creme) ou 48–72 h (película).','globiad'],
+['Óleo de girassol / hidratante','Hidratação','Pele ressecada, xerose perilesional, prevenção.','Não aplicar no leito, salvo indicação.','1 a 2 vezes ao dia.','age'],
+['Metronidazol gel 0,8%','Controle de odor','Odor em feridas neoplásicas (prescrição médica).','Uso conforme prescrição.','12 a 24 h.','inca'],
+['Clorexidina','Antisséptico','Aquosa 0,2%: antissepsia de pele e feridas contaminadas. Alcoólica 2%: inserção de pinos de fixador.','Evitar uso rotineiro sobre granulação limpa (citotóxica).','A cada troca.','pin']];
+function renderLib(){const q=($('#lbusca').value||'').toLowerCase();$('#lib').innerHTML=LIB.filter(r=>!q||r.join(' ').toLowerCase().includes(q)).map(([n,c,ind,ct,tr,rf])=>`<article><span class="tag">${c}</span><h3>${n}</h3><p><b>Indicação:</b> ${ind}</p><p><b>Cuidados e contraindicações:</b> ${ct}</p><p><b>Troca:</b> ${tr}</p><p class="note">Fonte: <a href="${REFS[rf][1]}" target="_blank" rel="noopener">${esc(REFS[rf][0].split('.')[0])}</a></p></article>`).join('')||'<p class="note">Nada encontrado.</p>'}
+$('#lbusca').addEventListener('input',renderLib);
+
+// ===== Conexão =====
+function renderConn(){const el=$('#conn');if(!el)return;$('#cUrl').value=CFG.url||'';$('#cKey').value=CFG.key||'';statusNote()}
+$('#cSave').addEventListener('click',async()=>{CFG={url:$('#cUrl').value.trim(),key:$('#cKey').value.trim()};if(CFG.url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(CFG.url)){toast('O endereço deve começar com https://script.google.com/');return}lsS('cur-cfg',CFG);
+  if(!CFG.url){statusNote();return}try{const r=await api({action:'ping'});toast(r&&r.ok?'Conectado à planilha':'Chave recusada pela planilha');if(r&&r.ok){for(const id of PACS.keys())pendAdd(id);syncNow(true)}}catch(e){toast('Não consegui falar com a planilha. Confira o endereço e a internet.')}});
+$('#shSync').addEventListener('click',()=>syncNow(true));
+$('#pasteImp').addEventListener('click',async()=>{let o;try{o=JSON.parse($('#pasteTxt').value)}catch(e){toast('Texto de backup inválido');return}const arr=Array.isArray(o)?o:Array.isArray(o.pacientes)?o.pacientes:[];await importArr(arr);$('#pasteTxt').value='';renderList()});
+// ===== Marca =====
+let BRAND={n:'Paolla Ananda Oliveira Fehlberg Freitas',p:'Enfermeira',c:'COREN-MG 969017'};
+try{const b=JSON.parse(localStorage.getItem('curativo-marca2')||'null');if(b&&typeof b==='object')BRAND={...BRAND,...b}}catch(e){}
+function sigLine(){return `${BRAND.n} – ${BRAND.p}${BRAND.c?' – '+BRAND.c:' – COREN: __________'}`}
+function paintBrand(){
+  $('#bName').textContent=BRAND.n;$('#bSub').textContent=[BRAND.p,BRAND.c||'COREN a informar'].join(' · ');
+  $('#mono').textContent=ini(BRAND.n.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
+  const h=new Date().getHours(),pn=BRAND.n.replace(/^(Dra?\.?|Enf\.?)\s+/i,'').split(' ')[0];
+  $('#hello').textContent=`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${pn}. ${(d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}. Apoio à decisão: não substitui o julgamento clínico.`;
+  $('#sig').textContent=`${BRAND.n} · ${BRAND.p}${BRAND.c?' · '+BRAND.c:''} · UBS São João do Manteninha`;
+  if(!$('#e-prof').value)$('#e-prof').value=BRAND.p+' '+BRAND.n.replace(/^Dra?\.?\s+/i,'');
+  if(!$('#e-coren').value&&BRAND.c)$('#e-coren').value=BRAND.c;
+}
+function saveBrand(){try{localStorage.setItem('curativo-marca2',JSON.stringify(BRAND))}catch(e){}
+  BRAND.atualizado=new Date().toISOString();lsS('curativo-marca2',BRAND);pendAdd('_marca')}
+$('#editBrand').addEventListener('click',()=>{const f=$('#brandForm'),o=f.hidden;f.hidden=!o;$('#editBrand').setAttribute('aria-expanded',String(o));if(o){$('#bfN').value=BRAND.n;$('#bfP').value=BRAND.p;$('#bfC').value=BRAND.c;$('#bfC').focus()}});
+$('#brandForm').addEventListener('submit',e=>{e.preventDefault();BRAND={n:$('#bfN').value.trim().slice(0,80)||BRAND.n,p:$('#bfP').value.trim().slice(0,60)||'Enfermeira',c:$('#bfC').value.trim().slice(0,40)};if(BRAND.c)$('#e-coren').value=BRAND.c;paintBrand();saveBrand();$('#brandForm').hidden=true;$('#editBrand').setAttribute('aria-expanded','false');render();toast('Marca salva')});
+paintBrand();
+$('#pbAlta').addEventListener('click',()=>{if(!curId)return;openPac(curId);setTimeout(()=>{const b=$('#altaBtn');if(b)b.click();else toast('Este paciente já está de alta')},60)});
+// prescritor sempre com os dados do paciente em atendimento (nunca do exemplo)
+let presFor=null;
+function loadForPatient(){presFor=curId;const p=PACS.get(curId);if(!p){load({});return}
+  const la=lastOf(p,'avaliacao'),x=la&&la.form?{...la.form}:{};
+  for(const k of ['comp','larg','prof','dor','scq','inf'])delete x[k];
+  if(la&&la.area){x.aant=la.area;x.sem=Math.max(0,Math.round((new Date(today())-new Date(la.data))/864e5/7))}else{delete x.aant;delete x.sem}
+  if(la&&la.form&&la.form.evol&&la.data){const w=parseFloat(la.form.evol);if(!isNaN(w))x.evol=Math.round(w+(new Date(today())-new Date(la.data))/864e5/7)}
+  load(x);
+  const li=lastOf(p,'itb');if(li){const v=li.itbD!=null&&li.itbE!=null?Math.min(li.itbD,li.itbE):(li.itbD??li.itbE);if(v!=null)$('#itb').value=v}
+  $('#data').value=today();render();
+  if(la)toast('Prescritor com a última avaliação de '+nm(p).split(' ')[0]+': atualize medidas e dor')}
+// toque de novo num botão de escolha única para desmarcar
+document.addEventListener('pointerdown',e=>{const l=e.target.closest('label.chip');if(!l)return;const i=l.querySelector('input[type=radio]');if(i)i.dataset.was=i.checked?'1':''},true);
+document.addEventListener('click',e=>{const i=e.target;if(!(i instanceof HTMLInputElement)||i.type!=='radio'||!i.closest('label.chip'))return;if(i.dataset.was==='1'){i.checked=false;i.dataset.was='';i.dispatchEvent(new Event('change',{bubbles:true}))}});
+// ===== Protocolos (gerados pela própria base de regras) =====
+const PRSUB={lpp:'lpp',queim:'qg',cir:'cir',skin:'st',dai:'dai'};
+$('#pr-etio').innerHTML=OPT.etio.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');
+function prSub(){const k=PRSUB[$('#pr-etio').value];$('#pr-subw').hidden=!k;if(k)$('#pr-sub').innerHTML=OPT[k].map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}
+function prCase(extra){const e=$('#pr-etio').value,k=PRSUB[e],inf=$('#pr-inf').value;
+  const f={etio:e,loc:'',inf:inf==='loc'?['erit','calor','purul']:inf==='bio'?['atraso','friav']:[],per:[],bor:[],fat:[],evol:'6',pul:'palp',...extra};if(k)f[k]=MULTI.has(k)?[$('#pr-sub').value]:$('#pr-sub').value;return sFromForm(f)}
+const short=t=>{let x=String(t||'').split(/;\s|:\s/)[0].replace(/\.$/,'').trim();return x.length>110?x.slice(0,x.lastIndexOf(' ',105))+'…':x};
+function renderProto(){if(!$('#pr-sub').options.length||$('#pr-sub').dataset.for!==$('#pr-etio').value){prSub();$('#pr-sub').dataset.for=$('#pr-etio').value}
+  const tecs=OPT.tec,exss=OPT.exs;let h='<div style="overflow-x:auto"><table class="pt"><thead><tr><th>Tecido / exsudato</th>'+exss.map(x=>`<th>${esc(x[1])}</th>`).join('')+'</tr></thead><tbody>';
+  for(const [tv,tl] of tecs){h+=`<tr><th>${esc(tl)}</th>`;for(const [xv] of exss){let c='—';try{const r=engine(prCase({tec:tv,exs:xv})).R;c=esc(short((r.prim[0]||{}).t)||'—')+(r.desb.length&&!/^Leito sem tecido/.test(r.desb[0].t)?`<small>Desbridar: ${esc(short(r.desb[0].t).split(' (')[0])}</small>`:'')}catch(e){}h+=`<td>${c}</td>`}h+='</tr>'}
+  h+='</tbody></table></div>';
+  let base=null;try{base=engine(prCase({tec:'gran',exs:'mod'}))}catch(e){}
+  const sec=(t,a)=>a&&a.length?`<div class="sec"><h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>`:'';
+  if(base){const R=base.R;h+=`<h3 style="margin-top:18px">Cuidados fixos deste tipo de ferida</h3>`+(R.alert.length?`<div class="alert"><ul>${R.alert.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>`:'')+sec('Limpeza',R.limp)+sec('Pele ao redor',R.peri)+sec('Cobertura secundária',R.sec)+sec('Frequência de troca',R.freq)+sec('Medidas adjuvantes',R.adj)+sec('Encaminhar quando',R.enc)+sec('Reavaliação',R.reav)}
+  // laser
+  const lzs=[['Ferida com 6 semanas, sem infecção',prCase({tec:'gran',exs:'mod'})],['Com dor 6/10 e edema',prCase({tec:'gran',exs:'mod',dor:'6',per:['ed']})],['Com infecção local',sFromForm({...prCase({}),etio:$('#pr-etio').value})]];
+  h+='<h3 style="margin-top:18px">Protocolo de laser</h3>';
+  for(const [t,sx] of lzs){try{if(t==='Com infecção local'){const f={etio:$('#pr-etio').value,tec:'gran',exs:'mod',inf:['erit','calor','purul'],evol:'6',pul:'palp',per:[],bor:[],fat:[]};const k=PRSUB[f.etio];if(k)f[k]=MULTI.has(k)?[$('#pr-sub').value]:$('#pr-sub').value;sx=sFromForm(f)}
+    const il=engine(sx).il,pl=lzPlan(sx,il,laserElig(sx,il));h+=`<p style="margin:12px 0 0"><b>${esc(t)}</b></p>`+lzPlanHtml(pl)}catch(e){}}
+  $('#pr-out').innerHTML=h}
+for(const id of ['#pr-etio','#pr-sub','#pr-inf'])$(id).addEventListener('change',renderProto);
+// ===== Navegação =====
+const VIEWS=['pacientes','ficha','prescrever','itb','laserterapia','laser','braden','encaminhar','protocolos','coberturas'];
+function showView(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'pacientes';
+  for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
+  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+  if(v==='encaminhar')renderEnc();
+  if(v==='ficha')renderDetail(true);
+  if(v==='laserterapia')renderLzList();
+  if(v==='laser')renderLzCond();
+  if(v==='protocolos')renderProto();
+  if((v==='prescrever'||v==='encaminhar')&&presFor!==curId&&store.ready)loadForPatient();
+  if(v==='encaminhar'&&lastRes)fillEnc(true);
+  if(v==='pacientes')countUp();
+}
+window.addEventListener('hashchange',()=>{showView();window.scrollTo(0,0)});
+function refreshAll(){renderCur();renderList();renderLzList();if(location.hash.slice(1)==='ficha')renderDetail();if(location.hash.slice(1)==='laser')renderLzCond();render()}
+new MutationObserver(()=>hydrateFotos($('#pdet'))).observe($('#pdet'),{childList:true,subtree:true});
+renderItb();renderLaser();renderBraden();renderLib();showView();renderConn();
+load({});
+initStore();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+}
+</script>
+</body>
+</html>
