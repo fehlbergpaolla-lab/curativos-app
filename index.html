@@ -176,8 +176,13 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 #printArea{display:none}
+
+.medc{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.medc .mh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.medc .mh b{color:var(--em)}
+.medc p{margin:3px 0;font-size:14px}.medc .mg{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+#medsug .medc{border-left-color:var(--em)}
 .rxi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px 10px;align-items:end}
-.rxi label{font-size:13px}.rxi .n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--em)}
+.rxi label{font-size:13px}.rxi input::placeholder{color:var(--mut);opacity:.55;font-style:italic}.rxi .n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--em)}
 @media (max-width:700px){.rxi{grid-template-columns:1fr 1fr}.rxi .wide{grid-column:1/-1}}
 #printArea .rx-g{margin:12px 0 4px;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:#24453d;font-weight:700;border-bottom:1px solid #dcd7cc;padding-bottom:2px}
 #printArea .rx{margin:8px 0 10px;break-inside:avoid}
@@ -495,9 +500,15 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
   <div class="fl"><label class="w">Protocolo de referência (sai no documento)<input type="text" id="r-prot" placeholder="Ex.: Protocolo de Enfermagem em Feridas – SMS, 2025"></label></div>
   <div id="r-itens"></div>
   <div class="bar"><button type="button" id="r-add">+ Adicionar item</button><button type="button" id="r-puxar">Puxar materiais da conduta</button></div>
+
+  <div class="box" id="medbase"><h3>Base de coberturas, medicamentos e vitaminas</h3>
+  <p class="note">Coberturas, produtos tópicos, analgesia e nutrição ligados ao tratamento de feridas. Doses de referência para adultos: ajuste para idosos, gestantes, crianças, doença renal ou hepática. Antibiótico sistêmico e corticoide ficam com o médico.</p>
+  <div id="medsug"></div>
+  <div class="row"><input type="search" id="medq" placeholder="Buscar: alginato, hidrocoloide, dor, vitamina, fungo, odor…" style="max-width:360px"><select id="medg" style="max-width:240px"></select></div>
+  <div id="medlist"></div></div>
   <div class="fl"><label class="w">Orientações ao paciente<textarea id="r-ori" placeholder="Ex.: tomar após as refeições; manter hidratação; retornar se houver reação."></textarea></label></div>
   <div class="bar"><button type="button" class="p" data-print="receita">Imprimir receituário</button><button type="button" class="g2" id="r-save">Salvar na ficha</button><button type="button" id="r-limpar">Limpar</button></div>
-  <datalist id="r-dl"><option>Ácido ascórbico (vitamina C)</option><option>Sulfato de zinco</option><option>Complexo B</option><option>Polivitamínico e poliminerais</option><option>Vitamina A (retinol)</option><option>Sulfato ferroso</option><option>Ácido fólico</option><option>Suplemento hiperproteico</option><option>Paracetamol</option><option>Dipirona sódica</option><option>Sulfadiazina de prata 1% creme</option><option>Colagenase pomada</option><option>Papaína gel</option><option>AGE (ácidos graxos essenciais)</option><option>Óxido de zinco pomada</option><option>Hidrogel</option></datalist>
+  <datalist id="r-dl"></datalist>
 </section>
 <section class="view wrap pane" id="v-protocolos" hidden>
   <h2 class="t">Protocolos</h2>
@@ -1512,11 +1523,13 @@ function rxFromConduta(){
   if(lastRes&&(presFor===curId||!p))R=lastRes.R;
   else if(p){const la=lastOf(p,'avaliacao');if(la&&la.form)try{R=engine(sFromForm(la.form)).R}catch(e){}}
   if(!R)return [];
-  const fq=(R.freq[0]||{}).t||'',fqT=fq.includes(':')?fq.split(':').slice(1).join(':').trim():fq;
+  const pn=R.prim[0]?rxCut(R.prim[0].t,70).toLowerCase().split(' ')[0]:'';
+  const fqI=R.freq.find(x=>pn&&x.t.toLowerCase().startsWith(pn))||R.freq.find(x=>/^[^:]{2,40}:/.test(x.t)&&!/^Trocar/.test(x.t));
+  const fqT=fqI?fqI.t.split(':').slice(1).join(':').trim().replace(/\.$/,''):'conforme saturação da cobertura';
   const it=[{nome:'Soro fisiológico 0,9%',conc:'frasco',dose:'irrigação do leito em jato, morno',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''}];
-  if(R.prim[0])it.push({nome:rxCut(R.prim[0].t,70),conc:'',dose:'aplicar no leito da ferida',via:'Tópica',freq:rxCut(fqT,80),dur:'',qtd:''});
+  if(R.prim[0])it.push({nome:rxCut(R.prim[0].t,70),conc:'',dose:'aplicar no leito da ferida',via:'Tópica',freq:fqT.length>70?fqT.slice(0,69)+'…':fqT,dur:'',qtd:''});
   if(R.sec[0])it.push({nome:rxCut(R.sec[0].t,70),conc:'',dose:'cobertura secundária',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''});
-  for(const x of R.peri.slice(0,1)){const n=rxCut(x.t,70);if(n&&!/^Pele íntegra$/i.test(n))it.push({nome:n,conc:'',dose:'pele ao redor da ferida',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''})}
+  for(const x of R.peri.filter(x=>!/^Pele íntegra/i.test(x.t)).slice(0,1)){const pt=x.t.includes(':')?x.t.split(':').slice(1).join(':'):x.t;const n=rxCut(pt.replace(/^\s*[a-zà-ú]+(\s+[a-zà-ú]+)?\s+com\s+/i,'').replace(/^\s*(aplicar|usar)\s+/i,'').split(' para ')[0].replace(/^./,c=>c.toUpperCase()),70);if(n&&!/^Pele íntegra$/i.test(n))it.push({nome:n,conc:'',dose:'pele ao redor da ferida',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''})}
   return it;
 }
 function renderRx(){
@@ -1526,14 +1539,17 @@ function renderRx(){
   if(!RX.length)RX=[rxBlank()];
   const f=(i,k,l,ph,cls)=>`<label${cls?' class="'+cls+'"':''}>${l}<input type="text" data-rx="${i}" data-k="${k}" value="${esc(RX[i][k]||'')}"${ph?` placeholder="${ph}"`:''}${k==='nome'?' list="r-dl"':''}></label>`;
   $('#r-itens').innerHTML=RX.map((x,i)=>`<div class="rxi"><div class="n">Item ${i+1}${RX.length>1?`<button type="button" class="danger" data-rxdel="${i}">Remover</button>`:''}</div>
-   ${f(i,'nome','Medicamento / vitamina','Ex.: Ácido ascórbico (vitamina C)','wide')}${f(i,'conc','Concentração / apresentação','500 mg, comprimido')}
-   <label>Via<select data-rx="${i}" data-k="via">${VIAS.map(v=>`<option${v===x.via?' selected':''}>${v}</option>`).join('')}</select></label>${f(i,'qtd','Quantidade','60 comprimidos')}
-   ${f(i,'dose','Dose','1 comprimido','wide')}${f(i,'freq','Frequência','1 vez ao dia')}${f(i,'dur','Duração','30 dias')}</div>`).join('');
+   ${f(i,'nome','Medicamento / vitamina','ex.: ácido ascórbico','wide')}${f(i,'conc','Concentração / apresentação','ex.: 500 mg, comprimido')}
+   <label>Via<select data-rx="${i}" data-k="via">${VIAS.map(v=>`<option${v===x.via?' selected':''}>${v}</option>`).join('')}</select></label>${f(i,'qtd','Quantidade','ex.: 30 comprimidos')}
+   ${f(i,'dose','Dose','ex.: 1 comprimido','wide')}${f(i,'freq','Frequência','ex.: 1 vez ao dia')}${f(i,'dur','Duração','ex.: 30 dias')}</div>`).join('');
   if(!$('#r-prot').value)$('#r-prot').value=localStorage.getItem('cur-rx-prot')||'';
   if(!$('#r-ori').value)$('#r-ori').value=localStorage.getItem('cur-rx-ori')||'';
+  try{renderMed()}catch(e){}
 }
 $('#r-itens').addEventListener('input',e=>{const t=e.target;if(t.dataset.rx===undefined)return;RX[+t.dataset.rx][t.dataset.k]=t.value;rxStore()});
-$('#r-itens').addEventListener('change',e=>{const t=e.target;if(t.dataset.rx===undefined)return;RX[+t.dataset.rx][t.dataset.k]=t.value;rxStore()});
+$('#r-itens').addEventListener('change',e=>{const t=e.target;if(t.dataset.rx===undefined)return;const i=+t.dataset.rx;RX[i][t.dataset.k]=t.value;
+  if(t.dataset.k==='nome'){const m=MEDS.find(a=>a[1].toLowerCase()===t.value.trim().toLowerCase());if(m){const o=medObj(m);for(const k of ['conc','dose','via','freq','dur','qtd'])if(!RX[i][k]||k==='via')RX[i][k]=o[k];rxStore();renderRx();return}}
+  rxStore()});
 $('#r-itens').addEventListener('click',e=>{const b=e.target.closest('[data-rxdel]');if(!b)return;RX.splice(+b.dataset.rxdel,1);rxStore();renderRx()});
 $('#r-add').addEventListener('click',()=>{RX.push(rxBlank());rxStore();renderRx();const l=document.querySelectorAll('#r-itens .rxi');l[l.length-1].querySelector('input').focus()});
 document.addEventListener('click',e=>{if(e.target.closest('#toRx'))rxFresh=true},true);
@@ -1561,6 +1577,81 @@ $('#r-save').addEventListener('click',async()=>{const it=rxItems();if(!it.length
   const ori=$('#r-ori').value.trim(),prot=$('#r-prot').value.trim();
   const ok=await addEvol({tipo:'receita',data:today(),cob:it.map(x=>x.nome).join(', ').slice(0,90),obs:it.map(x=>`${x.nome}${x.conc?' '+x.conc:''}: ${rxPos(x)}`).join(' · ').slice(0,400),presc:rxText(it,ori,prot),rx:it,ori,prot});
   if(ok)renderRx()});
+
+// ===== Base de medicamentos e vitaminas (adultos) =====
+const MEDS=[
+// g, nome, conc, via, dose, freq, dur, qtd, indicação, cuidados, tags
+['Nutrição e vitaminas','Suplemento oral hipercalórico e hiperproteico','frasco 200 mL','Oral','1 frasco','1 a 2 vezes ao dia, entre as refeições','enquanto houver ferida ou risco nutricional','','Lesão por pressão, desnutrição, perda de peso ou baixa ingestão: meta de 30–35 kcal/kg e 1,25–1,5 g de proteína/kg por dia (NPIAP 2019).','Diabetes: preferir fórmula para diabéticos. Doença renal: avaliar proteína com médico/nutricionista.','nutri'],
+['Nutrição e vitaminas','Suplemento para cicatrização (arginina, zinco e antioxidantes)','frasco 200 mL','Oral','1 frasco','1 a 2 vezes ao dia','4 a 8 semanas','','Lesão por pressão estágio 2 ou mais em paciente desnutrido ou em risco (NPIAP 2019).','Evitar em doença renal avançada sem avaliação. Não substitui a dieta.','nutri'],
+['Nutrição e vitaminas','Ácido ascórbico (vitamina C)','500 mg, comprimido','Oral','1 comprimido','1 vez ao dia','4 semanas','30 comprimidos','Baixa ingestão de frutas, desnutrição ou suspeita de deficiência; participa da síntese de colágeno.','Litíase renal (cálculo de oxalato): evitar doses altas. Sem benefício comprovado se não houver deficiência.','vit'],
+['Nutrição e vitaminas','Zinco (sulfato de zinco)','25 a 50 mg de zinco elementar, comprimido ou cápsula','Oral','1 dose','1 vez ao dia','2 a 3 semanas','','Suspeita de deficiência de zinco (desnutrição, diarreia crônica, má absorção).','Uso prolongado causa deficiência de cobre e anemia. Tomar longe do ferro.','vit'],
+['Nutrição e vitaminas','Polivitamínico e poliminerais','comprimido','Oral','1 comprimido','1 vez ao dia','durante o tratamento','30 comprimidos','Dieta insuficiente ou monótona, idosos com baixa ingestão.','Não associar a outras fontes de vitamina A em gestantes.','vit'],
+['Nutrição e vitaminas','Sulfato ferroso','40 mg de ferro elementar, comprimido','Oral','1 comprimido','1 vez ao dia, 30 min antes de refeição','3 meses (reavaliar com hemograma)','90 comprimidos','Anemia ferropriva confirmada: a anemia reduz a oxigenação da ferida.','Fezes escurecidas e constipação são esperadas. Não tomar com leite, café ou chá.','vit'],
+['Nutrição e vitaminas','Ácido fólico','5 mg, comprimido','Oral','1 comprimido','1 vez ao dia','3 meses','90 comprimidos','Anemia por deficiência de folato ou desnutrição.','Investigar deficiência de B12 antes de uso prolongado.','vit'],
+['Coberturas','Alginato de cálcio','placa 10 × 10 cm ou fita','Tópica','preencher o leito ou a cavidade, sem ultrapassar a borda','trocar quando saturado, até 7 dias (24–48 h se infectada)','até reduzir o exsudato','','Exsudato moderado a alto, cavidades e sangramento leve.','Não usar em ferida seca (adere e resseca). Precisa de cobertura secundária.','cob'],
+['Coberturas','Alginato de cálcio com prata','placa 10 × 10 cm ou fita','Tópica','preencher o leito, sem ultrapassar a borda','até 7 dias, ou quando saturado','2 semanas e reavaliar','','Exsudato moderado a alto com infecção local ou biofilme.','Prata por 2 semanas e reavaliar (desafio de 2 semanas). Retirar antes de ressonância.','cob'],
+['Coberturas','Hidrocoloide','placa 10 × 10 cm (ou extrafina)','Tópica','aplicar ultrapassando 2–3 cm da borda','3 a 7 dias, ou quando descolar ou vazar','até epitelizar','','Feridas limpas com pouco exsudato, LPP estágio 2, proteção de proeminências.','Não usar em infecção, exsudato alto ou úlcera arterial/pé diabético isquêmico. Odor e gel amarelado na troca são esperados.','cob'],
+['Coberturas','Hidrogel','gel, bisnaga 85 g','Tópica','camada de 3–5 mm no leito','a cada 24 a 72 h','até hidratar ou desbridar','1 bisnaga','Necrose seca, esfacelo e feridas secas: desbridamento autolítico e hidratação.','Não usar em exsudato alto. Proteger a pele ao redor (macera).','cob'],
+['Coberturas','Espuma de poliuretano','placa 10 × 10 cm, com ou sem borda de silicone','Tópica','aplicar ultrapassando 2 cm da borda','até 7 dias, ou quando saturada','até epitelizar','','Exsudato moderado, prevenção e tratamento de lesão por pressão, pele frágil.','Em ferida seca não absorve nada: preferir hidrogel. Pode ir sob compressão.','cob'],
+['Coberturas','Espuma com prata','placa 10 × 10 cm','Tópica','aplicar ultrapassando 2 cm da borda','até 7 dias, ou quando saturada','2 semanas e reavaliar','','Exsudato moderado com infecção local ou biofilme.','Prata por 2 semanas e reavaliar.','cob'],
+['Coberturas','Hidrofibra (carboximetilcelulose)','placa 10 × 10 cm ou fita','Tópica','preencher o leito ou a cavidade','até 7 dias, ou quando saturada','até reduzir o exsudato','','Exsudato alto e cavidades: retém o exsudato e protege a borda.','Precisa de cobertura secundária. Versão com prata para infecção.','cob'],
+['Coberturas','Carvão ativado com prata','placa 10 × 10 cm','Tópica','aplicar sobre o leito (não cortar)','48 a 72 h, ou quando saturado','até controlar o odor','','Feridas com odor e exsudato, infectadas ou neoplásicas.','Não cortar a placa (libera carvão). Não usar em ferida seca.','cob'],
+['Coberturas','Gaze não aderente (rayon com petrolato)','placa ou rolo','Tópica','aplicar no leito em camada única','a cada 24 a 48 h','até epitelizar','','Feridas em granulação ou epitelização, queimaduras superficiais, áreas doadoras.','Precisa de cobertura secundária absorvente.','cob'],
+['Coberturas','Tela / membrana de silicone','placa 10 × 10 cm','Tópica','aplicar no leito, ultrapassando a borda','manter até 7–14 dias, trocando só a secundária','até epitelizar','','Pele frágil, skin tear, queimaduras e áreas doadoras: troca sem dor.','Precisa de cobertura secundária.','cob'],
+['Coberturas','Gaze com PHMB','rolo ou compressa','Tópica','preencher o leito ou cobrir a ferida','a cada 24 a 72 h','2 semanas e reavaliar','','Infecção local, biofilme, cavidades.','Alergia a PHMB é rara. Reavaliar em 2 semanas.','cob'],
+['Coberturas','Filme transparente de poliuretano','placa 10 × 12 cm','Tópica','aplicar sem tensionar a pele','até 7 dias','conforme indicação','','Proteção de pele íntegra, LPP estágio 1, fixação de coberturas.','Não usar em ferida exsudativa nem pele muito frágil.','cob'],
+['Coberturas','Bota de Unna','rolo 10 cm × 9 m','Tópica','enfaixar do pé até abaixo do joelho, sem dobras','trocar a cada 5 a 7 dias','até cicatrizar','','Úlcera venosa com ITB acima de 0,8 ou pulsos palpáveis: terapia compressiva.','Contraindicada em doença arterial, celulite ativa e insuficiência cardíaca descompensada.','cob'],
+['Coberturas','Atadura de crepe','rolo 10 ou 15 cm','Tópica','enfaixamento sem compressão excessiva','a cada troca de curativo','durante o tratamento','','Fixação de cobertura secundária.','Não apertar: risco de garrote em membro com edema.','cob'],
+['Coberturas','Película protetora sem ardor','spray ou lenço','Tópica','aplicar na pele ao redor da ferida e deixar secar 30 s','a cada troca de curativo','durante o tratamento','','Pele perilesional macerada ou em risco, adesivos repetidos, dermatite por incontinência.','Não aplicar no leito da ferida.','cob'],
+['Dor','Paracetamol','500 mg, comprimido','Oral','500 mg a 1 g','até de 6/6 h; 30–60 min antes da troca do curativo','enquanto houver dor','20 comprimidos','Dor leve a moderada, analgesia antes do curativo ou do desbridamento.','Máximo 4 g/dia (3 g em idosos, hepatopatas ou etilistas).','dor'],
+['Dor','Dipirona sódica','500 mg, comprimido (ou 500 mg/mL gotas)','Oral','500 mg a 1 g','até de 6/6 h; 30–60 min antes da troca do curativo','enquanto houver dor','20 comprimidos','Dor moderada, analgesia antes do curativo ou do desbridamento.','Não usar se alergia a dipirona ou histórico de agranulocitose. Pode baixar a pressão.','dor'],
+['Dor','Lidocaína gel','2%, bisnaga','Tópica','camada fina no leito e nas bordas','10 a 15 min antes da limpeza ou do desbridamento','a cada troca','1 bisnaga','Dor durante o curativo e o desbridamento instrumental.','Evitar em feridas muito extensas (absorção). Alergia a anestésicos locais.','dor'],
+['Desbridamento e leito','Colagenase','0,6 U/g, pomada','Tópica','camada de 2 mm sobre o tecido necrótico','1 vez ao dia','até remover a necrose','1 bisnaga','Necrose ou esfacelo aderido (desbridamento enzimático).','Inativada por prata, iodo e metais: não associar. Proteger a pele ao redor.','desb'],
+['Desbridamento e leito','Papaína gel','2% (granulação), 4–6% (esfacelo) ou 10% (necrose)','Tópica','camada sobre o leito','1 vez ao dia (a cada 24 h)','até a mudança do tecido','1 pote','Desbridamento químico de esfacelo e necrose; estímulo à granulação na menor concentração.','Pode arder. Inativada por metais (ferro, prata). Guardar refrigerada.','desb'],
+['Desbridamento e leito','Solução de PHMB','0,1%, frasco','Tópica','embeber gaze e deixar 10 a 15 min no leito','a cada troca de curativo','2 semanas e reavaliar','1 frasco','Biofilme provável ou infecção local: limpeza antisséptica.','Não usar em cartilagem hialina nem no sistema nervoso central.','inf'],
+['Desbridamento e leito','Metronidazol gel','0,8%, bisnaga','Tópica','camada fina no leito','1 a 2 vezes ao dia','até controlar o odor','1 bisnaga','Odor fétido, principalmente em feridas neoplásicas.','Uso tópico, não substitui antibiótico sistêmico se houver infecção profunda.','odor'],
+['Queimadura','Sulfadiazina de prata','1%, creme','Tópica','camada de 3 a 5 mm','a cada 12 a 24 h','até a epitelização','1 pote','Queimadura de 2º grau e feridas com risco de colonização.','Alergia a sulfa, gestação a termo e recém-nascido menor de 2 meses. Retirar a camada anterior em cada troca.','queim'],
+['Pele perilesional e dermatites','Miconazol','2%, creme','Tópica','camada fina na pele afetada','2 vezes ao dia','14 dias (manter 1 semana após melhorar)','1 bisnaga','Candidíase na pele perilesional, nas dobras ou na dermatite por incontinência.','Interage com varfarina (sangramento). Não aplicar no leito aberto.','fungo'],
+['Pele perilesional e dermatites','Nistatina','100.000 UI/g, creme','Tópica','camada fina na pele afetada','2 a 3 vezes ao dia','14 dias','1 bisnaga','Candidíase cutânea (alternativa ao miconazol).','Não aplicar no leito aberto da ferida.','fungo'],
+['Pele perilesional e dermatites','Óxido de zinco','pomada','Tópica','camada fina como barreira','a cada higiene ou troca de fralda','enquanto houver incontinência','1 bisnaga','Dermatite por incontinência e proteção da pele ao redor de feridas exsudativas.','Remover com óleo ou creme de limpeza, sem esfregar.','dai'],
+['Pele perilesional e dermatites','Creme com ureia','10%, creme','Tópica','camada fina na pele íntegra','1 a 2 vezes ao dia','uso contínuo','1 bisnaga','Pele ressecada ou descamativa (xerose), comum em pernas e pés.','Não aplicar na ferida nem em pele com fissura aberta (arde).','seca'],
+['Pele perilesional e dermatites','AGE (ácidos graxos essenciais)','óleo, frasco','Tópica','espalhar na pele íntegra','2 a 3 vezes ao dia','uso contínuo','1 frasco','Hidratação da pele íntegra e prevenção de lesão por pressão.','Evidência limitada no leito da ferida. Não usar em exsudato alto ou infecção.','seca'],
+];
+const MEDK=['g','nome','conc','via','dose','freq','dur','qtd','ind','cuid','tag'];
+const medObj=a=>Object.fromEntries(MEDK.map((k,i)=>[k,a[i]]));
+function medCaseS(){const p=PACS.get(curId);if(lastRes&&(presFor===curId||!p))return lastRes.s;if(p){const la=lastOf(p,'avaliacao');if(la&&la.form)try{return sFromForm(la.form)}catch(e){}}return null}
+function medSuggest(){const s=medCaseS(),p=PACS.get(curId);if(!s&&!p)return [];
+  const c=p?p.campos:{},has=(k,v)=>s&&s[k]&&(s[k].has?s[k].has(v):s[k]===v),t=new Set();
+  if(s){if((s.dor||0)>=4||['esf','nu','ns'].includes(s.tec)){t.add('Paracetamol');t.add('Lidocaína gel')}
+    if(['esf','nu','ns'].includes(s.tec)){t.add('Colagenase');t.add('Papaína gel')}
+    if(s.etio==='queim')t.add('Sulfadiazina de prata');
+    if(has('dai','fungo'))t.add('Miconazol');
+    if(s.etio==='dai'||has('fat','inc')||has('per','macer'))t.add('Óxido de zinco');
+    if(has('per','ress'))t.add('Creme com ureia');
+    if(has('inf','odor')||s.etio==='neo')t.add('Metronidazol gel');
+    if(['atraso','esfR','friav','pontes'].some(v=>has('inf',v)))t.add('Solução de PHMB');
+    if(has('fat','desn')||(s.etio==='lpp'&&!['1'].includes(s.lpp))){t.add('Suplemento oral hipercalórico e hiperproteico');if(s.etio==='lpp')t.add('Suplemento para cicatrização (arginina, zinco e antioxidantes)');t.add('Polivitamínico e poliminerais')}
+    if(has('fat','desn')){t.add('Ácido ascórbico (vitamina C)');t.add('Zinco (sulfato de zinco)')}}
+  if(lastRes||s){try{const R=lastRes&&(presFor===curId||!p)?lastRes.R:engine(s).R;const txt=[...R.prim,...R.sec,...R.peri].map(x=>x.t.toLowerCase()).join(' ');for(const a of MEDS){if(a[0]!=='Coberturas')continue;let k=a[1].toLowerCase().split(' (')[0];const k2=k.split(' com ')[0];if(k2.length>=8)k=k2;if(txt.includes(k))t.add(a[1])}}catch(e){}}
+  if(/acamad/i.test(c.mob||'')&&!t.size)t.add('Suplemento oral hipercalórico e hiperproteico');
+  return MEDS.map(medObj).filter(m=>t.has(m.nome));
+}
+const medCard=(m,i)=>`<div class="medc"><div class="mh"><div><span class="mg">${esc(m.g)}</span><br><b>${esc(m.nome)}</b> <span class="note">${esc(m.conc)}</span></div><button type="button" class="g2" data-medadd="${i}">+ Adicionar</button></div>
+<p>${esc([m.dose,'via '+m.via.toLowerCase(),m.freq,m.dur].filter(Boolean).join(', '))}.</p><p><b>Indicação:</b> ${esc(m.ind)}</p><p><b>Cuidados:</b> ${esc(m.cuid)}</p></div>`;
+function renderMed(){
+  const g=$('#medg');if(!g.options.length)g.innerHTML='<option value="">Todos os grupos</option>'+[...new Set(MEDS.map(m=>m[0]))].map(x=>`<option>${esc(x)}</option>`).join('');
+  const sug=medSuggest();
+  $('#medsug').innerHTML=sug.length?`<p><b>Sugeridos para este caso</b> <span class="note">(pela última consulta e pela ficha)</span></p>${sug.map(m=>medCard(m,MEDS.findIndex(x=>x[1]===m.nome))).join('')}<p><b>Toda a base</b></p>`:'';
+  const q=$('#medq').value.trim().toLowerCase(),gv=g.value;
+  const L=MEDS.map((a,i)=>[medObj(a),i]).filter(([m])=>(!gv||m.g===gv)&&(!q||[m.nome,m.ind,m.cuid,m.g,m.tag].join(' ').toLowerCase().includes(q)));
+  $('#medlist').innerHTML=L.length?L.map(([m,i])=>medCard(m,i)).join(''):'<p class="note">Nada encontrado.</p>';
+}
+$('#r-dl').innerHTML=MEDS.map(a=>`<option>${esc(a[1])}</option>`).join('');
+$('#medq').addEventListener('input',renderMed);$('#medg').addEventListener('change',renderMed);
+$('#medbase').addEventListener('click',e=>{const b=e.target.closest('[data-medadd]');if(!b)return;const m=medObj(MEDS[+b.dataset.medadd]);
+  const it={nome:m.nome,conc:m.conc,dose:m.dose,via:m.via,freq:m.freq,dur:m.dur,qtd:m.qtd};
+  const last=RX[RX.length-1];if(last&&!String(last.nome||'').trim())RX[RX.length-1]=it;else RX.push(it);
+  rxStore();renderRx();toast(m.nome+' incluído no receituário');$('#r-itens').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})});
 // ===== Impressão com timbrado do consultório =====
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const dExt=d=>{const [y,m,dd]=String(d||today()).slice(0,10).split('-');return `${+dd} de ${MESES[+m-1]} de ${y}`};
