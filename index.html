@@ -895,7 +895,8 @@ window.addEventListener('offline',statusNote);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
 setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000);
 // configuração por link: #conectar=URL|CHAVE
-(function(){const m=location.hash.match(/^#conectar=([^|]+)\|(.+)$/);if(m){CFG={url:decodeURIComponent(m[1]),key:decodeURIComponent(m[2])};lsS('cur-cfg',CFG);history.replaceState(null,'',location.pathname+'#pacientes')}})();
+function linkConectar(){let h=location.hash;try{h=decodeURIComponent(h)}catch(e){}const m=h.match(/^#conectar=(https?:\/\/[^|\s]+)\|([\w-]+)$/);if(!m)return false;CFG={url:m[1],key:m[2]};lsS('cur-cfg',CFG);history.replaceState(null,'',location.pathname+'#pacientes');setTimeout(()=>{statusNote();syncNow(true)},300);return true}
+linkConectar();window.addEventListener('hashchange',linkConectar);
 async function addEvol(entry){
   const p=PACS.get(curId);
   if(!p){toast('Escolha o paciente em atendimento no topo');$('#cur').focus();return false}
