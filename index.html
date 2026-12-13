@@ -1593,8 +1593,12 @@ function printDoc(title,body,p,data,foot){
   const now=new Date(),nome=BRAND.n,mono=ini(nome.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
   a.innerHTML=`<table class="pp-pg"><thead><tr><td class="pp-sp1"></td></tr></thead><tfoot><tr><td class="pp-sp2"></td></tr></tfoot><tbody><tr><td class="pp-c"><div class="pp-h"><div class="pp-mono">${esc(mono)}</div><div><div class="pp-n">${esc(nome)}</div><div class="pp-s">${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div><div class="pp-r">Cuidado de feridas<br>e curativos</div></div><div class="pp-gold"></div>
   <h1>${esc(title)}</h1><p class="pp-dt">${esc(dBR(data||today()))}</p>${pacBlock(p)}${body}
-  <div class="pp-sig"><div class="pp-loc">São João do Manteninha, ${esc(dExt(data))}.</div><div class="pp-line"></div><b>${esc(nome)}</b><div>${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div>
+  <div class="pp-push"></div><div class="pp-sig"><div class="pp-loc">São João do Manteninha, ${esc(dExt(data))}.</div><div class="pp-line"></div><b>${esc(nome)}</b><div>${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div>
   <div class="pp-f"><span>${esc(foot||'Documento de enfermagem · Resolução Cofen nº 787/2025')}</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div></td></tr></tbody></table>`;
+  try{const pu=a.querySelector('.pp-push'),c=a.querySelector('.pp-c');
+    a.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:210mm;padding:0 16mm;box-sizing:border-box';
+    const mm=96/25.4,H=c.getBoundingClientRect().height/mm,use=297-28-1,used=H%use,extra=use-used-4;
+    if(extra>0)pu.style.height=extra+'mm';a.style.cssText='';}catch(e){}
   const old=document.title;document.title=[title,p?nm(p):'',String(data||today()).slice(0,10)].filter(Boolean).join(' – ');
   const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
   setTimeout(()=>{window.print();setTimeout(done,1500)},60);
