@@ -177,11 +177,12 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
 
 #printArea{display:none}
 @media print{
-  @page{size:A4;margin:14mm 16mm 16mm}
+  @page{size:A4;margin:0}
   html,body{background:#fff!important;color:#1c2321!important}
   body>*:not(#printArea){display:none!important}
-  #printArea{display:block!important;color:#1c2321;font:11pt/1.45 'Schibsted Grotesk',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea{display:block!important;padding:0 16mm;color:#1c2321;font:11pt/1.45 'Schibsted Grotesk',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+#printArea table.pp-pg{width:100%;border-collapse:collapse;margin:0;font-size:inherit}#printArea table.pp-pg>*>tr>td{border:0;padding:0}#printArea .pp-sp1{height:14mm}#printArea .pp-sp2{height:14mm}
 #printArea .pp-h{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid #24453d}
 #printArea .pp-mono{width:46px;height:46px;border-radius:50%;border:1.5px solid #a8844e;color:#a8844e;display:grid;place-items:center;font:700 17pt 'Playfair Display',Georgia,serif;flex:none}
 #printArea .pp-n{font:700 16pt/1.15 'Playfair Display',Georgia,serif;color:#24453d}
@@ -478,7 +479,7 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
 
 <section class="view wrap pane" id="v-protocolos" hidden>
   <h2 class="t">Protocolos</h2>
-  <p class="note" style="max-width:75ch">A mesma base que decide a conduta das consultas, aberta para consulta. Escolha o tipo de ferida: a tabela mostra a cobertura indicada para cada tecido e exsudato (com o estoque marcado da UBS), e abaixo vêm os cuidados fixos e o protocolo de laser.</p>
+  <p class="note" style="max-width:75ch">A mesma base que decide a conduta das consultas, aberta para consulta. Escolha o tipo de ferida: a tabela mostra a cobertura indicada para cada tecido e exsudato (com o seu estoque marcado), e abaixo vêm os cuidados fixos e o protocolo de laser.</p>
   <div class="row"><label>Tipo de ferida<select id="pr-etio"></select></label><label id="pr-subw">Situação<select id="pr-sub"></select></label><label>Infecção<select id="pr-inf"><option value="">Sem sinais</option><option value="loc">Infecção local</option><option value="bio">Biofilme provável</option></select></label></div>
   <div id="pr-out"></div>
 </section>
@@ -936,7 +937,7 @@ async function addEvol(entry){
   const o=clone(p);(o.evol=o.evol||[]).push(entry);
   const ok=await savePac(curId,o);if(ok)toast('Salvo na ficha de '+nm(p));return ok;
 }
-function loadSeed(db,n){db.collection('seed').get().then(q=>{SEED=q.docs.map(d=>d.data()).filter(x=>x&&x.campos).map(clone);renderList()}).catch(e=>{if(n<3)setTimeout(()=>loadSeed(db,n+1),2000*(n+1));else setNote('Fichas salvas na sua conta (área privada). As fichas da UBS não carregaram ('+((e&&e.code)||'erro')+'): recarregue a página.')})}
+function loadSeed(db,n){db.collection('seed').get().then(q=>{SEED=q.docs.map(d=>d.data()).filter(x=>x&&x.campos).map(clone);renderList()}).catch(e=>{if(n<3)setTimeout(()=>loadSeed(db,n+1),2000*(n+1));else setNote('Fichas salvas na sua conta (área privada). As fichas não carregaram ('+((e&&e.code)||'erro')+'): recarregue a página.')})}
 async function initStore(){
   setNote('Carregando fichas…');
   try{IDB=await idbOpen();for(const [k,v] of await idbAll('pac'))if(v&&v.campos)PACS.set(k,v)}catch(e){setNote('Este navegador não permite guardar dados. Use o Chrome ou o Safari sem modo anônimo.');return}
@@ -980,7 +981,7 @@ function renderList(){
   const el=$('#lista');
   if(!store.ready&&!PACS.size){el.innerHTML='<p class="note">Carregando…</p>';return}
   const sm=seedMissing();
-  const seedBox=sm.length?`<div class="box"><h3>${sm.length} ficha(s) da UBS prontas para entrar</h3><p>${sm.map(x=>esc(x.campos.nome)).join(', ')}.</p><div class="bar"><button type="button" class="g2" id="seedImp">Trazer para a plataforma</button></div></div>`:'';
+  const seedBox=sm.length?`<div class="box"><h3>${sm.length} ficha(s) prontas para entrar</h3><p>${sm.map(x=>esc(x.campos.nome)).join(', ')}.</p><div class="bar"><button type="button" class="g2" id="seedImp">Trazer para a plataforma</button></div></div>`:'';
   if(!PACS.size&&sm.length){el.innerHTML=seedBox;return}
   if(!PACS.size){el.innerHTML=`<div class="empty"><h3>Nenhuma ficha ainda</h3><p>Importe o arquivo com as fichas que você já tem (botão “Importar fichas”) ou cadastre um paciente novo. Depois, escolha o paciente no topo e faça a avaliação no prescritor: a conduta fica salva no histórico dele.</p></div>`;return}
   if(!list.length){el.innerHTML=statsBox()+'<p class="note">Nenhum paciente encontrado.</p>';return}
@@ -1424,7 +1425,7 @@ function fillEnc(full){
 }
 let encTxt='';
 function renderEnc(){
-  encTxt=`ENCAMINHAMENTO (${$('#e-car').value.toUpperCase()})\nUBS São João do Manteninha – ${dBR(today())}\n\nPaciente: ${$('#e-pac').value||'________'}${$('#e-id').value?' – '+$('#e-id').value:''}\nPara: ${$('#e-dest').value}\n\nMotivo / achados:\n${$('#e-mot').value||'—'}\n\nLesão:\n${$('#e-les').value||'—'}\n\nConduta de enfermagem já instituída:\n${$('#e-cond').value||'—'}\n\nSolicito avaliação e conduta. Paciente orientado(a) a procurar atendimento imediato se houver piora (febre, aumento da vermelhidão, dor ou secreção).\n\n${$('#e-prof').value||'Enf. ______________________'}  COREN: ${$('#e-coren').value||'__________'}`;
+  encTxt=`ENCAMINHAMENTO (${$('#e-car').value.toUpperCase()})\n${dBR(today())}\n\nPaciente: ${$('#e-pac').value||'________'}${$('#e-id').value?' – '+$('#e-id').value:''}\nPara: ${$('#e-dest').value}\n\nMotivo / achados:\n${$('#e-mot').value||'—'}\n\nLesão:\n${$('#e-les').value||'—'}\n\nConduta de enfermagem já instituída:\n${$('#e-cond').value||'—'}\n\nSolicito avaliação e conduta. Paciente orientado(a) a procurar atendimento imediato se houver piora (febre, aumento da vermelhidão, dor ou secreção).\n\n${$('#e-prof').value||'Enf. ______________________'}  COREN: ${$('#e-coren').value||'__________'}`;
   $('#e-out').textContent=encTxt;
   try{localStorage.setItem('curativo-prof',JSON.stringify({p:$('#e-prof').value,c:$('#e-coren').value}))}catch(e){}
 }
@@ -1472,7 +1473,7 @@ function paintBrand(){
   $('#mono').textContent=ini(BRAND.n.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
   const h=new Date().getHours(),pn=BRAND.n.replace(/^(Dra?\.?|Enf\.?)\s+/i,'').split(' ')[0];
   $('#hello').textContent=`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${pn}. ${(d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}. Apoio à decisão: não substitui o julgamento clínico.`;
-  $('#sig').textContent=`${BRAND.n} · ${BRAND.p}${BRAND.c?' · '+BRAND.c:''} · UBS São João do Manteninha`;
+  $('#sig').textContent=`${BRAND.n} · ${BRAND.p}${BRAND.c?' · '+BRAND.c:''}`;
   if(!$('#e-prof').value)$('#e-prof').value=BRAND.p+' '+BRAND.n.replace(/^Dra?\.?\s+/i,'');
   if(!$('#e-coren').value&&BRAND.c)$('#e-coren').value=BRAND.c;
 }
@@ -1487,7 +1488,7 @@ function txtToHtml(t,skipPac){
   let h='',ul=false,box=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
   for(let i=0;i<L.length;i++){const x=L[i].trim();
     if(i===0&&/^(PRESCRIÇÃO|ENCAMINHAMENTO|REGISTRO|AVALIAÇÃO)/.test(x))continue;
-    if(/^UBS São João do Manteninha/.test(x))continue;
+    if(/^UBS São João do Manteninha/.test(x)||/^\d{2}\/\d{2}\/\d{4}$/.test(x))continue;
     if(!x){close();continue}
     if(/^- /.test(x)){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(x.slice(2))}</li>`;continue}
     close();
@@ -1502,15 +1503,15 @@ function txtToHtml(t,skipPac){
   close();if(box)h+='</div>';return h;
 }
 function pacBlock(p){if(!p)return '';const c=p.campos||{};
-  const it=[['Paciente',c.nome||nm(p)],['Nascimento',c.nasc?dBR(c.nasc)+' ('+age(c.nasc)+')':''],['Cartão SUS / CPF',c.sus],['Telefone',c.tel],['Endereço',c.end,1],['Equipe / ACS',c.equipe]].filter(x=>x[1]);
+  const it=[['Paciente',c.nome||nm(p)],['Nascimento',c.nasc?dBR(c.nasc)+' ('+age(c.nasc)+')':''],['Cartão SUS / CPF',c.sus],['Telefone',c.tel],['Endereço',c.end,1]].filter(x=>x[1]);
   return `<div class="pp-pac">${it.map(([l,v,w])=>`<div${w?' class="w"':''}><b>${esc(l)}:</b> ${esc(v)}</div>`).join('')}</div>`}
 function printDoc(title,body,p,data){
   let a=$('#printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}
   const now=new Date(),nome=BRAND.n,mono=ini(nome.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
-  a.innerHTML=`<div class="pp-h"><div class="pp-mono">${esc(mono)}</div><div><div class="pp-n">${esc(nome)}</div><div class="pp-s">${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div><div class="pp-r">Atendimento de feridas e curativos<br>UBS São João do Manteninha – MG</div></div><div class="pp-gold"></div>
+  a.innerHTML=`<table class="pp-pg"><thead><tr><td class="pp-sp1"></td></tr></thead><tfoot><tr><td class="pp-sp2"></td></tr></tfoot><tbody><tr><td class="pp-c"><div class="pp-h"><div class="pp-mono">${esc(mono)}</div><div><div class="pp-n">${esc(nome)}</div><div class="pp-s">${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div><div class="pp-r">Cuidado de feridas<br>e curativos</div></div><div class="pp-gold"></div>
   <h1>${esc(title)}</h1><p class="pp-dt">${esc(dBR(data||today()))}</p>${pacBlock(p)}${body}
   <div class="pp-sig"><div class="pp-loc">São João do Manteninha, ${esc(dExt(data))}.</div><div class="pp-line"></div><b>${esc(nome)}</b><div>${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div>
-  <div class="pp-f"><span>Documento de enfermagem · Resolução Cofen nº 787/2025</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div>`;
+  <div class="pp-f"><span>Documento de enfermagem · Resolução Cofen nº 787/2025</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div></td></tr></tbody></table>`;
   const old=document.title;document.title=[title,p?nm(p):'',String(data||today()).slice(0,10)].filter(Boolean).join(' – ');
   const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
   setTimeout(()=>{window.print();setTimeout(done,1500)},60);
