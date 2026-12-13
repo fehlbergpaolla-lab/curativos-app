@@ -176,6 +176,16 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 #printArea{display:none}
+.rxi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px 10px;align-items:end}
+.rxi label{font-size:13px}.rxi .n{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--em)}
+@media (max-width:700px){.rxi{grid-template-columns:1fr 1fr}.rxi .wide{grid-column:1/-1}}
+#printArea .rx-g{margin:12px 0 4px;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:#24453d;font-weight:700;border-bottom:1px solid #dcd7cc;padding-bottom:2px}
+#printArea .rx{margin:8px 0 10px;break-inside:avoid}
+#printArea .rx-l{display:flex;align-items:baseline;gap:6px;font-size:11pt}
+#printArea .rx-d{flex:1;border-bottom:1px dotted #8a8f8b;transform:translateY(-3px)}
+#printArea .rx-p{margin:2px 0 0 18px}
+#printArea .pp-prot{font-size:9pt;color:#5e6662;margin:-6px 0 10px}
+
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important;color:#1c2321!important}
@@ -217,7 +227,7 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
   <h1>Prescrição de curativos</h1>
   <p class="hello" id="hello">Fichas, avaliação da ferida e conduta com referências. Apoio à decisão: não substitui o julgamento clínico.</p>
   <nav id="tabs" aria-label="Seções">
-    <a href="#pacientes">Pacientes</a><a href="#ficha" id="navFicha" hidden>Ficha do paciente</a><a href="#prescrever">Consulta e conduta</a><a href="#laserterapia">Laserterapia</a><a href="#laser">Sessão de laser</a><a href="#encaminhar">Encaminhamento</a><a href="#braden">Braden</a><a href="#itb">ITB</a><a href="#protocolos">Protocolos</a><a href="#coberturas">Coberturas</a>
+    <a href="#pacientes">Pacientes</a><a href="#ficha" id="navFicha" hidden>Ficha do paciente</a><a href="#prescrever">Consulta e conduta</a><a href="#laserterapia">Laserterapia</a><a href="#laser">Sessão de laser</a><a href="#encaminhar">Encaminhamento</a><a href="#receita">Receituário</a><a href="#braden">Braden</a><a href="#itb">ITB</a><a href="#protocolos">Protocolos</a><a href="#coberturas">Coberturas</a>
   </nav>
 </header>
 <div class="wrap curbar">
@@ -351,7 +361,7 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
     <button type="button" class="p" id="copiar">Copiar prescrição</button>
     <button type="button" class="g2" id="salvar">Lançar consulta na ficha</button>
     <button type="button" id="gerEnc">Gerar encaminhamento</button>
-    <button type="button" data-print="presc">Imprimir prescrição</button>
+    <a class="btn" href="#receita" id="toRx">Receituário para imprimir</a>
   </div>
   <p class="disc">Ferramenta de apoio à decisão clínica, construída a partir das diretrizes listadas abaixo. A conduta final é do profissional que avaliou o paciente (Resolução Cofen nº 787/2025). Antibióticos sistêmicos, corticoides e analgésicos dependem de prescrição médica. A disponibilidade de coberturas varia por município.</p>
   <div class="refs">
@@ -477,6 +487,18 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
   <div class="bar"><button type="button" class="p" id="eCopy">Copiar encaminhamento</button><button type="button" id="eSave">Salvar na ficha</button><button type="button" data-print="enc">Imprimir encaminhamento</button></div>
 </section>
 
+
+<section class="view wrap pane" id="v-receita" hidden>
+  <h2 class="t">Receituário / prescrição</h2>
+  <div class="pban" id="rpac"></div>
+  <p class="note" style="max-width:75ch">A prescrição do paciente: materiais, coberturas e medicações. Os materiais vêm preenchidos pela conduta da última consulta; acrescente medicações e vitaminas conforme o seu protocolo. Confira tudo antes de imprimir.</p>
+  <div class="fl"><label class="w">Protocolo de referência (sai no documento)<input type="text" id="r-prot" placeholder="Ex.: Protocolo de Enfermagem em Feridas – SMS, 2025"></label></div>
+  <div id="r-itens"></div>
+  <div class="bar"><button type="button" id="r-add">+ Adicionar item</button><button type="button" id="r-puxar">Puxar materiais da conduta</button></div>
+  <div class="fl"><label class="w">Orientações ao paciente<textarea id="r-ori" placeholder="Ex.: tomar após as refeições; manter hidratação; retornar se houver reação."></textarea></label></div>
+  <div class="bar"><button type="button" class="p" data-print="receita">Imprimir receituário</button><button type="button" class="g2" id="r-save">Salvar na ficha</button><button type="button" id="r-limpar">Limpar</button></div>
+  <datalist id="r-dl"><option>Ácido ascórbico (vitamina C)</option><option>Sulfato de zinco</option><option>Complexo B</option><option>Polivitamínico e poliminerais</option><option>Vitamina A (retinol)</option><option>Sulfato ferroso</option><option>Ácido fólico</option><option>Suplemento hiperproteico</option><option>Paracetamol</option><option>Dipirona sódica</option><option>Sulfadiazina de prata 1% creme</option><option>Colagenase pomada</option><option>Papaína gel</option><option>AGE (ácidos graxos essenciais)</option><option>Óxido de zinco pomada</option><option>Hidrogel</option></datalist>
+</section>
 <section class="view wrap pane" id="v-protocolos" hidden>
   <h2 class="t">Protocolos</h2>
   <p class="note" style="max-width:75ch">A mesma base que decide a conduta das consultas, aberta para consulta. Escolha o tipo de ferida: a tabela mostra a cobertura indicada para cada tecido e exsudato (com o seu estoque marcado), e abaixo vêm os cuidados fixos e o protocolo de laser.</p>
@@ -952,7 +974,7 @@ function renderBan(){const p=PACS.get(curId);
   if(c)c.innerHTML=p?`Consulta de <b>${esc(nm(p))}</b>. Marque o que encontrou: a conduta aparece ao lado e, ao lançar, entra na ficha e alimenta o laser e o encaminhamento.`:'<b>Escolha o paciente no topo antes de começar.</b> A consulta fica vinculada à ficha e alimenta as outras abas.';
   if(f)f.innerHTML=p?`Consulta de <b>${esc(nm(p))}</b>. Os campos vêm da última consulta: atualize o que mudou, confira a conduta e toque em Lançar consulta na ficha.`:'<b>Nenhum paciente selecionado.</b> Escolha no topo para ver a conduta dele.';
   for(const el of [f,c])if(el)el.classList.toggle('none',!p)}
-function renderCur(){renderBan();
+function renderCur(){renderBan();try{if(!$('#v-receita').hidden)renderRx()}catch(e){}
   const sel=$('#cur'),list=[...PACS.entries()].sort((a,b)=>nm(a[1]).localeCompare(nm(b[1]),'pt-BR'));
   const act=list.filter(([,p])=>(p.campos.status||'Ativo')==='Ativo'),oth=list.filter(([,p])=>(p.campos.status||'Ativo')!=='Ativo');
   const o=([id,p])=>`<option value="${esc(id)}">${esc(nm(p))}</option>`;
@@ -991,7 +1013,7 @@ function renderList(){
 $('#lista').addEventListener('click',async e=>{if(e.target.id==='seedImp'){e.target.disabled=true;await importArr(seedMissing());renderList();return}const b=e.target.closest('[data-open]');if(b)openPac(b.dataset.open)});
 $('#busca').addEventListener('input',renderList);$('#fstat').addEventListener('change',renderList);
 function openPac(id){curId=id;histF='';renderCur();render();fillEnc(false);location.hash='ficha';renderDetail(true);window.scrollTo(0,0)}
-const TIPOS={avaliacao:'Avaliação e prescrição',registro:'Curativo',itb:'ITB',braden:'Braden',encaminhamento:'Encaminhamento',laser:'Laser',alta:'Alta',reabertura:'Retorno ao atendimento',undefined:'Registro'};
+const TIPOS={avaliacao:'Avaliação e prescrição',registro:'Curativo',itb:'ITB',braden:'Braden',encaminhamento:'Encaminhamento',receita:'Receituário',laser:'Laser',alta:'Alta',reabertura:'Retorno ao atendimento',undefined:'Registro'};
 function renderDetail(force){
   const box=$('#pdet');openId=curId;
   if(!openId||!PACS.has(openId)){box.innerHTML=`<div class="empty"><h3>Nenhum paciente aberto</h3><p>Escolha um paciente na lista para ver a ficha, as consultas e as condutas dele.</p><a class="btn p" href="#pacientes">Ver pacientes</a></div>`;return}
@@ -1005,15 +1027,15 @@ function renderDetail(force){
     else if(t==='area')inp=`<textarea id="pf-${k}">${esc(v)}</textarea>`;
     else inp=`<input type="${t==='date'?'date':'text'}" id="pf-${k}" value="${esc(v)}">`;
     return `<label${w?' class="w"':''}>${l}${k==='nasc'&&c.nasc?' ('+esc(age(c.nasc))+')':''}${inp}</label>`};
-  const FIL=[['','Tudo'],['avaliacao','Consultas e condutas'],['registro','Curativos'],['laser','Laser'],['medidas','ITB e Braden'],['encaminhamento','Encaminhamentos']];
+  const FIL=[['','Tudo'],['avaliacao','Consultas e condutas'],['registro','Curativos'],['laser','Laser'],['medidas','ITB e Braden'],['encaminhamento','Encaminhamentos'],['receita','Receitas']];
   const evF=ev.filter(e=>!histF||(histF==='medidas'?['itb','braden'].includes(e.tipo):histF==='registro'?(e.tipo==='registro'||!e.tipo):e.tipo===histF));
   const lc=ev.find(e=>e.tipo==='avaliacao');
   box.innerHTML=`<div class="bar"><button type="button" id="voltar">← Todos os pacientes</button></div>
   <h2 class="t">${esc(nm(p))}</h2><p class="who">${esc([c.status||'Ativo',c.nasc&&age(c.nasc),c.local,c.tipo].filter(Boolean).join(' · '))}</p>
-  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button><button type="button" data-print="ficha">Imprimir ficha</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
+  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button><button type="button" data-go="receita">Receituário</button><button type="button" data-print="ficha">Imprimir ficha</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
   <div class="box" id="altaBox" hidden><h3>Dar alta</h3><div class="row"><label>Motivo<select id="altaMot"><option>Ferida cicatrizada</option><option>Alta para autocuidado / cuidador</option><option>Transferido para outro serviço</option><option>Outro motivo</option></select></label><label>Data<input type="date" id="altaData"></label></div><label class="lab" for="altaObs">Orientações dadas na alta</label><textarea id="altaObs" placeholder="Ex.: hidratar a cicatriz 2x/dia, proteger do sol, retornar se abrir ou vermelhar."></textarea><div class="bar"><button type="button" class="g2" id="altaOk">Confirmar alta</button><button type="button" id="altaCan">Cancelar</button><span>A ficha e todo o histórico continuam guardados para atendimentos futuros.</span></div></div>
   ${(()=>{const pl=lzPlanOf(p);const head=`<div class="box"><h3>Laserterapia</h3>${pl?lzPlanHtml(pl):'<p class="note">Sem avaliação da ferida ainda: faça uma consulta para a plataforma indicar ou não o laser.</p>'}${!lzOf(p)&&pl&&pl.ind==='Indicado'?`<div class="bar"><button type="button" class="g2" data-lz="incluir" data-id="${esc(openId)}">Incluir no acompanhamento com laser</button><button type="button" data-lz="sessao" data-id="${esc(openId)}">Sessão de laser</button></div>`:''}</div>`;return head+(lzOf(p)?lzCard({...p,__id:openId}):'')})()}
-  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button><button type="button" data-print="ev" data-i="${lc.i}">Imprimir prescrição</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
+  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button><button type="button" data-go="receita">Receituário para imprimir</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
   <div class="big"><div><span>Área atual</span><b>${la?esc(fmt(la.area))+' cm²':'—'}</b></div><div><span>Braden</span><b>${lb?esc(lb.braden):'—'}</b></div><div><span>ITB D / E</span><b>${li?esc((li.itbD!=null?fmt(li.itbD,2):'—')+' / '+(li.itbE!=null?fmt(li.itbE,2):'—')):'—'}</b></div><div><span>Registros</span><b>${ev.length}</b></div></div>
   ${areas.length>1?`<div class="box"><h3>Evolução da área</h3><div class="bars">${areas.map(e=>`<div><span>${esc(dBR(e.data).slice(0,5))}</span><i style="width:${Math.max(3,e.area/mx*100).toFixed(1)}%"></i><span>${esc(fmt(e.area))} cm²</span></div>`).join('')}</div></div>`:''}
   <div class="box"><h3>Registrar curativo de hoje</h3><div class="fl"><label>Data<input type="date" id="rg-data" value="${today()}"></label><label>Cobertura usada<input type="text" id="rg-cob" value="${esc(c.cobertura||'')}"></label><label class="w">Observações<textarea id="rg-obs"></textarea></label></div><div class="bar"><label class="btn" for="rg-f">Adicionar foto</label><input type="file" id="rg-f" accept="image/*" multiple hidden><span id="rg-fn"></span></div><div class="bar"><button type="button" class="g2" id="rg-save">Registrar</button><span>Para avaliação completa com conduta, use “Nova consulta” ou “Avaliação e prescrição”.</span></div></div>
@@ -1478,6 +1500,67 @@ function paintBrand(){
   if(!$('#e-coren').value&&BRAND.c)$('#e-coren').value=BRAND.c;
 }
 
+
+// ===== Receituário =====
+const VIAS=['Oral','Tópica','Sublingual','Intramuscular','Subcutânea','Endovenosa','Outra'];
+let RX=[],rxFor=null,rxFresh=false;try{const o=JSON.parse(localStorage.getItem('cur-rx2')||'null');if(o&&Array.isArray(o.it)){RX=o.it;rxFor=o.id}}catch(e){}
+const rxBlank=()=>({nome:'',conc:'',dose:'',via:'Oral',freq:'',dur:'',qtd:''});
+function rxStore(){try{localStorage.setItem('cur-rx2',JSON.stringify({id:rxFor,it:RX}));localStorage.setItem('cur-rx-prot',$('#r-prot').value);localStorage.setItem('cur-rx-ori',$('#r-ori').value)}catch(e){}}
+function rxCut(t,n){t=String(t||'').split(/;|\(| – | - |: /)[0].trim().replace(/\.$/,'');return t.length>n?t.slice(0,n-1)+'…':t}
+function rxFromConduta(){
+  let R=null;const p=PACS.get(curId);
+  if(lastRes&&(presFor===curId||!p))R=lastRes.R;
+  else if(p){const la=lastOf(p,'avaliacao');if(la&&la.form)try{R=engine(sFromForm(la.form)).R}catch(e){}}
+  if(!R)return [];
+  const fq=(R.freq[0]||{}).t||'',fqT=fq.includes(':')?fq.split(':').slice(1).join(':').trim():fq;
+  const it=[{nome:'Soro fisiológico 0,9%',conc:'frasco',dose:'irrigação do leito em jato, morno',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''}];
+  if(R.prim[0])it.push({nome:rxCut(R.prim[0].t,70),conc:'',dose:'aplicar no leito da ferida',via:'Tópica',freq:rxCut(fqT,80),dur:'',qtd:''});
+  if(R.sec[0])it.push({nome:rxCut(R.sec[0].t,70),conc:'',dose:'cobertura secundária',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''});
+  for(const x of R.peri.slice(0,1)){const n=rxCut(x.t,70);if(n&&!/^Pele íntegra$/i.test(n))it.push({nome:n,conc:'',dose:'pele ao redor da ferida',via:'Tópica',freq:'a cada troca de curativo',dur:'',qtd:''})}
+  return it;
+}
+function renderRx(){
+  if(rxFor!==curId){rxFor=curId;const it=rxFromConduta();RX=it.length?it:[rxBlank()];rxStore()}
+  const p=PACS.get(curId);$('#rpac').className='pban'+(p?'':' none');
+  $('#rpac').innerHTML=p?`Receituário de <b>${esc(nm(p))}</b>${p.campos.nasc?' · '+esc(age(p.campos.nasc)):''}${p.campos.alerg?' · <b>Alergias:</b> '+esc(p.campos.alerg):''}`:'Escolha o paciente em atendimento no topo para salvar na ficha.';
+  if(!RX.length)RX=[rxBlank()];
+  const f=(i,k,l,ph,cls)=>`<label${cls?' class="'+cls+'"':''}>${l}<input type="text" data-rx="${i}" data-k="${k}" value="${esc(RX[i][k]||'')}"${ph?` placeholder="${ph}"`:''}${k==='nome'?' list="r-dl"':''}></label>`;
+  $('#r-itens').innerHTML=RX.map((x,i)=>`<div class="rxi"><div class="n">Item ${i+1}${RX.length>1?`<button type="button" class="danger" data-rxdel="${i}">Remover</button>`:''}</div>
+   ${f(i,'nome','Medicamento / vitamina','Ex.: Ácido ascórbico (vitamina C)','wide')}${f(i,'conc','Concentração / apresentação','500 mg, comprimido')}
+   <label>Via<select data-rx="${i}" data-k="via">${VIAS.map(v=>`<option${v===x.via?' selected':''}>${v}</option>`).join('')}</select></label>${f(i,'qtd','Quantidade','60 comprimidos')}
+   ${f(i,'dose','Dose','1 comprimido','wide')}${f(i,'freq','Frequência','1 vez ao dia')}${f(i,'dur','Duração','30 dias')}</div>`).join('');
+  if(!$('#r-prot').value)$('#r-prot').value=localStorage.getItem('cur-rx-prot')||'';
+  if(!$('#r-ori').value)$('#r-ori').value=localStorage.getItem('cur-rx-ori')||'';
+}
+$('#r-itens').addEventListener('input',e=>{const t=e.target;if(t.dataset.rx===undefined)return;RX[+t.dataset.rx][t.dataset.k]=t.value;rxStore()});
+$('#r-itens').addEventListener('change',e=>{const t=e.target;if(t.dataset.rx===undefined)return;RX[+t.dataset.rx][t.dataset.k]=t.value;rxStore()});
+$('#r-itens').addEventListener('click',e=>{const b=e.target.closest('[data-rxdel]');if(!b)return;RX.splice(+b.dataset.rxdel,1);rxStore();renderRx()});
+$('#r-add').addEventListener('click',()=>{RX.push(rxBlank());rxStore();renderRx();const l=document.querySelectorAll('#r-itens .rxi');l[l.length-1].querySelector('input').focus()});
+document.addEventListener('click',e=>{if(e.target.closest('#toRx'))rxFresh=true},true);
+$('#r-puxar').addEventListener('click',()=>{const it=rxFromConduta();if(!it.length){toast('Faça a consulta primeiro: a conduta indica os materiais');return}const have=new Set(RX.filter(x=>x.nome).map(x=>x.nome));RX=[...RX.filter(x=>x.nome),...it.filter(x=>!have.has(x.nome))];rxStore();renderRx();toast('Materiais da conduta incluídos')});
+$('#r-prot').addEventListener('input',rxStore);$('#r-ori').addEventListener('input',rxStore);
+$('#r-limpar').addEventListener('click',()=>{RX=[rxBlank()];rxFor=curId;$('#r-ori').value='';rxStore();renderRx()});
+const rxItems=()=>RX.filter(x=>x.nome&&x.nome.trim()).map(x=>({...x}));
+const rxPos=x=>[x.dose,x.via?'via '+x.via.toLowerCase():'',x.freq,x.dur?'por '+x.dur:''].filter(Boolean).join(', ');
+function rxText(items,ori,prot){
+  let t='RECEITUÁRIO\n'+(prot?'Protocolo: '+prot+'\n':'');
+  items.forEach((x,i)=>{t+=`\n${i+1}. ${x.nome}${x.conc?' '+x.conc:''}${x.qtd?' – '+x.qtd:''}\n   ${rxPos(x)}`});
+  if(ori)t+='\n\nOrientações:\n'+ori.split('\n').filter(Boolean).map(l=>'- '+l.replace(/^-\s*/,'')).join('\n');
+  return t+'\n\n'+sigLine();
+}
+function rxHtml(items,ori,prot){
+  const grp={};items.forEach(x=>{const g='Uso '+(x.via==='Tópica'?'tópico':x.via==='Outra'||!x.via?'':x.via.toLowerCase());(grp[g]=grp[g]||[]).push(x)});
+  let n=0,h=prot?`<p class="pp-prot">Conforme ${esc(prot)}</p>`:'';
+  for(const [g,a] of Object.entries(grp)){h+=`<div class="rx-g">${esc(g.trim()==='Uso'?'Uso':g)}</div>`;
+    for(const x of a){n++;h+=`<div class="rx"><div class="rx-l"><b>${n}. ${esc(x.nome)}${x.conc?' '+esc(x.conc):''}</b><span class="rx-d"></span><span>${esc(x.qtd||'')}</span></div><div class="rx-p">${esc(rxPos(x))}${rxPos(x)?'.':''}</div></div>`}}
+  if(ori)h+=`<h3>Orientações</h3><ul>${ori.split('\n').filter(l=>l.trim()).map(l=>`<li>${esc(l.replace(/^-\s*/,''))}</li>`).join('')}</ul>`;
+  return h;
+}
+const RXFOOT='Prescrição de enfermagem conforme protocolo institucional (Lei 7.498/86, art. 11, II, c)';
+$('#r-save').addEventListener('click',async()=>{const it=rxItems();if(!it.length){toast('Preencha ao menos um item');return}
+  const ori=$('#r-ori').value.trim(),prot=$('#r-prot').value.trim();
+  const ok=await addEvol({tipo:'receita',data:today(),cob:it.map(x=>x.nome).join(', ').slice(0,90),obs:it.map(x=>`${x.nome}${x.conc?' '+x.conc:''}: ${rxPos(x)}`).join(' · ').slice(0,400),presc:rxText(it,ori,prot),rx:it,ori,prot});
+  if(ok)renderRx()});
 // ===== Impressão com timbrado do consultório =====
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const dExt=d=>{const [y,m,dd]=String(d||today()).slice(0,10).split('-');return `${+dd} de ${MESES[+m-1]} de ${y}`};
@@ -1505,13 +1588,13 @@ function txtToHtml(t,skipPac){
 function pacBlock(p){if(!p)return '';const c=p.campos||{};
   const it=[['Paciente',c.nome||nm(p)],['Nascimento',c.nasc?dBR(c.nasc)+' ('+age(c.nasc)+')':''],['Cartão SUS / CPF',c.sus],['Telefone',c.tel],['Endereço',c.end,1]].filter(x=>x[1]);
   return `<div class="pp-pac">${it.map(([l,v,w])=>`<div${w?' class="w"':''}><b>${esc(l)}:</b> ${esc(v)}</div>`).join('')}</div>`}
-function printDoc(title,body,p,data){
+function printDoc(title,body,p,data,foot){
   let a=$('#printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}
   const now=new Date(),nome=BRAND.n,mono=ini(nome.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
   a.innerHTML=`<table class="pp-pg"><thead><tr><td class="pp-sp1"></td></tr></thead><tfoot><tr><td class="pp-sp2"></td></tr></tfoot><tbody><tr><td class="pp-c"><div class="pp-h"><div class="pp-mono">${esc(mono)}</div><div><div class="pp-n">${esc(nome)}</div><div class="pp-s">${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div><div class="pp-r">Cuidado de feridas<br>e curativos</div></div><div class="pp-gold"></div>
   <h1>${esc(title)}</h1><p class="pp-dt">${esc(dBR(data||today()))}</p>${pacBlock(p)}${body}
   <div class="pp-sig"><div class="pp-loc">São João do Manteninha, ${esc(dExt(data))}.</div><div class="pp-line"></div><b>${esc(nome)}</b><div>${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div>
-  <div class="pp-f"><span>Documento de enfermagem · Resolução Cofen nº 787/2025</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div></td></tr></tbody></table>`;
+  <div class="pp-f"><span>${esc(foot||'Documento de enfermagem · Resolução Cofen nº 787/2025')}</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div></td></tr></tbody></table>`;
   const old=document.title;document.title=[title,p?nm(p):'',String(data||today()).slice(0,10)].filter(Boolean).join(' – ');
   const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
   setTimeout(()=>{window.print();setTimeout(done,1500)},60);
@@ -1528,11 +1611,13 @@ function printFicha(id){const p=PACS.get(id);if(!p)return;const c=p.campos||{};
   printDoc('Ficha do paciente',body,p,today());
 }
 function printEv(id,i){const p=PACS.get(id);const e=p&&(p.evol||[])[i];if(!e||!e.presc)return;
+  if(e.tipo==='receita'&&Array.isArray(e.rx))return printDoc('Receituário',rxHtml(e.rx,e.ori||'',e.prot||''),p,e.data,RXFOOT);
   const t=e.tipo==='encaminhamento'?'Encaminhamento':e.tipo==='avaliacao'?'Prescrição de curativo':(TIPOS[e.tipo]||'Registro');
   printDoc(t,txtToHtml(e.presc,true),p,e.data);
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-print]');if(!b)return;ev.preventDefault();const k=b.dataset.print;
   if(k==='ficha')return printFicha(b.dataset.id||openId);
+  if(k==='receita'){const it=rxItems();if(!it.length){toast('Preencha ao menos um item');return}return printDoc('Receituário',rxHtml(it,$('#r-ori').value.trim(),$('#r-prot').value.trim()),PACS.get(curId),today(),RXFOOT)}
   if(k==='ev')return printEv(b.dataset.id||openId,+b.dataset.i);
   if(k==='presc'){if(!lastText){toast('Preencha a avaliação primeiro');return}const p=PACS.get(curId);return printDoc('Prescrição de curativo',txtToHtml(lastText,!!p),p,(lastRes&&lastRes.s&&lastRes.s.data)||today())}
   if(k==='enc'){renderEnc();const p=PACS.get(curId);let body=txtToHtml(encTxt,!!p);
@@ -1581,7 +1666,7 @@ function renderProto(){if(!$('#pr-sub').options.length||$('#pr-sub').dataset.for
   $('#pr-out').innerHTML=h}
 for(const id of ['#pr-etio','#pr-sub','#pr-inf'])$(id).addEventListener('change',renderProto);
 // ===== Navegação =====
-const VIEWS=['pacientes','ficha','prescrever','itb','laserterapia','laser','braden','encaminhar','protocolos','coberturas'];
+const VIEWS=['pacientes','ficha','prescrever','itb','laserterapia','laser','braden','encaminhar','receita','protocolos','coberturas'];
 function showView(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'pacientes';
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
@@ -1591,6 +1676,7 @@ function showView(){
   if(v==='laserterapia')renderLzList();
   if(v==='laser')renderLzCond();
   if(v==='protocolos')renderProto();
+  if(v==='receita'){try{if(rxFresh){rxFor=null;rxFresh=false}renderRx()}catch(e){}}
   if((v==='prescrever'||v==='encaminhar')&&presFor!==curId&&store.ready)loadForPatient();
   if(v==='encaminhar'&&lastRes)fillEnc(true);
   if(v==='pacientes')countUp();
