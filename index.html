@@ -174,6 +174,38 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
 @media(min-width:960px){#jump{display:none}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm 16mm 16mm}
+  html,body{background:#fff!important;color:#1c2321!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;color:#1c2321;font:11pt/1.45 'Schibsted Grotesk',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#printArea .pp-h{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid #24453d}
+#printArea .pp-mono{width:46px;height:46px;border-radius:50%;border:1.5px solid #a8844e;color:#a8844e;display:grid;place-items:center;font:700 17pt 'Playfair Display',Georgia,serif;flex:none}
+#printArea .pp-n{font:700 16pt/1.15 'Playfair Display',Georgia,serif;color:#24453d}
+#printArea .pp-s{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#a8844e;font-weight:700;margin-top:2px}
+#printArea .pp-r{margin-left:auto;text-align:right;font-size:8.5pt;color:#5e6662;line-height:1.35}
+#printArea .pp-gold{height:1px;background:#a8844e;margin:2px 0 16px}
+#printArea h1{font:700 15pt 'Playfair Display',Georgia,serif;color:#24453d;margin:0 0 4px}
+#printArea .pp-dt{font-size:9.5pt;color:#5e6662;margin:0 0 12px}
+#printArea .pp-pac{border:1px solid #dcd7cc;border-left:3px solid #a8844e;border-radius:6px;padding:8px 12px;margin:0 0 12px;font-size:10pt;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+#printArea .pp-pac .w{grid-column:1/-1}
+#printArea h3{font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:#24453d;margin:14px 0 4px;padding-bottom:2px;border-bottom:1px solid #dcd7cc;break-after:avoid}
+#printArea ul{margin:4px 0 4px;padding-left:18px}#printArea li{margin:2px 0}
+#printArea p{margin:3px 0}
+#printArea .pp-alert{border:1px solid #c9a39b;background:#f8ecea;border-radius:6px;padding:6px 10px;margin:8px 0}
+#printArea .pp-alert h3{color:#6b2a22;border:0;margin-top:2px}
+#printArea table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:6px}
+#printArea th,#printArea td{border:1px solid #dcd7cc;padding:4px 6px;text-align:left;vertical-align:top}
+#printArea thead th{background:#edeae2}
+#printArea tr{break-inside:avoid}
+#printArea .pp-sig{margin:34px 0 0 auto;width:68%;text-align:center;font-size:10pt;break-inside:avoid}
+#printArea .pp-loc{text-align:right;margin-bottom:38px}
+#printArea .pp-line{border-top:1px solid #1c2321;margin:0 10% 4px}
+#printArea .pp-sig b{font-weight:700;color:#24453d}
+#printArea .pp-f{margin-top:22px;padding-top:6px;border-top:1px solid #dcd7cc;font-size:7.5pt;color:#5e6662;display:flex;justify-content:space-between;gap:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -318,6 +350,7 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
     <button type="button" class="p" id="copiar">Copiar prescrição</button>
     <button type="button" class="g2" id="salvar">Lançar consulta na ficha</button>
     <button type="button" id="gerEnc">Gerar encaminhamento</button>
+    <button type="button" data-print="presc">Imprimir prescrição</button>
   </div>
   <p class="disc">Ferramenta de apoio à decisão clínica, construída a partir das diretrizes listadas abaixo. A conduta final é do profissional que avaliou o paciente (Resolução Cofen nº 787/2025). Antibióticos sistêmicos, corticoides e analgésicos dependem de prescrição médica. A disponibilidade de coberturas varia por município.</p>
   <div class="refs">
@@ -440,7 +473,7 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
   </div>
   <h3>Texto do encaminhamento</h3>
   <pre class="out" id="e-out"></pre>
-  <div class="bar"><button type="button" class="p" id="eCopy">Copiar encaminhamento</button><button type="button" id="eSave">Salvar na ficha</button></div>
+  <div class="bar"><button type="button" class="p" id="eCopy">Copiar encaminhamento</button><button type="button" id="eSave">Salvar na ficha</button><button type="button" data-print="enc">Imprimir encaminhamento</button></div>
 </section>
 
 <section class="view wrap pane" id="v-protocolos" hidden>
@@ -976,16 +1009,16 @@ function renderDetail(force){
   const lc=ev.find(e=>e.tipo==='avaliacao');
   box.innerHTML=`<div class="bar"><button type="button" id="voltar">← Todos os pacientes</button></div>
   <h2 class="t">${esc(nm(p))}</h2><p class="who">${esc([c.status||'Ativo',c.nasc&&age(c.nasc),c.local,c.tipo].filter(Boolean).join(' · '))}</p>
-  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
+  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button><button type="button" data-print="ficha">Imprimir ficha</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
   <div class="box" id="altaBox" hidden><h3>Dar alta</h3><div class="row"><label>Motivo<select id="altaMot"><option>Ferida cicatrizada</option><option>Alta para autocuidado / cuidador</option><option>Transferido para outro serviço</option><option>Outro motivo</option></select></label><label>Data<input type="date" id="altaData"></label></div><label class="lab" for="altaObs">Orientações dadas na alta</label><textarea id="altaObs" placeholder="Ex.: hidratar a cicatriz 2x/dia, proteger do sol, retornar se abrir ou vermelhar."></textarea><div class="bar"><button type="button" class="g2" id="altaOk">Confirmar alta</button><button type="button" id="altaCan">Cancelar</button><span>A ficha e todo o histórico continuam guardados para atendimentos futuros.</span></div></div>
   ${(()=>{const pl=lzPlanOf(p);const head=`<div class="box"><h3>Laserterapia</h3>${pl?lzPlanHtml(pl):'<p class="note">Sem avaliação da ferida ainda: faça uma consulta para a plataforma indicar ou não o laser.</p>'}${!lzOf(p)&&pl&&pl.ind==='Indicado'?`<div class="bar"><button type="button" class="g2" data-lz="incluir" data-id="${esc(openId)}">Incluir no acompanhamento com laser</button><button type="button" data-lz="sessao" data-id="${esc(openId)}">Sessão de laser</button></div>`:''}</div>`;return head+(lzOf(p)?lzCard({...p,__id:openId}):'')})()}
-  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
+  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button><button type="button" data-print="ev" data-i="${lc.i}">Imprimir prescrição</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
   <div class="big"><div><span>Área atual</span><b>${la?esc(fmt(la.area))+' cm²':'—'}</b></div><div><span>Braden</span><b>${lb?esc(lb.braden):'—'}</b></div><div><span>ITB D / E</span><b>${li?esc((li.itbD!=null?fmt(li.itbD,2):'—')+' / '+(li.itbE!=null?fmt(li.itbE,2):'—')):'—'}</b></div><div><span>Registros</span><b>${ev.length}</b></div></div>
   ${areas.length>1?`<div class="box"><h3>Evolução da área</h3><div class="bars">${areas.map(e=>`<div><span>${esc(dBR(e.data).slice(0,5))}</span><i style="width:${Math.max(3,e.area/mx*100).toFixed(1)}%"></i><span>${esc(fmt(e.area))} cm²</span></div>`).join('')}</div></div>`:''}
   <div class="box"><h3>Registrar curativo de hoje</h3><div class="fl"><label>Data<input type="date" id="rg-data" value="${today()}"></label><label>Cobertura usada<input type="text" id="rg-cob" value="${esc(c.cobertura||'')}"></label><label class="w">Observações<textarea id="rg-obs"></textarea></label></div><div class="bar"><label class="btn" for="rg-f">Adicionar foto</label><input type="file" id="rg-f" accept="image/*" multiple hidden><span id="rg-fn"></span></div><div class="bar"><button type="button" class="g2" id="rg-save">Registrar</button><span>Para avaliação completa com conduta, use “Nova consulta” ou “Avaliação e prescrição”.</span></div></div>
   <h3>Histórico</h3>
   <div class="fil">${FIL.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${histF===k}">${t}</button>`).join('')}</div>
-  <ul class="tl">${evF.length?evF.map(e=>`<li><time>${esc(dBR(e.data))}</time><div><b>${esc(TIPOS[e.tipo]||'Registro')}</b>${e.cob?' · '+esc(e.cob):''}${e.area?' · '+esc(fmt(e.area))+' cm²':''}${e.braden!=null?' · Braden '+esc(e.braden):''}<br>${esc(e.obs||'')}${e.relato?`<br><i>Relato:</i> ${esc(e.relato)}`:''}${Array.isArray(e.fotos)&&e.fotos.length?`<div class="fts">${e.fotos.filter(f=>/^[\w-]+$/.test(f)).map(f=>`<a target="_blank" rel="noopener"><img data-foto="${f}" alt="Foto da lesão"></a>`).join('')}</div>`:''}${e.presc?`<details><summary>Ver texto completo</summary><pre>${esc(e.presc)}</pre></details>`:''}</div><button type="button" class="danger" data-del="${e.i}">Excluir</button></li>`).join(''):'<li><span class="note">Sem registros ainda.</span></li>'}</ul>
+  <ul class="tl">${evF.length?evF.map(e=>`<li><time>${esc(dBR(e.data))}</time><div><b>${esc(TIPOS[e.tipo]||'Registro')}</b>${e.cob?' · '+esc(e.cob):''}${e.area?' · '+esc(fmt(e.area))+' cm²':''}${e.braden!=null?' · Braden '+esc(e.braden):''}<br>${esc(e.obs||'')}${e.relato?`<br><i>Relato:</i> ${esc(e.relato)}`:''}${Array.isArray(e.fotos)&&e.fotos.length?`<div class="fts">${e.fotos.filter(f=>/^[\w-]+$/.test(f)).map(f=>`<a target="_blank" rel="noopener"><img data-foto="${f}" alt="Foto da lesão"></a>`).join('')}</div>`:''}${e.presc?`<details><summary>Ver texto completo</summary><pre>${esc(e.presc)}</pre></details><button type="button" class="pv" data-print="ev" data-i="${e.i}">Imprimir</button>`:''}</div><button type="button" class="danger" data-del="${e.i}">Excluir</button></li>`).join(''):'<li><span class="note">Sem registros ainda.</span></li>'}</ul>
   <details><summary>Dados do paciente</summary><div class="fl">${FIELDS.map(fld).join('')}</div><div class="bar"><button type="button" class="p" id="pf-save">Salvar dados</button><button type="button" class="danger" id="pf-del">Excluir paciente</button></div></details>
   <p class="note">Dados pessoais de saúde: uso restrito da equipe (LGPD).</p>`;
   if(!c.nome&&force)box.querySelector('details:last-of-type').open=true;
@@ -1443,6 +1476,68 @@ function paintBrand(){
   if(!$('#e-prof').value)$('#e-prof').value=BRAND.p+' '+BRAND.n.replace(/^Dra?\.?\s+/i,'');
   if(!$('#e-coren').value&&BRAND.c)$('#e-coren').value=BRAND.c;
 }
+
+// ===== Impressão com timbrado do consultório =====
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dExt=d=>{const [y,m,dd]=String(d||today()).slice(0,10).split('-');return `${+dd} de ${MESES[+m-1]} de ${y}`};
+function txtToHtml(t,skipPac){
+  const L=String(t||'').replace(/\r/g,'').split('\n');
+  while(L.length&&!L[L.length-1].trim())L.pop();
+  if(L.length&&/COREN/i.test(L[L.length-1]))L.pop();
+  let h='',ul=false,box=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
+  for(let i=0;i<L.length;i++){const x=L[i].trim();
+    if(i===0&&/^(PRESCRIÇÃO|ENCAMINHAMENTO|REGISTRO|AVALIAÇÃO)/.test(x))continue;
+    if(/^UBS São João do Manteninha/.test(x))continue;
+    if(!x){close();continue}
+    if(/^- /.test(x)){if(!ul){h+='<ul>';ul=true}h+=`<li>${esc(x.slice(2))}</li>`;continue}
+    close();
+    if(/^[^:]{2,60}:$/.test(x)){if(box){h+='</div>';box=false}
+      const att=/^ATENÇÃO/i.test(x);if(att){h+='<div class="pp-alert">';box=true}
+      h+=`<h3>${esc(x.slice(0,-1).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</h3>`;continue}
+    if(box&&!/^- /.test(x)){h+='</div>';box=false}
+    if(skipPac&&/^Paciente:/.test(x))continue;
+    const m=x.match(/^([A-ZÀ-Ú][^:.,]{1,30}):\s(.+)$/);
+    h+=m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(x)}</p>`;
+  }
+  close();if(box)h+='</div>';return h;
+}
+function pacBlock(p){if(!p)return '';const c=p.campos||{};
+  const it=[['Paciente',c.nome||nm(p)],['Nascimento',c.nasc?dBR(c.nasc)+' ('+age(c.nasc)+')':''],['Cartão SUS / CPF',c.sus],['Telefone',c.tel],['Endereço',c.end,1],['Equipe / ACS',c.equipe]].filter(x=>x[1]);
+  return `<div class="pp-pac">${it.map(([l,v,w])=>`<div${w?' class="w"':''}><b>${esc(l)}:</b> ${esc(v)}</div>`).join('')}</div>`}
+function printDoc(title,body,p,data){
+  let a=$('#printArea');if(!a){a=document.createElement('div');a.id='printArea';document.body.appendChild(a)}
+  const now=new Date(),nome=BRAND.n,mono=ini(nome.replace(/^(Dra?\.?|Enf\.?)\s+/i,''));
+  a.innerHTML=`<div class="pp-h"><div class="pp-mono">${esc(mono)}</div><div><div class="pp-n">${esc(nome)}</div><div class="pp-s">${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div><div class="pp-r">Atendimento de feridas e curativos<br>UBS São João do Manteninha – MG</div></div><div class="pp-gold"></div>
+  <h1>${esc(title)}</h1><p class="pp-dt">${esc(dBR(data||today()))}</p>${pacBlock(p)}${body}
+  <div class="pp-sig"><div class="pp-loc">São João do Manteninha, ${esc(dExt(data))}.</div><div class="pp-line"></div><b>${esc(nome)}</b><div>${esc([BRAND.p,BRAND.c].filter(Boolean).join(' · '))}</div></div>
+  <div class="pp-f"><span>Documento de enfermagem · Resolução Cofen nº 787/2025</span><span>Dados pessoais de saúde, uso restrito (LGPD) · emitido em ${esc(now.toLocaleDateString('pt-BR'))} ${esc(now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}</span></div>`;
+  const old=document.title;document.title=[title,p?nm(p):'',String(data||today()).slice(0,10)].filter(Boolean).join(' – ');
+  const done=()=>{document.title=old;window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
+  setTimeout(()=>{window.print();setTimeout(done,1500)},60);
+}
+function printFicha(id){const p=PACS.get(id);if(!p)return;const c=p.campos||{};
+  const ev=(p.evol||[]).slice().sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const skip=new Set(['nome','nasc','sus','tel','end','equipe','obs']);
+  const dados=FIELDS.filter(([k])=>!skip.has(k)&&c[k]).map(([k,l])=>`<tr><th style="width:32%">${esc(l)}</th><td>${esc(k==='inicio'?dBR(c[k]):c[k])}</td></tr>`).join('');
+  const lc=[...ev].reverse().find(e=>e.tipo==='avaliacao');let lz='';
+  try{const pl=lzPlanOf(p);if(pl)lz=`<h3>Laserterapia</h3><p><b>${esc(pl.apdt?'Indicado: aPDT':pl.ind)}</b>${pl.crit&&pl.crit.length?' · critério: '+esc(pl.crit.join(', ').toLowerCase()):''}</p>`}catch(e){}
+  const body=`${dados?`<h3>Dados clínicos</h3><table>${dados}</table>`:''}${c.obs?`<h3>Observações</h3><p>${esc(c.obs)}</p>`:''}
+  ${lc?`<h3>Conduta atual (${esc(dBR(lc.data))})</h3><p>${esc(lc.obs||lc.cob||'')}</p>`:''}${lz}
+  <h3>Histórico de atendimentos</h3>${ev.length?`<table><thead><tr><th style="width:13%">Data</th><th style="width:19%">Tipo</th><th style="width:22%">Cobertura / destino</th><th>Observações</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${esc(dBR(e.data))}</td><td>${esc(TIPOS[e.tipo]||'Registro')}</td><td>${esc(e.cob||'')}${e.area?'<br>'+esc(fmt(e.area))+' cm²':''}${e.braden!=null?'<br>Braden '+esc(e.braden):''}</td><td>${esc(e.obs||'')}${e.relato?'<br><i>Relato:</i> '+esc(e.relato):''}</td></tr>`).join('')}</tbody></table>`:'<p>Sem registros.</p>'}`;
+  printDoc('Ficha do paciente',body,p,today());
+}
+function printEv(id,i){const p=PACS.get(id);const e=p&&(p.evol||[])[i];if(!e||!e.presc)return;
+  const t=e.tipo==='encaminhamento'?'Encaminhamento':e.tipo==='avaliacao'?'Prescrição de curativo':(TIPOS[e.tipo]||'Registro');
+  printDoc(t,txtToHtml(e.presc,true),p,e.data);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-print]');if(!b)return;ev.preventDefault();const k=b.dataset.print;
+  if(k==='ficha')return printFicha(b.dataset.id||openId);
+  if(k==='ev')return printEv(b.dataset.id||openId,+b.dataset.i);
+  if(k==='presc'){if(!lastText){toast('Preencha a avaliação primeiro');return}const p=PACS.get(curId);return printDoc('Prescrição de curativo',txtToHtml(lastText,!!p),p,(lastRes&&lastRes.s&&lastRes.s.data)||today())}
+  if(k==='enc'){renderEnc();const p=PACS.get(curId);let body=txtToHtml(encTxt,!!p);
+    if(!p){const pac=$('#e-pac').value,idt=$('#e-id').value;if(pac)body=`<div class="pp-pac"><div class="w"><b>Paciente:</b> ${esc(pac)}${idt?' · '+esc(idt):''}</div></div>`+body.replace(/<p><b>Paciente:<\/b>[^<]*<\/p>/,'')}
+    return printDoc('Encaminhamento – '+$('#e-car').value,body,p,today())}
+});
 function saveBrand(){try{localStorage.setItem('curativo-marca2',JSON.stringify(BRAND))}catch(e){}
   BRAND.atualizado=new Date().toISOString();lsS('curativo-marca2',BRAND);pendAdd('_marca')}
 $('#editBrand').addEventListener('click',()=>{const f=$('#brandForm'),o=f.hidden;f.hidden=!o;$('#editBrand').setAttribute('aria-expanded',String(o));if(o){$('#bfN').value=BRAND.n;$('#bfP').value=BRAND.p;$('#bfC').value=BRAND.c;$('#bfC').focus()}});
