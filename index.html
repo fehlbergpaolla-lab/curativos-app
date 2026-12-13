@@ -69,7 +69,7 @@ nav a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(2vw,16px)}
 .curbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px max(2vw,16px);border-bottom:1px solid var(--line)}
 .curbar label{font-weight:700}
-.curbar select{max-width:360px;display:inline-block;width:auto}#pbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#pbn{font-size:22px;font-weight:800}#pbi{color:var(--mut);font-size:14px}#store{flex-basis:100%}.fil{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.fil button{min-height:38px;padding:6px 12px;font-size:14px;border-radius:999px;border-color:var(--line)}.fil button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.curbar select{max-width:360px;display:inline-block;width:auto}#pbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#pbn{font-size:22px;font-weight:800}#ptabs{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}#ptabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px;min-height:40px;display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}#ptabs a[aria-current]{background:var(--em);border-color:var(--em);color:#fff}#ptabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#pbi{color:var(--mut);font-size:14px}#store{flex-basis:100%}.fil{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.fil button{min-height:38px;padding:6px 12px;font-size:14px;border-radius:999px;border-color:var(--line)}.fil button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
 #store{font-size:14px;color:var(--mut)}
 #store:empty{display:none}
 .view[hidden]{display:none}
@@ -232,11 +232,12 @@ pre.out{white-space:pre-wrap;font:inherit;font-size:15px;background:var(--card);
   <h1>Prescrição de curativos</h1>
   <p class="hello" id="hello">Fichas, avaliação da ferida e conduta com referências. Apoio à decisão: não substitui o julgamento clínico.</p>
   <nav id="tabs" aria-label="Seções">
-    <a href="#pacientes">Pacientes</a><a href="#ficha" id="navFicha" hidden>Ficha do paciente</a><a href="#prescrever">Consulta e conduta</a><a href="#laserterapia">Laserterapia</a><a href="#laser">Sessão de laser</a><a href="#encaminhar">Encaminhamento</a><a href="#receita">Receituário</a><a href="#braden">Braden</a><a href="#itb">ITB</a><a href="#protocolos">Protocolos</a><a href="#coberturas">Coberturas</a>
+    <a href="#pacientes">Pacientes</a><a href="#laserterapia">Laserterapia</a><a href="#protocolos">Protocolos</a><a href="#coberturas">Coberturas</a>
   </nav>
 </header>
 <div class="wrap curbar">
-  <div id="pbar" hidden><b id="pbn"></b><span id="pbi"></span><a class="btn" href="#ficha">Ficha</a><button type="button" id="trocar">Trocar paciente</button><button type="button" id="pbAlta">Dar alta</button></div>
+  <div id="pbar" hidden><b id="pbn"></b><span id="pbi"></span><button type="button" id="trocar">Trocar paciente</button><button type="button" id="pbAlta">Dar alta</button>
+    <div id="ptabs" role="navigation" aria-label="Atendimento do paciente"><a href="#ficha">Ficha</a><a href="#prescrever">Consulta e conduta</a><a href="#laser">Sessão de laser</a><a href="#encaminhar">Encaminhamento</a><a href="#receita">Receituário</a><a href="#itb">ITB</a><a href="#braden">Braden</a></div></div>
   <div id="psel"><label for="cur">Paciente em atendimento</label> <select id="cur"></select></div>
   <span id="store"></span>
 </div>
@@ -994,7 +995,7 @@ function renderCur(){renderBan();try{if(!$('#v-receita').hidden)renderRx()}catch
   sel.value=curId;
   try{localStorage.setItem('curativo-cur',curId)}catch(e){}
   const p=curId&&PACS.get(curId);
-  $('#pbar').hidden=!p;$('#psel').hidden=!!p;$('#navFicha').hidden=!p;
+  $('#pbar').hidden=!p;$('#psel').hidden=!!p;
   if(p){const c=p.campos;$('#pbn').textContent=nm(p);$('#pbi').textContent=[c.nasc&&age(c.nasc),c.local,c.status&&c.status!=='Ativo'?c.status:''].filter(Boolean).join(' · ')}
 }
 $('#trocar').addEventListener('click',()=>{curId='';histF='';renderCur();render();fillEnc(false);location.hash='pacientes'});
@@ -1043,13 +1044,13 @@ function renderDetail(force){
   const lc=ev.find(e=>e.tipo==='avaliacao');
   box.innerHTML=`<div class="bar"><button type="button" id="voltar">← Todos os pacientes</button></div>
   <h2 class="t">${esc(nm(p))}</h2><p class="who">${esc([c.status||'Ativo',c.nasc&&age(c.nasc),c.local,c.tipo].filter(Boolean).join(' · '))}</p>
-  <div class="bar"><button type="button" class="p" data-go="prescrever">Nova consulta</button><button type="button" data-go="laser">Sessão de laser</button><button type="button" data-go="itb">ITB</button><button type="button" data-go="braden">Braden</button><button type="button" data-go="encaminhar">Encaminhar</button><button type="button" data-go="receita">Receituário</button><button type="button" data-print="ficha">Imprimir ficha / folha de rosto</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn">Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
+  <div class="bar"><button type="button" data-print="ficha">Imprimir ficha / folha de rosto</button>${(c.status||'Ativo')==='Ativo'?'<button type="button" id="altaBtn" hidden>Dar alta</button>':['Alta (cicatrizada)','Suspenso','Internado'].includes(c.status)?'<button type="button" class="g2" id="reabrir">Reabrir atendimento</button>':''}</div>
   <div class="box" id="altaBox" hidden><h3>Dar alta</h3><div class="row"><label>Motivo<select id="altaMot"><option>Ferida cicatrizada</option><option>Alta para autocuidado / cuidador</option><option>Transferido para outro serviço</option><option>Outro motivo</option></select></label><label>Data<input type="date" id="altaData"></label></div><label class="lab" for="altaObs">Orientações dadas na alta</label><textarea id="altaObs" placeholder="Ex.: hidratar a cicatriz 2x/dia, proteger do sol, retornar se abrir ou vermelhar."></textarea><div class="bar"><button type="button" class="g2" id="altaOk">Confirmar alta</button><button type="button" id="altaCan">Cancelar</button><span>A ficha e todo o histórico continuam guardados para atendimentos futuros.</span></div></div>
   ${(()=>{const pl=lzPlanOf(p);const head=`<div class="box"><h3>Laserterapia</h3>${pl?lzPlanHtml(pl):'<p class="note">Sem avaliação da ferida ainda: faça uma consulta para a plataforma indicar ou não o laser.</p>'}${!lzOf(p)&&pl&&pl.ind==='Indicado'?`<div class="bar"><button type="button" class="g2" data-lz="incluir" data-id="${esc(openId)}">Incluir no acompanhamento com laser</button><button type="button" data-lz="sessao" data-id="${esc(openId)}">Sessão de laser</button></div>`:''}</div>`;return head+(lzOf(p)?lzCard({...p,__id:openId}):'')})()}
-  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button><button type="button" data-go="receita">Receituário para imprimir</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use “Nova consulta” ou “Avaliação e prescrição”.</p></div>'}
+  ${lc?`<div class="box"><h3>Conduta atual <small class="note">(${esc(dBR(lc.data))})</small></h3><p>${esc(lc.obs||'')}</p>${lc.presc?`<details><summary>Ver prescrição completa</summary><pre class="out">${esc(lc.presc)}</pre></details><div class="bar"><button type="button" data-cp="${lc.i}">Copiar prescrição</button><button type="button" data-go="receita">Receituário para imprimir</button></div>`:''}</div>`:'<div class="box"><h3>Conduta atual</h3><p class="note">Nenhuma consulta com conduta registrada ainda. Use a aba “Consulta e conduta”.</p></div>'}
   <div class="big"><div><span>Área atual</span><b>${la?esc(fmt(la.area))+' cm²':'—'}</b></div><div><span>Braden</span><b>${lb?esc(lb.braden):'—'}</b></div><div><span>ITB D / E</span><b>${li?esc((li.itbD!=null?fmt(li.itbD,2):'—')+' / '+(li.itbE!=null?fmt(li.itbE,2):'—')):'—'}</b></div><div><span>Registros</span><b>${ev.length}</b></div></div>
   ${areas.length>1?`<div class="box"><h3>Evolução da área</h3><div class="bars">${areas.map(e=>`<div><span>${esc(dBR(e.data).slice(0,5))}</span><i style="width:${Math.max(3,e.area/mx*100).toFixed(1)}%"></i><span>${esc(fmt(e.area))} cm²</span></div>`).join('')}</div></div>`:''}
-  <div class="box"><h3>Registrar curativo de hoje</h3><div class="fl"><label>Data<input type="date" id="rg-data" value="${today()}"></label><label>Cobertura usada<input type="text" id="rg-cob" value="${esc(c.cobertura||'')}"></label><label class="w">Observações<textarea id="rg-obs"></textarea></label></div><div class="bar"><label class="btn" for="rg-f">Adicionar foto</label><input type="file" id="rg-f" accept="image/*" multiple hidden><span id="rg-fn"></span></div><div class="bar"><button type="button" class="g2" id="rg-save">Registrar</button><span>Para avaliação completa com conduta, use “Nova consulta” ou “Avaliação e prescrição”.</span></div></div>
+  <div class="box"><h3>Registrar curativo de hoje</h3><div class="fl"><label>Data<input type="date" id="rg-data" value="${today()}"></label><label>Cobertura usada<input type="text" id="rg-cob" value="${esc(c.cobertura||'')}"></label><label class="w">Observações<textarea id="rg-obs"></textarea></label></div><div class="bar"><label class="btn" for="rg-f">Adicionar foto</label><input type="file" id="rg-f" accept="image/*" multiple hidden><span id="rg-fn"></span></div><div class="bar"><button type="button" class="g2" id="rg-save">Registrar</button><span>Para avaliação completa com conduta, use a aba “Consulta e conduta”.</span></div></div>
   <h3>Histórico</h3>
   <div class="fil">${FIL.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${histF===k}">${t}</button>`).join('')}</div>
   <ul class="tl">${evF.length?evF.map(e=>`<li><time>${esc(dBR(e.data))}</time><div><b>${esc(TIPOS[e.tipo]||'Registro')}</b>${e.cob?' · '+esc(e.cob):''}${e.area?' · '+esc(fmt(e.area))+' cm²':''}${e.braden!=null?' · Braden '+esc(e.braden):''}<br>${esc(e.obs||'')}${e.relato?`<br><i>Relato:</i> ${esc(e.relato)}`:''}${Array.isArray(e.fotos)&&e.fotos.length?`<div class="fts">${e.fotos.filter(f=>/^[\w-]+$/.test(f)).map(f=>`<a target="_blank" rel="noopener"><img data-foto="${f}" alt="Foto da lesão"></a>`).join('')}</div>`:''}${e.presc?`<details><summary>Ver texto completo</summary><pre>${esc(e.presc)}</pre></details><button type="button" class="pv" data-print="ev" data-i="${e.i}">Imprimir</button>`:''}</div><button type="button" class="danger" data-del="${e.i}">Excluir</button></li>`).join(''):'<li><span class="note">Sem registros ainda.</span></li>'}</ul>
@@ -1765,7 +1766,7 @@ const VIEWS=['pacientes','ficha','prescrever','itb','laserterapia','laser','brad
 function showView(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'pacientes';
   for(const x of VIEWS)$('#v-'+x).hidden=x!==v;
-  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+  for(const a of document.querySelectorAll('nav a,#ptabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
   if(v==='encaminhar')renderEnc();
   if(v==='ficha')renderDetail(true);
   if(v==='laserterapia')renderLzList();
